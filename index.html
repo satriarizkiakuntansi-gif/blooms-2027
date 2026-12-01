@@ -377,6 +377,36 @@ svg.fl,.flower{display:none;}
 .p-group-chip::before{content:'🌿';}
 .p-group-chip b{color:var(--watermelon); font-size:13.5px;}
 .p-banner-links{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; position:relative; z-index:2;}
+.p-banner-orders{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:15px; position:relative; z-index:2;}
+.p-banner-orders-heading{grid-column:1/-1; display:flex; align-items:center; gap:8px; margin-bottom:-2px; color:#fff; font-size:14px; font-weight:900;}
+.p-banner-orders-heading svg{width:19px; height:19px; fill:var(--yellow); flex-shrink:0; filter:drop-shadow(0 2px 3px rgba(0,0,0,.16));}
+.p-banner-order{position:relative; isolation:isolate; display:flex; align-items:center; gap:10px; min-width:0; min-height:80px; padding:11px; overflow:hidden; border:1px solid rgba(255,255,255,.7); border-radius:18px; box-shadow:0 10px 18px -12px rgba(0,0,0,.5); transition:transform .22s ease, box-shadow .22s ease;}
+.p-banner-order::after{content:''; position:absolute; z-index:-1; width:70px; height:70px; top:-37px; right:-24px; border-radius:50%; background:rgba(255,255,255,.45);}
+.p-banner-order:hover{transform:translateY(-3px); box-shadow:0 14px 22px -12px rgba(0,0,0,.55);}
+.p-banner-order:active{transform:scale(.97);}
+.p-banner-order.food{background:linear-gradient(140deg,#FFFEF2,var(--cream)); color:var(--green-dk);}
+.p-banner-order.food::after{background:rgba(250,222,115,.35);}
+.p-banner-order.drink{background:linear-gradient(140deg,#FFF8F7,#FCE4E7); color:#8F3445;}
+.p-banner-order.drink::after{background:rgba(241,94,115,.12);}
+.p-banner-order-icon{width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border-radius:15px; background:var(--green-soft); box-shadow:0 5px 10px -7px rgba(0,0,0,.25); transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+.p-banner-order-icon svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.p-banner-order:hover .p-banner-order-icon{transform:rotate(-8deg) scale(1.1);}
+.p-banner-order.drink .p-banner-order-icon{background:rgba(241,94,115,.13);}
+.p-banner-order-copy{min-width:0;}
+.p-banner-order-copy small{display:block; margin-bottom:4px; color:inherit; opacity:.72; font-size:10px; font-weight:900; letter-spacing:.1em;}
+.p-banner-order-copy b{display:block; color:var(--green-dk); font-size:15px; line-height:1.25; font-weight:900; overflow-wrap:anywhere;}
+.p-banner-order.drink .p-banner-order-copy b{color:#75313C;}
+@media (max-width:360px){
+  .p-banner-orders{gap:7px;}
+  .p-banner-order{gap:6px; min-height:74px; padding:8px;}
+  .p-banner-order-icon{width:36px; height:36px; border-radius:12px;}
+  .p-banner-order-icon svg{width:21px; height:21px;}
+  .p-banner-order-copy b{font-size:13px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .p-banner-order,.p-banner-order-icon{transition:none;}
+  .p-banner-order:hover,.p-banner-order:active,.p-banner-order:hover .p-banner-order-icon{transform:none;}
+}
 
 .p-section{padding:26px 22px 2px;}
 .p-section h2{font-size:19px; font-weight:800; color:var(--green-dk); display:flex; align-items:center; gap:8px;}
@@ -872,6 +902,10 @@ tr:hover td{background:#FBFCF4;}
 .game-admin-footer>span{font-size:22px;}
 .game-admin-footer p{font-size:11px; font-weight:700; line-height:1.45;}
 .game-admin-footer b{font-weight:900;}
+.game-reset-card{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:18px; padding:17px 19px; border:1px solid #F2DADA; border-radius:17px; background:#FFFAF9;}
+.game-reset-card h3{color:#A63449; font-size:14px; font-weight:900;}
+.game-reset-card p{max-width:680px; margin-top:4px; color:var(--ink-soft); font-size:11px; font-weight:700; line-height:1.5;}
+.game-reset-card button{flex-shrink:0;}
 .game-admin-save-row{max-width:none; padding:12px; border:1px solid #E7EADC; border-radius:18px; background:#fff; box-shadow:var(--shadow);}
 .game-admin-save-row .btn-mini{min-height:44px; padding:11px 16px; border-radius:13px;}
 .game-admin-save-row .add-btn{min-height:44px; border-radius:13px;}
@@ -896,6 +930,8 @@ tr:hover td{background:#FBFCF4;}
   .game-admin-preview-state{font-size:7px;}
   .game-admin-save-row{align-items:stretch;}
   .game-admin-save-row button{flex:1;}
+  .game-reset-card{align-items:stretch; flex-direction:column;}
+  .game-reset-card button{width:100%;}
 }
 
 /* manajemen kelompok */
@@ -1311,6 +1347,7 @@ tr:hover td{background:#FBFCF4;}
 .c-event-day .event-day-card:hover::after{transform:translate(2px,-2px);}
 .c-event-day .event-checkin{background:radial-gradient(circle at 100% 0%,#39B978,transparent 52%),linear-gradient(145deg,#087C45,#064D32);}
 .c-event-day .event-photobooth{background:radial-gradient(circle at 100% 0%,#FF9B80,transparent 52%),linear-gradient(145deg,#D9435D,#8B2346);}
+.c-event-day .event-consumption{grid-column:1/-1; min-height:145px; flex-direction:row; align-items:center; background:radial-gradient(circle at 100% 0%,#F5D86F,transparent 52%),linear-gradient(145deg,#397347,#174B35);}
 .c-event-day .event-day-card .event-day-icon{display:grid; width:62px; height:62px; flex:none; place-items:center; border:1px solid rgba(255,255,255,.42); border-radius:20px; background:rgba(255,255,255,.16); box-shadow:0 12px 20px -14px rgba(0,0,0,.5);}
 .c-event-day .event-day-icon svg{width:32px; height:32px; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
 .c-event-day .event-day-copy{position:relative; z-index:1; display:block; min-height:0; max-width:100%; padding-right:22px; color:#fff; text-align:left;}
@@ -1318,6 +1355,35 @@ tr:hover td{background:#FBFCF4;}
 .c-event-day .event-day-copy small{display:inline-flex; margin-bottom:7px; padding:5px 9px; border:1px solid rgba(255,255,255,.34); border-radius:100px; background:rgba(0,0,0,.14); color:#fff4c2; font-size:9px; font-weight:900; letter-spacing:.1em;}
 .c-event-day .event-day-copy b{display:block; font-size:19px; font-weight:900; line-height:1.15;}
 .c-event-day .event-day-copy em{display:block; margin-top:5px; color:rgba(255,255,255,.82); font-size:12px; font-style:normal; font-weight:700; line-height:1.4;}
+.consumption-stat-row{margin-bottom:20px;}
+.consumption-stat-total{--stat-accent:#007A3F; --stat-tint:#E4F3E9; --stat-border:#D2EADB;}
+.consumption-stat-picked{--stat-accent:#789600; --stat-tint:#F2F7DB; --stat-border:#DFE9B3;}
+.consumption-stat-left{--stat-accent:#E34F67; --stat-tint:#FFF0F2; --stat-border:#F4D5DA;}
+.consumption-toolbar input{flex:1; min-width:220px; padding:12px 14px; border:2px solid var(--line); border-radius:13px; background:#fff; font-size:14px;}
+.consumption-table{min-width:690px;}
+.consumption-table td{padding:14px;}
+.consumption-person b,.consumption-person small{display:block;}
+.consumption-person b{color:var(--green-dk); font-size:13.5px; font-weight:900;}
+.consumption-person small{margin-top:3px; color:var(--ink-soft); font-size:11px; font-weight:700;}
+.consumption-order{font-weight:800; line-height:1.4; overflow-wrap:anywhere;}
+.consumption-order.empty{color:#98A49B; font-weight:700;}
+.consumption-row.is-picked td{background:#EAF6EE; color:var(--green-dk);}
+.consumption-row.is-picked td:first-child{box-shadow:inset 4px 0 var(--green);}
+.consumption-check{display:inline-flex; align-items:center; gap:9px; color:var(--ink-soft); font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer;}
+.consumption-check input{width:20px; height:20px; margin:0; accent-color:var(--green); cursor:pointer;}
+.consumption-check input:disabled{cursor:wait;}
+.consumption-row.is-picked .consumption-check{color:var(--green-dk);}
+.consumption-no-food{color:var(--ink-soft); font-size:11px; font-weight:700;}
+@media (max-width:880px){
+  .consumption-stat-row{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .consumption-stat-row .consumption-stat-left{grid-column:1/-1;}
+}
+@media (max-width:560px){
+  .consumption-stat-row .consumption-stat-card{min-height:150px; padding:14px;}
+  .consumption-stat-row .consumption-stat-card .n{font-size:34px;}
+  .consumption-stat-row .consumption-stat-card .l{font-size:12px;}
+  .consumption-toolbar input{min-width:100%;}
+}
 #committee-app .empty-state::before{content:''; display:block; width:46px; height:46px; margin:0 auto 10px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23F4808D'%3E%3Cellipse cx='50' cy='27' rx='14' ry='24'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(72 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(144 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(216 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(288 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='11' fill='%23FADE73'/%3E%3C/svg%3E") center/contain no-repeat;}
 .gl-drop .ico{font-size:0; width:56px; height:56px; border-radius:19px; background:linear-gradient(145deg,#6DBBEF,#3A94D6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z'/%3E%3Cpath d='M9 4.5v13M15 6.5v13'/%3E%3C/svg%3E") center/28px no-repeat; box-shadow:0 12px 20px -10px #3A94D6;}
 
@@ -1670,6 +1736,100 @@ label.btn-mini{display:inline-block; cursor:pointer;}
 .games-note>span{width:40px; height:40px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border-radius:14px; background:#fff; font-size:21px;}
 .games-note b{color:#7A5410; font-size:12px; font-weight:900;}
 .games-note p{margin-top:2px; color:#7A5410; font-size:11px; font-weight:600; line-height:1.4;}
+.game-quest-wrap{margin:18px 20px 0;}
+.game-quest-card{position:relative; overflow:hidden; padding:19px; border:1px solid #DDE9D8; border-radius:26px; background:radial-gradient(circle at 100% 0%,rgba(250,222,115,.35),transparent 35%),linear-gradient(145deg,#fff,#F5F9EA); box-shadow:var(--shadow);}
+.game-quest-heading{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+.game-quest-heading small{display:block; color:var(--watermelon); font-size:9px; font-weight:900; letter-spacing:.14em;}
+.game-quest-heading h3{margin-top:3px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:23px; font-weight:800;}
+.game-quest-heading p{margin-top:4px; color:var(--ink-soft); font-size:12px; font-weight:700; line-height:1.45;}
+.game-quest-refresh{flex:none; padding:8px 11px; border:1px solid #DDE9D8; border-radius:12px; background:#fff; color:var(--green); font-size:11px; font-weight:900;}
+.game-quest-steps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:16px 0;}
+.game-quest-step{display:flex; align-items:center; gap:9px; min-width:0; padding:11px; border:1px solid #E5EADD; border-radius:16px; background:#fff; color:var(--ink-soft);}
+.game-quest-step-n{display:grid; width:32px; height:32px; flex:none; place-items:center; border-radius:11px; background:#F0F2EA; color:#7D887F; font-size:13px; font-weight:900;}
+.game-quest-step b,.game-quest-step small{display:block;}
+.game-quest-step b{color:var(--green-dk); font-size:11px; font-weight:900;}
+.game-quest-step small{margin-top:2px; font-size:9px; font-weight:800;}
+.game-quest-step.done{border-color:#CDE5D2; background:#F0F8F1;}
+.game-quest-step.done .game-quest-step-n{background:var(--green); color:#fff;}
+.game-quest-step.active{border-color:#F1D89A; background:#FFF9E7;}
+.game-quest-step.active .game-quest-step-n{background:var(--yellow); color:#5C3A00;}
+.game-mission-panel{padding:16px; border:1px solid #E6EBDD; border-radius:20px; background:rgba(255,255,255,.88);}
+.game-mission-panel+.game-mission-panel{margin-top:12px;}
+.game-mission-panel.locked{background:#F4F5F0; color:#758078;}
+.game-mission-title{display:flex; align-items:center; gap:9px; margin-bottom:12px;}
+.game-mission-title>span{display:grid; width:34px; height:34px; flex:none; place-items:center; border-radius:12px; background:var(--green-soft); color:var(--green); font-size:12px; font-weight:900;}
+.game-mission-title b{display:block; color:var(--green-dk); font-size:14px; font-weight:900;}
+.game-mission-title small{display:block; margin-top:2px; color:var(--ink-soft); font-size:10px; font-weight:700;}
+.game-answer-list{display:flex; flex-direction:column; gap:10px;}
+.game-answer-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:11px; border:1px solid #EAEFE3; border-radius:15px; background:#FCFDF9;}
+.game-answer-row>strong{grid-column:1/-1; color:var(--green); font-size:9px; font-weight:900; letter-spacing:.1em;}
+.game-answer-field{min-width:0;}
+.game-answer-field label{display:block; margin:0 0 4px 2px; color:var(--ink-soft); font-size:9px; font-weight:900;}
+.game-answer-field input,.game-proof-form input{width:100%; min-width:0; padding:10px 11px; border:1.5px solid #E1E9DD; border-radius:11px; background:#fff; color:var(--ink); font-size:12px; font-weight:700;}
+.game-answer-field input:focus,.game-proof-form input:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(0,122,63,.1);}
+.game-action-button{margin-top:12px; padding:11px 16px; border-radius:12px; background:var(--green); color:#fff; font-size:12px; font-weight:900; box-shadow:0 9px 16px -11px rgba(0,70,35,.65);}
+.game-action-button:disabled{opacity:.55; cursor:wait;}
+.game-mission-message{margin-top:10px; padding:10px 12px; border-radius:12px; background:#FFF5DE; color:#785412; font-size:11px; font-weight:800; line-height:1.45;}
+.game-mission-message.good{background:#EAF6EC; color:var(--green-dk);}
+.game-companion-card{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; padding:12px 14px; border-radius:15px; background:var(--green-soft);}
+.game-companion-card small,.game-companion-card b{display:block;}
+.game-companion-card small{color:var(--green); font-size:9px; font-weight:900; letter-spacing:.09em;}
+.game-companion-card b{margin-top:3px; color:var(--green-dk); font-size:14px; font-weight:900;}
+.game-proof-form{display:grid; grid-template-columns:1fr 1.1fr auto; align-items:end; gap:9px;}
+.game-proof-field label{display:block; margin:0 0 4px 2px; color:var(--ink-soft); font-size:9px; font-weight:900;}
+.game-proof-form .game-action-button{margin:0; white-space:nowrap;}
+.game-request-list{display:flex; flex-direction:column; gap:10px;}
+.game-request-card{display:grid; grid-template-columns:86px minmax(0,1fr); gap:12px; padding:11px; border:1px solid #E6EBDD; border-radius:16px; background:#FCFDF9;}
+.game-request-card img{width:86px; height:86px; object-fit:cover; border-radius:12px; background:#EEF3E8;}
+.game-request-card b{display:block; color:var(--green-dk); font-size:13px; font-weight:900;}
+.game-request-card p{margin-top:4px; color:var(--ink-soft); font-size:10px; font-weight:700;}
+.game-request-actions{display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;}
+.game-request-actions button{padding:8px 11px; border-radius:10px; background:var(--green); color:#fff; font-size:10px; font-weight:900;}
+.game-request-actions button.reject{background:#FFF0F2; color:#A63449;}
+.game-garden-invitation{position:relative; overflow:hidden; margin-top:14px; padding:20px; border:2px solid #F3D877; border-radius:22px; background:radial-gradient(circle at 100% 0%,rgba(250,222,115,.5),transparent 40%),linear-gradient(135deg,#FFFBE6,#F0F8E7); text-align:center;}
+.game-garden-invitation small{color:#8B6B19; font-size:9px; font-weight:900; letter-spacing:.15em;}
+.game-garden-invitation h3{margin-top:5px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:27px; font-weight:800;}
+.game-garden-invitation p{margin-top:5px; color:var(--ink-soft); font-size:11px; font-weight:700;}
+.game-admin-tabs{margin-bottom:16px;}
+.game-roster-warning{margin-bottom:16px; padding:12px 14px; border:1px solid #F0D8AD; border-radius:14px; background:#FFF8E8; color:#735315; font-size:11px; font-weight:700; line-height:1.5;}
+.game-zones-card{margin-bottom:18px; padding:18px; border:1px solid #E6EBDD; border-radius:20px; background:#fff; box-shadow:var(--shadow);}
+.game-zones-head,.game-roster-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;}
+.game-zones-head h3,.game-roster-head h3{color:var(--green-dk); font-size:17px; font-weight:900;}
+.game-zones-head p,.game-roster-head p{margin-top:3px; color:var(--ink-soft); font-size:11px; font-weight:700;}
+.game-zone-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;}
+.game-zone-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid #E9EDE3; border-radius:13px; background:#FCFDF9;}
+.game-zone-row>span{color:var(--green-dk); font-size:11px; font-weight:900;}
+.game-zone-row input{width:180px; max-width:48%; padding:9px 10px; border:1.5px solid #E1E9DD; border-radius:10px; font-size:11px; font-weight:700;}
+.game-roster-head{flex-wrap:wrap; margin:18px 0 12px;}
+.game-roster-head input{flex:1; min-width:200px; padding:11px 13px; border:2px solid var(--line); border-radius:12px; font-size:13px;}
+.game-roster-table{min-width:1380px;}
+.game-roster-table td{padding:10px;}
+.game-roster-table input,.game-roster-table select{width:100%; min-width:110px; padding:8px 9px; border:1px solid #DCE5D8; border-radius:9px; background:#fff; color:var(--ink); font-size:11px; font-weight:700;}
+.game-roster-table input[type=date]{min-width:138px;}
+.game-roster-table .game-roster-name{min-width:150px;}
+.game-roster-table .game-roster-name b,.game-roster-table .game-roster-name small{display:block;}
+.game-roster-table .game-roster-name b{color:var(--green-dk); font-size:12px; font-weight:900;}
+.game-roster-table .game-roster-name small{margin-top:3px; color:var(--ink-soft); font-size:10px; font-weight:700;}
+.game-roster-table .game-roster-save{min-width:92px; padding:8px 10px; border-radius:9px; background:var(--green); color:#fff; font-size:10px; font-weight:900;}
+.game-roster-table .game-roster-save:disabled{opacity:.55; cursor:wait;}
+.game-roster-zone{display:block; min-width:100px; color:#876311; font-size:10px; font-weight:900; line-height:1.4;}
+.game-admin-status{padding:13px 15px; border-radius:14px; background:var(--green-soft); color:var(--green-dk); font-size:11px; font-weight:800; line-height:1.45;}
+@media (max-width:640px){
+  .game-quest-wrap{margin:14px 14px 0;}
+  .game-quest-card{padding:14px;}
+  .game-quest-heading h3{font-size:20px;}
+  .game-quest-steps{gap:7px;}
+  .game-quest-step{gap:6px; padding:8px;}
+  .game-quest-step b{font-size:10px;}
+  .game-answer-row{grid-template-columns:1fr; gap:8px;}
+  .game-answer-row>strong{grid-column:1;}
+  .game-proof-form{grid-template-columns:1fr;}
+  .game-proof-form .game-action-button{width:100%;}
+  .game-zone-list{grid-template-columns:1fr;}
+  .game-zones-head,.game-roster-head{align-items:stretch; flex-direction:column;}
+  .game-zone-row input{max-width:52%;}
+  .game-roster-head input{min-width:100%;}
+}
 @media (max-width:360px){.games-art{right:4px; transform:scale(.88); transform-origin:top right;}.games-hero-copy{max-width:68%;}.games-grid{grid-template-columns:1fr;}}
 
 /* (5) komentar nempel di slider welcoming */
@@ -1891,6 +2051,30 @@ label.btn-mini{display:inline-block; cursor:pointer;}
       <div class="p-banner-links">
         <div class="p-group-chip">KELOMPOK&nbsp;:&nbsp;<b id="p-group">—</b></div>
         <button class="p-garden-link" onclick="goTo('garden')">🗺️ Layout Lokasi ›</button>
+      </div>
+      <div class="p-banner-orders" aria-label="Pesanan konsumsi">
+        <div class="p-banner-orders-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c1.4 0 2.1 2.2 2.8 3.2 1 .7 3.2 1.4 3.2 2.8s-2.2 2.1-3.2 2.8c-.7 1-1.4 3.2-2.8 3.2s-2.1-2.2-2.8-3.2C8.2 10.9 6 10.2 6 8.8S8.2 6.7 9.2 6C9.9 5 10.6 2.8 12 2.8Z"/><circle cx="12" cy="8.8" r="1.5" fill="#005A2E"/></svg>
+          Pesanan konsumsi
+        </div>
+        <div class="p-banner-order food">
+          <span class="p-banner-order-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M3.5 3.5v5a2 2 0 0 0 4 0v-5M5.5 3.5v17M20 3.5c-2.4 2-3.5 4.5-3.5 7H20M20 10.5v10"/></svg>
+          </span>
+          <div class="p-banner-order-copy">
+            <small>MENU</small>
+            <b id="p-food-order">Belum diisi</b>
+          </div>
+        </div>
+        <div class="p-banner-order drink">
+          <span class="p-banner-order-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 5h12l-1.2 15H7.2L6 5ZM9 5V2h5l2 3M9 10h6"/></svg>
+          </span>
+          <div class="p-banner-order-copy">
+            <small>MINUMAN</small>
+            <b id="p-drink-order">Belum diisi</b>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2260,7 +2444,8 @@ label.btn-mini{display:inline-block; cursor:pointer;}
         <span class="games-art-flower">✿</span>
       </div>
     </section>
-    <div class="games-section-head"><div><h3>Pilih Game</h3><p>Ketuk Game untuk mulai bermain.</p></div><span>WAKTUNYA MAIN!</span></div>
+    <div id="game-quest-root"><div class="live-empty">Memuat Misi BLOOMS...</div></div>
+    <div class="games-section-head"><div><h3>Game Tambahan</h3><p>Game lain yang disiapkan panitia.</p></div><span>WAKTUNYA MAIN!</span></div>
     <div class="games-grid" id="games-grid"><div class="live-empty">Memuat...</div></div>
     <div class="games-note"><span>✨</span><div><b>Makin seru kalau bersama</b><p>Ajak teman, bermain bergantian, dan buat kompetisi kecil yang menyenangkan.</p></div></div>
   </div>
@@ -2442,6 +2627,10 @@ label.btn-mini{display:inline-block; cursor:pointer;}
             <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="M4 8.5h3L8.6 6h6.8L17 8.5h3V19H4z"/><circle cx="12" cy="13.3" r="3.4"/><path d="M17.3 11.2h.01"/></svg></div>
             <span class="event-day-copy"><small>AKSES CEPAT • HARI H</small><b>Photobooth</b><em>Kelola antrean dan panggil peserta berikutnya.</em></span>
           </button>
+          <button class="menu-card event-day-card event-consumption" onclick="cGoTo('consumption')">
+            <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="m4 8 8-4.5L20 8l-8 4.5L4 8Z"/><path d="M4 8v8l8 4.5 8-4.5V8M12 12.5v8"/></svg></div>
+            <span class="event-day-copy"><small>AKSES CEPAT • HARI H</small><b>Distribusi Konsumsi</b><em>Rekap pesanan dan tandai paket makanan yang sudah diambil.</em></span>
+          </button>
         </div>
       </div>
     </div>
@@ -2493,6 +2682,37 @@ label.btn-mini{display:inline-block; cursor:pointer;}
         <table><thead><tr><th>NAMA</th><th>NIM</th><th>KELOMPOK</th><th>STATUS</th><th>AKSI</th></tr></thead>
         <tbody id="ck-tbody"></tbody></table>
         <div id="ck-empty" class="empty-state hidden">Tidak ada peserta yang cocok dengan pencarian atau filter.</div>
+      </div>
+    </div>
+
+    <div class="c-page" data-cpage="consumption">
+      <div class="c-head">
+        <h2>Distribusi Konsumsi</h2>
+        <p>Rekap paket makanan peserta dan tandai saat sudah diambil. Minuman ditampilkan bersama pesanan peserta.</p>
+      </div>
+      <div class="stat-row consumption-stat-row">
+        <div class="stat-box checkin-stat-card consumption-stat-card consumption-stat-total">
+          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><path d="m4 8 8-4.5L20 8l-8 4.5L4 8Z"/><path d="M4 8v8l8 4.5 8-4.5V8M12 12.5v8"/></svg></span><span class="checkin-stat-chip">REKAP PESANAN</span></div>
+          <div class="n" id="consumption-total">0</div><div class="l">Total Paket Makanan</div><small class="checkin-stat-note">Satu paket per peserta dengan menu terisi</small>
+        </div>
+        <div class="stat-box checkin-stat-card consumption-stat-card consumption-stat-picked">
+          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span class="checkin-stat-chip">SELESAI</span></div>
+          <div class="n" id="consumption-picked">0</div><div class="l">Sudah Diambil</div><small class="checkin-stat-note">Paket makanan yang telah diserahkan</small>
+        </div>
+        <div class="stat-box checkin-stat-card consumption-stat-card consumption-stat-left">
+          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="checkin-stat-chip">TERSISA</span></div>
+          <div class="n" id="consumption-left">0</div><div class="l">Belum Diambil</div><small class="checkin-stat-note">Paket makanan yang masih perlu dibagikan</small>
+        </div>
+      </div>
+      <div class="toolbar consumption-toolbar">
+        <input type="search" id="consumption-search" placeholder="Cari nama atau NIM peserta..." oninput="drawConsumptionTable()" aria-label="Cari peserta atau NIM">
+      </div>
+      <div class="table-wrap">
+        <table class="consumption-table">
+          <thead><tr><th>NAMA PESERTA</th><th>MENU MAKANAN</th><th>MINUMAN</th><th>PENGAMBILAN</th></tr></thead>
+          <tbody id="consumption-tbody"></tbody>
+        </table>
+        <div id="consumption-empty" class="empty-state hidden">Belum ada peserta dengan pesanan konsumsi.</div>
       </div>
     </div>
 
@@ -2689,7 +2909,13 @@ label.btn-mini{display:inline-block; cursor:pointer;}
     </div>
 
     <div class="c-page" data-cpage="games">
-      <div class="c-head"><h2>Kelola Game</h2><p>Tambahkan tautan Game untuk peserta. Pilih logo dan buka akses saat Game siap.</p></div>
+      <div class="c-head">
+        <div class="tabs game-admin-tabs">
+          <button class="tab-btn active" onclick="cGoTo('games')">Kelola Game</button>
+          <button class="tab-btn" onclick="cGoTo('game-roster')">Data Peserta &amp; Garden Zone</button>
+        </div>
+        <h2>Kelola Game</h2><p>Atur game tambahan untuk peserta. Misi BLOOMS selalu tersedia terpisah di menu Game.</p>
+      </div>
       <div class="game-admin-hero">
         <div class="game-admin-copy">
           <span class="game-admin-kicker">✦ GAME CONTROL ROOM</span>
@@ -2714,6 +2940,43 @@ label.btn-mini{display:inline-block; cursor:pointer;}
         <button class="add-btn" id="game-save-btn" onclick="saveGames()" style="margin-left:auto;">Simpan Perubahan</button>
       </div>
       <div class="game-admin-footer"><span>💡</span><p><b>Tips:</b> gunakan tombol panah untuk mengatur urutan kartu Game yang dilihat peserta. Game berstatus nonaktif tetap tersimpan dan bisa diaktifkan lagi kapan saja.</p></div>
+      <section class="game-reset-card">
+        <div><h3>Reset progres misi</h3><p>Progres Misi 1 dan 2 serta permintaan companion akan direset untuk semua peserta. Data peserta, PIN, companion, divisi, dan pemetaan bunga tetap tersimpan.</p></div>
+        <button class="btn-mini watermelon" id="game-reset-progress-btn" onclick="resetGameProgress()">Reset Progres Misi</button>
+      </section>
+    </div>
+
+    <div class="c-page" data-cpage="game-roster">
+      <div class="c-head">
+        <div class="tabs game-admin-tabs">
+          <button class="tab-btn" onclick="cGoTo('games')">Kelola Game</button>
+          <button class="tab-btn active" onclick="cGoTo('game-roster')">Data Peserta &amp; Garden Zone</button>
+        </div>
+        <h2>Data Game Peserta</h2>
+        <p>Lengkapi data pribadi game, pasangan lintas kelompok, PIN, divisi, dan bunga Garden Zone setiap peserta.</p>
+      </div>
+      <div class="game-roster-warning">Tanggal lahir dan PIN disimpan di tabel privat dan hanya dikelola melalui panel panitia. Ekspor CSV memuat data sensitif—simpan dan bagikan dengan hati-hati. Swafoto misi memakai bucket <code>selfies</code> yang bersifat publik seperti swafoto presensi.</div>
+      <div class="game-admin-status hidden" id="game-roster-status" role="status"></div>
+      <section class="game-zones-card">
+        <div class="game-zones-head">
+          <div><h3>Kelola Garden Zone</h3><p>Tentukan nama bunga rahasia untuk tiap divisi. Peserta hanya melihat nama bunganya setelah semua misi selesai.</p></div>
+          <button class="add-btn" id="game-zones-save" onclick="saveGameGardenZones(this)">Simpan Pemetaan</button>
+        </div>
+        <div class="game-zone-list" id="game-zone-list"><div class="live-empty">Memuat divisi...</div></div>
+      </section>
+      <div class="game-roster-head">
+        <div><h3>Data semua peserta</h3><p id="game-roster-count">Memuat peserta...</p></div>
+        <button class="btn-mini blue" onclick="exportGameRosterCsv()">Ekspor CSV</button>
+        <input type="search" id="game-roster-search" placeholder="Cari nama, NIM, atau divisi..." oninput="drawGameRosterTable()" aria-label="Cari peserta game">
+      </div>
+      <datalist id="game-companion-options"></datalist>
+      <div class="table-wrap">
+        <table class="game-roster-table">
+          <thead><tr><th>PESERTA</th><th>KELOMPOK</th><th>TEMPAT LAHIR</th><th>TANGGAL LAHIR</th><th>COMPANION (NIM)</th><th>PIN PESERTA</th><th>DIVISI</th><th>GARDEN ZONE</th><th>AKSI</th></tr></thead>
+          <tbody id="game-roster-tbody"></tbody>
+        </table>
+        <div class="empty-state hidden" id="game-roster-empty">Tidak ada peserta yang cocok.</div>
+      </div>
     </div>
 
     <!-- ============ ABOUT EDITOR ============ -->
@@ -2920,6 +3183,9 @@ label.btn-mini{display:inline-block; cursor:pointer;}
     <button class="nav-btn cb-btn active" data-cnav="dashboard" onclick="cGoTo('dashboard')">
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 10v9h12v-9" stroke="currentColor" stroke-width="2"/></svg>
       Beranda</button>
+    <button class="nav-btn cb-btn" data-cnav="consumption" onclick="cGoTo('consumption')">
+      <svg viewBox="0 0 24 24" fill="none"><path d="m4 8 8-4.5L20 8l-8 4.5L4 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 8v8l8 4.5 8-4.5V8M12 12.5v8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      Konsumsi</button>
     <button class="nav-btn cb-btn" data-cnav="dbhub" onclick="cGoTo('groups')">
       <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="1.8"/></svg>
       Data Peserta</button>
@@ -3303,6 +3569,8 @@ function renderParticipantDashboard(){
   if(!currentUser) return;
   document.getElementById('p-name').textContent = currentUser.name;
   document.getElementById('p-group').textContent = currentUser.group || '—';
+  document.getElementById('p-food-order').textContent = String(currentUser.food_order || '').trim() || 'Belum diisi';
+  document.getElementById('p-drink-order').textContent = String(currentUser.drink_order || '').trim() || 'Belum diisi';
   document.getElementById('mc-checkin').classList.toggle('done', !!currentUser.checked_in);
   updateCheckinAlert();
   renderAbout();
@@ -6313,7 +6581,7 @@ document.addEventListener('keydown', event=>{
 function cGoTo(page){
   document.querySelectorAll('#committee-app .c-page').forEach(p=>p.classList.remove('active'));
   document.querySelector(`#committee-app .c-page[data-cpage="${page}"]`).classList.add('active');
-  const navKey = page==='profile' ? 'profile' : ((page==='groups'||page==='database') ? 'dbhub' : 'dashboard');
+  const navKey = page==='profile' ? 'profile' : (page==='consumption' ? 'consumption' : ((page==='groups'||page==='database'||page==='game-roster') ? 'dbhub' : 'dashboard'));
   document.querySelectorAll('.cb-btn').forEach(b=>b.classList.toggle('active', b.dataset.cnav===navKey));
   editorLoaded = false; window.scrollTo(0,0);
   renderCommitteePage(page);
@@ -6321,10 +6589,12 @@ function cGoTo(page){
 function renderCommitteePage(page){
   if(page==='dashboard') renderDashboardStats();
   if(page==='checkin') renderCheckinTable();
+  if(page==='consumption') renderConsumptionPage();
   if(page==='photobooth') renderPhotobooth();
   if(page==='satisfaction') loadSurveyLinkField();
   if(page==='database') renderDatabase();
   if(page==='groups') loadGroupsAdmin();
+  if(page==='game-roster') renderGameRosterAdmin();
   if(page==='sop' && !editorLoaded) loadSopEditor();
   if(page==='garden' && !editorLoaded) loadGardenAdmin();
   if(page==='about' && !editorLoaded) loadAboutEditor();
@@ -6333,6 +6603,84 @@ function renderCommitteePage(page){
   if(page==='dump') renderDumpPageC();
   if(page==='timekeeper') loadRundown();
   if(page==='profile' && !editorLoaded) loadCommitteeProfile();
+}
+
+let consumptionData = [];
+async function renderConsumptionPage(){
+  $id('consumption-tbody').innerHTML = '';
+  const empty = $id('consumption-empty');
+  empty.textContent = 'Memuat daftar pesanan…';
+  empty.classList.remove('hidden');
+  const { data, error } = await sb.from('participants')
+    .select('nim,name,food_order,drink_order,consumption_collected')
+    .eq('role','participant').order('name');
+  if(error){
+    console.error('Daftar distribusi konsumsi tidak dapat dimuat:', error);
+    consumptionData = [];
+    $id('consumption-tbody').innerHTML = '';
+    const empty = $id('consumption-empty');
+    empty.textContent = 'Daftar gagal dimuat. Pastikan kolom consumption_collected sudah tersedia di Supabase.';
+    empty.classList.remove('hidden');
+    toast('Daftar konsumsi tidak dapat dimuat. Periksa kolom status dan izin akses Supabase.', 'warn');
+    return;
+  }
+  consumptionData = data || [];
+  drawConsumptionTable();
+}
+
+function drawConsumptionTable(){
+  const body = $id('consumption-tbody');
+  if(!body) return;
+  const hasFoodOrder = u => String(u.food_order || '').trim().length > 0;
+  const hasDrinkOrder = u => String(u.drink_order || '').trim().length > 0;
+  const foodOrders = consumptionData.filter(hasFoodOrder);
+  const pickedUp = foodOrders.filter(u=>u.consumption_collected === true).length;
+  $id('consumption-total').textContent = foodOrders.length;
+  $id('consumption-picked').textContent = pickedUp;
+  $id('consumption-left').textContent = foodOrders.length - pickedUp;
+
+  const query = ($id('consumption-search').value || '').trim().toLowerCase();
+  const rows = consumptionData.filter(u=>hasFoodOrder(u) || hasDrinkOrder(u))
+    .filter(u=>(String(u.name || '') + ' ' + String(u.nim || '')).toLowerCase().includes(query));
+  body.innerHTML = rows.map(u=>{
+    const hasFood = hasFoodOrder(u);
+    const collected = hasFood && u.consumption_collected === true;
+    return `<tr class="consumption-row ${collected?'is-picked':''}">
+      <td><div class="consumption-person"><b>${escHTML(u.name)}</b><small>NIM ${escHTML(u.nim)}</small></div></td>
+      <td><div class="consumption-order ${hasFood?'':'empty'}">${hasFood?escHTML(u.food_order):'—'}</div></td>
+      <td><div class="consumption-order ${hasDrinkOrder(u)?'':'empty'}">${hasDrinkOrder(u)?escHTML(u.drink_order):'—'}</div></td>
+      <td>${hasFood
+        ? `<label class="consumption-check"><input class="consumption-check-input" type="checkbox" data-nim="${escHTML(u.nim)}" ${collected?'checked':''} aria-label="${collected?'Paket makanan sudah diambil':'Tandai paket makanan sudah diambil'} oleh ${escHTML(u.name)}" onchange="updateConsumptionCollected(this)"><span>${collected?'Sudah diambil':'Tandai diambil'}</span></label>`
+        : '<span class="consumption-no-food">Tidak ada menu makanan</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  const empty = $id('consumption-empty');
+  empty.textContent = rows.length
+    ? 'Tidak ada pesanan yang cocok dengan pencarian.'
+    : (consumptionData.some(u=>hasFoodOrder(u) || hasDrinkOrder(u))
+      ? 'Tidak ada pesanan yang cocok dengan pencarian.'
+      : 'Belum ada peserta dengan pesanan konsumsi.');
+  empty.classList.toggle('hidden', rows.length > 0);
+}
+
+async function updateConsumptionCollected(checkbox){
+  const participant = consumptionData.find(u=>String(u.nim) === checkbox.dataset.nim);
+  if(!participant || !String(participant.food_order || '').trim()) return;
+  const collected = checkbox.checked;
+  checkbox.disabled = true;
+  const { data, error } = await sb.from('participants')
+    .update({ consumption_collected: collected })
+    .eq('nim', participant.nim).eq('role','participant')
+    .select('nim').maybeSingle();
+  if(error || !data){
+    console.error('Status pengambilan konsumsi tidak dapat disimpan:', error || 'Peserta tidak ditemukan atau tidak dapat diperbarui.');
+    toast('Status pengambilan gagal disimpan. Periksa kolom dan izin pembaruan Supabase.', 'warn');
+    drawConsumptionTable();
+    return;
+  }
+  participant.consumption_collected = collected;
+  drawConsumptionTable();
 }
 
 /* (11) statistik dashboard baru */
@@ -6555,15 +6903,16 @@ const GAME_COLOR_CLASSES = ['mc-green','mc-pink','mc-orange','mc-blue','mc-olive
 const GAME_ICON_LABELS = { puzzle:'Teka-teki', dice:'Dadu', trophy:'Piala', cards:'Kartu', joystick:'Arkade', star:'Bintang' };
 async function renderGamesPage(){
   const grid = $id('games-grid'); if(!grid) return;
+  renderGameJourney();
   const { data, error } = await sb.from('games').select('*').eq('status','on').order('order_index',{ascending:true});
   if(error){
     console.error(error);
-    $id('games-count').textContent = '—';
+    $id('games-count').textContent = '1';
     grid.innerHTML = '<div class="games-empty"><span>🌱</span><b>Game sedang beristirahat</b><p>Game belum dapat dimuat. Silakan coba lagi nanti.</p></div>';
     return;
   }
   const rows = data || [];
-  $id('games-count').textContent = rows.length;
+  $id('games-count').textContent = rows.length + 1;
   grid.innerHTML = rows.length ? rows.map((g,i)=>`
     <a class="game-launch-card ${GAME_COLOR_CLASSES[i % GAME_COLOR_CLASSES.length]}" href="${escHTML(g.link)}" target="_blank" rel="noopener noreferrer" aria-label="Mainkan ${escHTML(g.title)}">
       <span class="game-launch-top">
@@ -6574,6 +6923,218 @@ async function renderGamesPage(){
       <span class="game-launch-cta">MAIN SEKARANG&nbsp; →</span>
     </a>`).join('') : '<div class="games-empty"><span>🌱</span><b>Game baru akan segera hadir</b><p>Belum ada Game yang tersedia. Cek lagi nanti, ya!</p></div>';
 }
+
+async function renderGameJourney(){
+  const root = $id('game-quest-root');
+  if(!root || !currentUser) return;
+  root.innerHTML = '<div class="live-empty">Memuat progres misi...</div>';
+  const { data, error } = await sb.rpc('game_get_state', {
+    p_nim:String(currentUser.nim),
+    p_password:String(currentUser.password)
+  });
+  if(error){
+    console.error('Progres Misi BLOOMS tidak dapat dimuat:', error);
+    root.innerHTML = '<div class="game-quest-wrap"><div class="game-quest-card"><b>Misi BLOOMS belum dapat dimuat.</b><p class="game-mission-message">Panitia perlu menjalankan blooms_game_migration.sql dan memastikan akses Supabase tersedia.</p></div></div>';
+    return;
+  }
+  drawGameJourney(data || {});
+}
+
+function drawGameJourney(state){
+  const root = $id('game-quest-root');
+  if(!root) return;
+  const missionOne = state.mission_one_complete === true;
+  const missionTwo = state.mission_two_complete === true;
+  const groupSize = Math.max(0, Number(state.group_size) || 0);
+  const incoming = Array.isArray(state.incoming_requests) ? state.incoming_requests : [];
+  const outgoing = state.outgoing_request || null;
+  const companion = state.companion || null;
+  const invitation = state.garden_invitation || '';
+  const answerRows = Array.from({length:groupSize}, (_,i)=>`
+    <div class="game-answer-row">
+      <strong>ANGGOTA ${i+1}</strong>
+      <div class="game-answer-field"><label>Nama lengkap</label><input type="text" data-game-answer="name" autocomplete="off" required></div>
+      <div class="game-answer-field"><label>Tempat lahir</label><input type="text" data-game-answer="birth_place" autocomplete="off" required></div>
+      <div class="game-answer-field"><label>Tanggal lahir</label><input type="date" data-game-answer="birth_date" required></div>
+    </div>`).join('');
+  const missionOneContent = missionOne
+    ? '<div class="game-mission-message good">✓ Cap benar! Seluruh anggota kelompok berhasil diverifikasi. Misi 2 terbuka.</div>'
+    : groupSize
+      ? `<form onsubmit="submitGameMissionOne(event)">
+          <div class="game-answer-list">${answerRows}</div>
+          <button class="game-action-button" type="submit">Verifikasi Jawaban</button>
+          <div class="game-mission-message hidden" id="game-mission-one-feedback" role="status"></div>
+        </form>`
+      : '<div class="game-mission-message">Kamu belum terdaftar dalam kelompok. Minta panitia memperbarui kelompokmu.</div>';
+  const missionTwoContent = !missionOne
+    ? '<div class="game-mission-message">Selesaikan Misi 1 untuk membuka misi ini.</div>'
+    : missionTwo
+      ? '<div class="game-mission-message good">✓ Companion sudah menyetujui perkenalanmu. Misi 2 selesai!</div>'
+      : !companion
+        ? '<div class="game-mission-message">Companion belum ditentukan. Hubungi panitia untuk melengkapi pembagian.</div>'
+        : `<div class="game-companion-card"><div><small>COMPANION-MU</small><b>${escHTML(companion.name || 'Peserta')}</b></div><span class="pill pill-green">Kelompok ${escHTML(companion.group || '—')}</span></div>
+          ${outgoing && outgoing.status === 'pending'
+            ? '<div class="game-mission-message">Permintaan perkenalan sudah dikirim. Menunggu persetujuan companion. Tekan “Perbarui” untuk memeriksa status terbaru.</div>'
+            : outgoing && outgoing.status === 'rejected'
+              ? '<div class="game-mission-message">Permintaan sebelumnya belum disetujui. Periksa kembali PIN dan kirim swafoto baru untuk mencoba lagi.</div>'
+              : ''}
+          ${!outgoing || outgoing.status === 'rejected'
+            ? `<form class="game-proof-form" onsubmit="submitGameCompanionProof(event)">
+                <div class="game-proof-field"><label>PIN PESERTA COMPANION</label><input type="password" name="companion_pin" inputmode="numeric" autocomplete="off" required></div>
+                <div class="game-proof-field"><label>SWAFOTO BERSAMA</label><input type="file" name="selfie" accept="image/png,image/jpeg,image/webp" capture="user" required></div>
+                <button class="game-action-button" type="submit">Kirim Permintaan</button>
+              </form>`
+            : ''}`;
+  const incomingContent = incoming.length ? incoming.map(request=>`
+    <article class="game-request-card">
+      <img src="${escHTML(request.selfie_url)}" alt="Swafoto permintaan perkenalan dari ${escHTML(request.requester_name)}" loading="lazy">
+      <div><b>${escHTML(request.requester_name)}</b><p>Ingin menyelesaikan Misi 2 bersamamu. Periksa swafoto lalu pilih tanggapan.</p>
+        <div class="game-request-actions">
+          <button type="button" onclick="respondGameCompanionRequest(${Number(request.id)},true)">Setujui</button>
+          <button class="reject" type="button" onclick="respondGameCompanionRequest(${Number(request.id)},false)">Tolak</button>
+        </div>
+      </div>
+    </article>`).join('') : '<div class="game-mission-message">Belum ada permintaan perkenalan untukmu.</div>';
+  const invitationContent = missionOne && missionTwo
+    ? invitation
+      ? `<div class="game-garden-invitation"><small>UNDANGAN AKHIR • GARDEN ZONE</small><h3>${escHTML(invitation)}</h3><p>Selamat! Kamu resmi diundang bergabung ke Garden Zone-mu.</p></div>`
+      : '<div class="game-mission-message">Misi selesai! Panitia sedang menyiapkan nama bunga Garden Zone-mu.</div>'
+    : '';
+
+  root.innerHTML = `
+    <div class="game-quest-wrap">
+      <div class="game-quest-card">
+        <div class="game-quest-heading">
+          <div><small>PETUALANGAN BLOOMS</small><h3>Dua Misi, Satu Garden</h3><p>Kenali teman kelompokmu, temukan companion, lalu buka undangan Garden Zone.</p></div>
+          <button type="button" class="game-quest-refresh" onclick="renderGameJourney()">↻ Perbarui</button>
+        </div>
+        <div class="game-quest-steps">
+          <div class="game-quest-step ${missionOne?'done':'active'}"><span class="game-quest-step-n">${missionOne?'✓':'01'}</span><div><b>Kenalan dengan kelompok</b><small>${missionOne?'SELESAI':'MISI PERTAMA'}</small></div></div>
+          <div class="game-quest-step ${missionTwo?'done':missionOne?'active':'locked'}"><span class="game-quest-step-n">${missionTwo?'✓':missionOne?'02':'🔒'}</span><div><b>Temukan companion</b><small>${missionTwo?'SELESAI':missionOne?'MISI TERBUKA':'TERKUNCI'}</small></div></div>
+        </div>
+        <section class="game-mission-panel">
+          <div class="game-mission-title"><span>01</span><div><b>Yuk kenalan dengan teman kelompokmu</b><small>Isi nama lengkap, tempat lahir, dan tanggal lahir seluruh anggota kelompok (${groupSize} orang).</small></div></div>
+          ${missionOneContent}
+        </section>
+        <section class="game-mission-panel ${missionOne?'':'locked'}">
+          <div class="game-mission-title"><span>${missionTwo?'✓':'02'}</span><div><b>Kenalan dengan companion</b><small>Perkenalan harus dikonfirmasi oleh companion-mu.</small></div></div>
+          ${missionTwoContent}
+        </section>
+        <section class="game-mission-panel">
+          <div class="game-mission-title"><span>✉</span><div><b>Permintaan perkenalan</b><small>Setujui atau tolak permintaan yang masuk ke akunmu.</small></div></div>
+          <div class="game-request-list">${incomingContent}</div>
+        </section>
+        ${invitationContent}
+      </div>
+    </div>`;
+}
+
+async function submitGameMissionOne(event){
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const feedback = form.querySelector('#game-mission-one-feedback');
+  const answers = [...form.querySelectorAll('.game-answer-row')].map(row=>({
+    name:row.querySelector('[data-game-answer="name"]').value.trim(),
+    birth_place:row.querySelector('[data-game-answer="birth_place"]').value.trim(),
+    birth_date:row.querySelector('[data-game-answer="birth_date"]').value
+  }));
+  button.disabled = true;
+  button.textContent = 'Memeriksa...';
+  const { data, error } = await sb.rpc('game_verify_group_mission', {
+    p_nim:String(currentUser.nim),
+    p_password:String(currentUser.password),
+    p_answers:answers
+  });
+  button.disabled = false;
+  button.textContent = 'Verifikasi Jawaban';
+  if(error){
+    console.error('Jawaban Misi 1 tidak dapat diverifikasi:', error);
+    feedback.textContent = 'Verifikasi belum berhasil. Coba lagi atau hubungi panitia.';
+    feedback.classList.remove('hidden');
+    return;
+  }
+  if(!data || data.complete !== true){
+    feedback.textContent = 'Belum tepat. Periksa kembali nama, tempat lahir, dan tanggal lahir semua anggota.';
+    feedback.classList.remove('hidden');
+    return;
+  }
+  toast('Cap benar! Misi 1 selesai dan Misi 2 terbuka.', 'good');
+  burstConfetti();
+  renderGameJourney();
+}
+
+async function submitGameCompanionProof(event){
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const pin = form.elements.companion_pin.value.trim();
+  const file = form.elements.selfie.files[0];
+  if(!file || !/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 5*1024*1024){
+    toast('Pilih swafoto PNG, JPG, atau WEBP maksimal 5 MB.', 'warn');
+    return;
+  }
+  button.disabled = true;
+  button.textContent = 'Memeriksa PIN...';
+  let uploadedPath = null;
+  try{
+    const identity = { p_nim:String(currentUser.nim), p_password:String(currentUser.password) };
+    const { data: pinResult, error: pinError } = await sb.rpc('game_validate_companion_pin', {
+      ...identity, p_companion_pin:pin
+    });
+    if(pinError) throw pinError;
+    if(!pinResult || pinResult.valid !== true){
+      toast('PIN companion belum benar.', 'warn');
+      return;
+    }
+
+    button.textContent = 'Mengunggah swafoto...';
+    const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+    const safeNim = String(currentUser.nim).replace(/[^a-zA-Z0-9_-]/g, '');
+    uploadedPath = `game_${safeNim}_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${extension}`;
+    const { error: uploadError } = await sb.storage.from('selfies').upload(uploadedPath, file, {
+      contentType:file.type, upsert:false
+    });
+    if(uploadError) throw uploadError;
+    const selfieUrl = sb.storage.from('selfies').getPublicUrl(uploadedPath).data.publicUrl;
+
+    button.textContent = 'Mengirim permintaan...';
+    const { error: requestError } = await sb.rpc('game_submit_companion_request', {
+      ...identity, p_companion_pin:pin, p_selfie_url:selfieUrl
+    });
+    if(requestError) throw requestError;
+    uploadedPath = null;
+    toast('Permintaan terkirim. Tunggu persetujuan companion-mu.', 'good');
+    renderGameJourney();
+  }catch(error){
+    console.error('Permintaan companion tidak dapat dikirim:', error);
+    if(uploadedPath){
+      const { error: removeError } = await sb.storage.from('selfies').remove([uploadedPath]);
+      if(removeError) console.error('Swafoto yang gagal dikirim tidak dapat dihapus:', removeError);
+    }
+    toast('Permintaan tidak dapat dikirim. Periksa izin bucket selfie dan coba lagi.', 'warn');
+  }finally{
+    if(button.isConnected){ button.disabled = false; button.textContent = 'Kirim Permintaan'; }
+  }
+}
+
+async function respondGameCompanionRequest(requestId, approve){
+  if(!Number.isSafeInteger(requestId) || requestId < 1) return;
+  const { error } = await sb.rpc('game_respond_companion_request', {
+    p_nim:String(currentUser.nim),
+    p_password:String(currentUser.password),
+    p_request_id:requestId,
+    p_approve:approve
+  });
+  if(error){
+    console.error('Permintaan companion tidak dapat ditanggapi:', error);
+    toast('Permintaan tidak dapat diperbarui. Tekan Perbarui lalu coba lagi.', 'warn');
+    return;
+  }
+  toast(approve ? 'Permintaan perkenalan disetujui.' : 'Permintaan perkenalan ditolak.', approve?'good':'info');
+  renderGameJourney();
+}
+
 let gameDraft = [];
 async function loadGameEditor(){
   editorLoaded = true;
@@ -7080,6 +7641,221 @@ async function saveDateTimeLoc(){
     toast('Hari, waktu, dan lokasi berhasil disimpan!', 'good');
   }catch(e){ console.error(e); toast('Hari, waktu, dan lokasi tidak dapat disimpan.', 'warn'); }
   finally{ btn.disabled = false; btn.textContent = 'Simpan Hari, Waktu, dan Lokasi'; }
+}
+
+let gameRosterParticipants = [];
+let gameRosterZones = [];
+
+function gameAdminIdentity(){
+  return {
+    p_admin_nim:String(currentUser.nim),
+    p_admin_password:String(currentUser.password)
+  };
+}
+
+async function renderGameRosterAdmin(){
+  const status = $id('game-roster-status');
+  if(!status) return;
+  status.textContent = 'Memuat data peserta dan Garden Zone...';
+  status.classList.remove('hidden');
+  try{
+    const { data, error } = await sb.rpc('game_admin_get_roster', gameAdminIdentity());
+    if(error) throw error;
+    gameRosterParticipants = data && Array.isArray(data.participants) ? data.participants : [];
+    gameRosterZones = data && Array.isArray(data.zones) ? data.zones : [];
+    status.textContent = `Data berhasil dimuat untuk ${gameRosterParticipants.length} peserta.`;
+    drawGameGardenZones();
+    drawGameRosterTable();
+  }catch(error){
+    console.error('Data roster game tidak dapat dimuat:', error);
+    status.textContent = 'Data game belum dapat dimuat. Pastikan blooms_game_migration.sql sudah dijalankan dan akun memiliki akses panitia.';
+    gameRosterParticipants = [];
+    gameRosterZones = [];
+    drawGameGardenZones();
+    drawGameRosterTable();
+    toast('Data peserta game tidak dapat dimuat.', 'warn');
+  }
+}
+
+function drawGameGardenZones(){
+  const list = $id('game-zone-list');
+  if(!list) return;
+  list.innerHTML = gameRosterZones.map(zone=>`
+    <label class="game-zone-row" data-division="${escHTML(zone.division_name)}">
+      <span>${escHTML(zone.division_name)}</span>
+      <input type="text" data-game-flower value="${escHTML(zone.flower_name || '')}" maxlength="100" placeholder="Masukkan nama bunga">
+    </label>`).join('');
+}
+
+function gameFlowerForDivision(division){
+  const zone = gameRosterZones.find(item=>item.division_name === division);
+  return zone ? zone.flower_name || '' : '';
+}
+
+function updateGameRosterZone(select){
+  const row = select.closest('tr');
+  if(!row) return;
+  const flower = gameFlowerForDivision(select.value);
+  const label = row.querySelector('.game-roster-zone');
+  if(label) label.textContent = flower || 'Belum dipetakan';
+}
+
+function drawGameRosterTable(){
+  const body = $id('game-roster-tbody');
+  if(!body) return;
+  const query = ($id('game-roster-search').value || '').trim().toLocaleLowerCase();
+  const visible = gameRosterParticipants.filter(person=>{
+    const haystack = [
+      person.name, person.nim, person.group, person.companion_name,
+      person.companion_nim, person.division_name, person.garden_zone
+    ].join(' ').toLocaleLowerCase();
+    return haystack.includes(query);
+  });
+  $id('game-roster-count').textContent = `${visible.length} dari ${gameRosterParticipants.length} peserta`;
+  $id('game-companion-options').innerHTML = gameRosterParticipants.map(person=>
+    `<option value="${escHTML(person.nim)}" label="${escHTML(`${person.name || ''} • Kelompok ${person.group || '—'}`)}"></option>`
+  ).join('');
+  $id('game-roster-empty').classList.toggle('hidden', visible.length > 0);
+  body.innerHTML = visible.map(person=>{
+    const divisionOptions = gameRosterZones.map(zone=>
+      `<option value="${escHTML(zone.division_name)}" ${person.division_name === zone.division_name ? 'selected' : ''}>${escHTML(zone.division_name)}</option>`
+    ).join('');
+    return `<tr data-participant-nim="${escHTML(person.nim)}">
+      <td class="game-roster-name"><b>${escHTML(person.name || '—')}</b><small>NIM ${escHTML(person.nim)}</small></td>
+      <td>${escHTML(person.group || 'Belum dikelompokkan')}</td>
+      <td><input type="text" data-game-field="birth_place" value="${escHTML(person.birth_place || '')}" maxlength="120" placeholder="Tempat lahir" aria-label="Tempat lahir ${escHTML(person.name)}"></td>
+      <td><input type="date" data-game-field="birth_date" value="${escHTML(person.birth_date || '')}" aria-label="Tanggal lahir ${escHTML(person.name)}"></td>
+      <td><input type="text" data-game-field="companion_nim" list="game-companion-options" value="${escHTML(person.companion_nim || '')}" placeholder="NIM companion" aria-label="NIM companion ${escHTML(person.name)}"></td>
+      <td><input type="password" data-game-field="participant_pin" value="${escHTML(person.participant_pin || '')}" maxlength="40" autocomplete="new-password" placeholder="PIN peserta" aria-label="PIN peserta ${escHTML(person.name)}"></td>
+      <td><select data-game-field="division_name" onchange="updateGameRosterZone(this)" aria-label="Divisi ${escHTML(person.name)}"><option value="">Pilih divisi</option>${divisionOptions}</select><small class="game-roster-zone">${escHTML(person.garden_zone || 'Belum dipetakan')}</small></td>
+      <td><button class="game-roster-save" type="button" onclick="saveGameRosterProfile(this)">Simpan</button></td>
+    </tr>`;
+  }).join('');
+}
+
+async function saveGameRosterProfile(button){
+  const row = button.closest('tr');
+  if(!row) return;
+  const field = name=>row.querySelector(`[data-game-field="${name}"]`).value.trim();
+  const participantNim = row.dataset.participantNim;
+  const profile = {
+    p_participant_nim:participantNim,
+    p_birth_place:field('birth_place'),
+    p_birth_date:row.querySelector('[data-game-field="birth_date"]').value || null,
+    p_companion_nim:field('companion_nim'),
+    p_participant_pin:field('participant_pin'),
+    p_division_name:field('division_name')
+  };
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+  try{
+    const { error } = await sb.rpc('game_admin_save_profile', {
+      ...gameAdminIdentity(), ...profile
+    });
+    if(error) throw error;
+    const person = gameRosterParticipants.find(item=>String(item.nim) === String(participantNim));
+    if(person){
+      Object.assign(person, {
+        birth_place:profile.p_birth_place,
+        birth_date:profile.p_birth_date,
+        companion_nim:profile.p_companion_nim,
+        companion_name:(gameRosterParticipants.find(item=>String(item.nim) === profile.p_companion_nim) || {}).name || '',
+        participant_pin:profile.p_participant_pin,
+        division_name:profile.p_division_name,
+        garden_zone:gameFlowerForDivision(profile.p_division_name)
+      });
+    }
+    const zoneLabel = row.querySelector('.game-roster-zone');
+    if(zoneLabel) zoneLabel.textContent = gameFlowerForDivision(profile.p_division_name) || 'Belum dipetakan';
+    button.textContent = 'Tersimpan';
+    toast(`Data ${person ? person.name : 'peserta'} berhasil disimpan.`, 'good');
+  }catch(error){
+    console.error(`Profil game peserta ${participantNim} tidak dapat disimpan:`, error);
+    button.textContent = 'Coba lagi';
+    toast(error.message || 'Profil peserta tidak dapat disimpan. Periksa data companion dan coba lagi.', 'warn');
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function saveGameGardenZones(button){
+  const rows = [...document.querySelectorAll('#game-zone-list .game-zone-row')];
+  const zones = rows.map(row=>({
+    division_name:row.dataset.division,
+    flower_name:row.querySelector('[data-game-flower]').value.trim()
+  }));
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+  try{
+    const { error } = await sb.rpc('game_admin_save_zones', {
+      ...gameAdminIdentity(), p_zones:zones
+    });
+    if(error) throw error;
+    gameRosterZones = zones;
+    gameRosterParticipants.forEach(person=>{
+      person.garden_zone = gameFlowerForDivision(person.division_name);
+    });
+    document.querySelectorAll('#game-roster-tbody tr').forEach(row=>{
+      const person = gameRosterParticipants.find(item=>String(item.nim) === row.dataset.participantNim);
+      const label = row.querySelector('.game-roster-zone');
+      if(label) label.textContent = person && person.garden_zone || 'Belum dipetakan';
+    });
+    toast('Pemetaan nama bunga Garden Zone berhasil disimpan.', 'good');
+    button.textContent = 'Tersimpan';
+  }catch(error){
+    console.error('Pemetaan Garden Zone tidak dapat disimpan:', error);
+    toast(error.message || 'Pemetaan Garden Zone tidak dapat disimpan.', 'warn');
+    button.textContent = 'Simpan Pemetaan';
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function resetGameProgress(){
+  if(!confirm('Reset progres misi untuk SEMUA peserta? Progres Misi 1 dan 2 serta permintaan companion akan dihapus. Data peserta, PIN, companion, divisi, dan pemetaan Garden Zone tetap tersimpan.')) return;
+  const button = $id('game-reset-progress-btn');
+  button.disabled = true;
+  button.textContent = 'Mereset...';
+  try{
+    const { data, error } = await sb.rpc('game_admin_reset_progress', gameAdminIdentity());
+    if(error) throw error;
+    toast(`Progres misi berhasil direset untuk semua peserta. (${data.progress_rows} progres, ${data.request_rows} permintaan)`, 'good');
+  }catch(error){
+    console.error('Reset progres game tidak berhasil:', error);
+    toast(error.message || 'Progres game tidak dapat direset. Coba lagi atau hubungi administrator.', 'warn');
+  }finally{
+    button.disabled = false;
+    button.textContent = 'Reset Progres Misi';
+  }
+}
+
+function exportGameRosterCsv(){
+  if(!gameRosterParticipants.length){
+    toast('Belum ada data peserta untuk diekspor.', 'warn');
+    return;
+  }
+  const csvValue = value=>{
+    let text = String(value == null ? '' : value);
+    if(/^[=+\-@]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+  const rows = [
+    ['Nama Peserta','NIM','Kelompok','Tempat Lahir','Tanggal Lahir','Companion','PIN Peserta','Divisi','Garden Zone'],
+    ...gameRosterParticipants.map(person=>[
+      person.name, person.nim, person.group, person.birth_place, person.birth_date,
+      person.companion_name ? `${person.companion_name} (${person.companion_nim || ''})` : person.companion_nim,
+      person.participant_pin, person.division_name, gameFlowerForDivision(person.division_name)
+    ])
+  ];
+  const csv = '\uFEFF' + rows.map(row=>row.map(csvValue).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'blooms-game-peserta.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
 }
 </script>
 </body>
