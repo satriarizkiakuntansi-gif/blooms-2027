@@ -200,6 +200,7 @@ svg.fl{display:block;}
 .c-topbar{display:none;}
 .c-page{display:none; animation:fadeIn .2s ease;}
 .c-page.active{display:block;}
+.c-page[data-cpage="photobooth-software"]{animation:none;}
 .c-head{margin-bottom:22px;}
 .c-head h2{font-size:24px; font-weight:800;}
 .c-head p{color:var(--ink-soft); font-size:14px; margin-top:4px;}
@@ -447,6 +448,16 @@ svg.fl,.flower{display:none;}
 .ticket-card .tk-num{font-family:'Fraunces',serif; font-size:66px; font-weight:800; margin:4px 0 12px; line-height:1;}
 .ticket-card .tk-ahead{display:inline-block; background:rgba(255,255,255,.24); padding:8px 16px; border-radius:100px; font-size:13px; font-weight:800;}
 .ticket-skip-note{display:inline-block; margin-top:11px; padding:7px 12px; border:1px solid rgba(255,255,255,.32); border-radius:100px; background:rgba(116,35,52,.2); font-size:11px; font-weight:900; letter-spacing:.02em;}
+.queue-photo-result{margin:18px 20px 0; padding:17px; border:1px solid #E8D6C8; border-radius:22px; background:linear-gradient(145deg,#fff,#FFF7EA); box-shadow:var(--shadow);}
+.queue-photo-result h3{color:var(--green-dk); font-family:'Fraunces',serif; font-size:20px;}
+.queue-photo-result p{margin:4px 0 12px; color:var(--ink-soft); font-size:11px; font-weight:700;}
+.queue-photo-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px;}
+.queue-photo-item{overflow:hidden; border:1px solid #EADDD2; border-radius:15px; background:#fff;}
+.queue-photo-item img{display:block; width:100%; max-height:300px; object-fit:contain; background:#F8F3EB;}
+.queue-photo-item>div{padding:10px;}
+.queue-photo-item small{display:block; margin-bottom:8px; color:var(--ink-soft); font-size:10px; font-weight:800;}
+.queue-photo-item button{width:100%; padding:10px; border-radius:11px; font-weight:900;}
+.queue-photo-status{margin-top:10px; color:var(--ink-soft); font-size:11px; font-weight:800;}
 .ticket-note{font-size:12.5px; color:var(--ink-soft); text-align:center; padding:12px 28px 0; line-height:1.6;}
 .ticket-actions{display:flex; gap:10px; padding:16px 20px 0;}
 .ticket-actions button{flex:1; padding:13px; border-radius:14px; font-weight:800; font-size:13px;}
@@ -608,6 +619,161 @@ tr:hover td{background:#FBFCF4;}
 .pb-queue-card #pb-toggle-btn{width:100%; min-height:46px; border-radius:14px; font-size:13px;}
 .pb-queue-card .pb-reset-btn{width:100%; margin:0; padding:11px; border-radius:14px;}
 .pb-queue-hint{margin:0; color:#8C7A8F; font-size:10px; font-weight:700; line-height:1.4; text-align:center;}
+.photobooth-software{position:relative; min-height:calc(100vh - 90px); overflow:hidden; padding:24px; border:1px solid #EAD9C6; border-radius:28px; background:radial-gradient(circle at 12% 0%,rgba(255,230,155,.7),transparent 30%),radial-gradient(circle at 100% 100%,rgba(245,150,173,.34),transparent 35%),linear-gradient(145deg,#FFF9E8,#F7EAF0 55%,#E8F4E8); color:#3F3340;}
+.photobooth-software:fullscreen{width:100vw; height:100vh; min-height:100vh; box-sizing:border-box; overflow:hidden; padding:clamp(18px,3vw,42px); border:0; border-radius:0;}
+.photobooth-soft-header{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:5px 4px 20px; border-bottom:1px solid rgba(107,67,84,.14);}
+.photobooth-soft-brand{display:flex; align-items:center; gap:13px;}
+.photobooth-soft-mark{display:grid; width:52px; height:52px; flex:none; place-items:center; border-radius:18px; background:linear-gradient(145deg,#F07891,#CB416B); color:#fff; font-size:28px; box-shadow:0 12px 24px -14px #9F3157;}
+.photobooth-soft-brand small{display:block; color:#A6646C; font-size:9px; font-weight:900; letter-spacing:.18em;}
+.photobooth-soft-brand h2{margin-top:3px; color:#613652; font-family:'Fraunces',serif; font-size:clamp(20px,2.4vw,30px); font-weight:800;}
+.photobooth-soft-actions{display:flex; align-items:center; gap:8px;}
+.photobooth-soft-actions button{padding:10px 13px; border:1px solid rgba(99,55,77,.18); border-radius:12px; background:rgba(255,255,255,.72); color:#613652; font-size:11px; font-weight:900;}
+.photobooth-soft-scroll{max-width:1280px; margin:0 auto; padding:18px 4px 30px;}
+.photobooth-soft-hero{position:relative; overflow:hidden; padding:clamp(22px,4vw,42px); border:1px solid rgba(255,255,255,.75); border-radius:27px; background:radial-gradient(circle at 92% 10%,rgba(255,222,127,.56),transparent 24%),linear-gradient(120deg,#6E2F59,#A63F68 52%,#E27583); color:#fff; box-shadow:0 22px 40px -28px rgba(89,35,73,.65);}
+.photobooth-soft-hero::after{position:absolute; right:3%; bottom:-55px; color:rgba(255,255,255,.12); content:'✿'; font-size:180px; line-height:1;}
+.photobooth-soft-hero>*{position:relative; z-index:1;}
+.photobooth-soft-hero small{font-size:9px; font-weight:900; letter-spacing:.18em; color:#FFE8AC;}
+.photobooth-soft-hero h1{max-width:700px; margin-top:8px; font-family:'Fraunces',serif; font-size:clamp(27px,4.2vw,48px); line-height:1.08;}
+.photobooth-soft-hero p{max-width:620px; margin-top:10px; color:rgba(255,255,255,.83); font-size:13px; font-weight:700; line-height:1.55;}
+.photobooth-soft-main-actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin:20px 0;}
+.photobooth-soft-main-button{display:flex; min-height:130px; align-items:center; gap:17px; padding:22px; border:1px solid rgba(255,255,255,.9); border-radius:23px; color:#fff; text-align:left; box-shadow:0 18px 35px -24px rgba(82,39,68,.6); transition:transform .2s,box-shadow .2s;}
+.photobooth-soft-main-button:hover{transform:translateY(-3px); box-shadow:0 22px 36px -22px rgba(82,39,68,.65);}
+.photobooth-soft-main-button.start{background:linear-gradient(135deg,#118751,#075A3B);}
+.photobooth-soft-main-button.history{background:linear-gradient(135deg,#397FC6,#315A9A);}
+.photobooth-soft-main-button>span:first-child{display:grid; width:58px; height:58px; flex:none; place-items:center; border:1px solid rgba(255,255,255,.32); border-radius:19px; background:rgba(255,255,255,.17); font-size:28px;}
+.photobooth-soft-main-button b{display:block; font-size:clamp(16px,2vw,22px); font-weight:900; letter-spacing:.035em;}
+.photobooth-soft-main-button small{display:block; margin-top:5px; color:rgba(255,255,255,.78); font-size:11px; font-weight:700; line-height:1.4;}
+.photobooth-settings-card{display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,.48fr); gap:20px; align-items:center; padding:20px; border:1px solid #E6DCCF; border-radius:22px; background:rgba(255,255,255,.82); box-shadow:0 16px 30px -26px rgba(61,31,69,.38);}
+.photobooth-settings-copy h3{color:#613652; font-size:15px; font-weight:900;}
+.photobooth-settings-copy p{margin-top:5px; color:#786A73; font-size:11px; font-weight:700; line-height:1.5;}
+.photobooth-template-upload{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:13px;}
+.photobooth-template-upload input[type=file]{max-width:100%; font-size:11px;}
+.photobooth-template-preview{display:block; width:min(100%,160px); max-height:250px; margin:12px auto 0; object-fit:contain; border:1px solid #EFE2DA; border-radius:14px; background:#F8F3EB;}
+.photobooth-template-status{min-height:17px; margin-top:9px; color:#37734F; font-size:10px; font-weight:800;}
+.photobooth-template-status.error{color:#B43E4E;}
+.photobooth-kiosk-note{margin-top:12px; padding:11px 13px; border-radius:13px; background:#FFF5D9; color:#72521E; font-size:10px; font-weight:700; line-height:1.5;}
+.photobooth-kiosk-note code{font-size:10px; font-weight:900;}
+.photobooth-camera-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px;}
+.photobooth-camera-top h3{color:#603552; font-family:'Fraunces',serif; font-size:22px;}
+.photobooth-camera-stage{position:relative; display:grid; min-height:min(59vh,650px); place-items:center; overflow:hidden; border:1px solid rgba(255,255,255,.2); border-radius:24px; background:#17151B; box-shadow:0 20px 35px -25px rgba(53,21,45,.8);}
+.photobooth-camera-stage video{display:block; width:100%; height:100%; max-height:65vh; aspect-ratio:16/9; object-fit:cover; transform:scaleX(-1);}
+.photobooth-camera-placeholder{padding:30px; color:#FFF5D9; font-size:13px; font-weight:800; text-align:center;}
+.photobooth-countdown{position:absolute; inset:0; z-index:2; display:grid; place-items:center; background:rgba(17,12,24,.08); color:rgba(255,255,255,.98); font-family:'Nunito',sans-serif; font-size:clamp(90px,18vw,220px); font-weight:700; text-shadow:0 8px 36px rgba(0,0,0,.5); pointer-events:none;}
+.photobooth-flash{position:absolute; inset:0; z-index:3; background:#fff; opacity:0; pointer-events:none;}
+.photobooth-flash.active{animation:photoboothFlash .16s ease-out;}
+@keyframes photoboothFlash{0%{opacity:.9;}100%{opacity:0;}}
+.photobooth-capture-bar{position:absolute; z-index:4; right:0; bottom:26px; left:0; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin:0;}
+.photobooth-capture-bar button{min-height:58px; padding:14px 28px; border-radius:100px; font-size:13px; font-weight:900;}
+.photobooth-capture-start{border:2px solid rgba(255,255,255,.92); background:linear-gradient(135deg,#0F8A52,#075A3B); color:#fff; box-shadow:0 8px 30px rgba(0,0,0,.35);}
+.photobooth-capture-cancel{border:1px solid #D6C6C9; background:#fff; color:#744653;}
+.photobooth-shot-grid{position:absolute; z-index:4; right:18px; bottom:18px; left:18px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; max-width:620px; margin:0 auto;}
+.photobooth-shot-grid figure{position:relative; overflow:hidden; aspect-ratio:4/3; border:2px solid rgba(255,255,255,.9); border-radius:14px; background:#E7DDE1; box-shadow:0 8px 18px -14px #613652;}
+.photobooth-shot-grid img{width:100%; height:100%; object-fit:cover;}
+.photobooth-shot-grid figcaption{position:absolute; left:7px; top:7px; padding:4px 7px; border-radius:100px; background:rgba(63,35,56,.75); color:#fff; font-size:9px; font-weight:900;}
+.photobooth-preview-card{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(230px,.7fr); gap:22px; align-items:center; margin-top:18px; padding:20px; border:1px solid #E9D7CC; border-radius:23px; background:rgba(255,255,255,.9);}
+.photobooth-recipient-card{grid-column:1/-1; padding:16px; border:1px solid #E7D9D3; border-radius:17px; background:#FFFCF7;}
+.photobooth-recipient-card h4{color:#603552; font-size:14px; font-weight:900;}
+.photobooth-recipient-card p{margin:4px 0 10px; color:#786A73; font-size:10px; font-weight:700;}
+.photobooth-recipient-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; color:#786A73; font-size:10px; font-weight:800;}
+.photobooth-share-button{background:#EAF4E7; color:#276443;}
+.photobooth-history-card .photobooth-history-share{background:#F8E3EB; color:#8A3156;}
+.photobooth-preview-image{display:block; width:min(100%,560px); max-height:48vh; margin:0 auto; object-fit:contain; border-radius:12px; background:#fff; box-shadow:0 12px 28px -18px rgba(44,23,37,.55);}
+.photobooth-preview-copy h3{color:#603552; font-family:'Fraunces',serif; font-size:22px;}
+.photobooth-preview-copy p{margin:6px 0 14px; color:#786A73; font-size:11px; font-weight:700; line-height:1.5;}
+.photobooth-preview-copy label{display:block; margin:10px 0 6px; color:#603552; font-size:10px; font-weight:900;}
+.photobooth-preview-copy select{width:100%; padding:11px 12px; border:1px solid #DCCBD1; border-radius:12px; background:#fff; color:#4A3445; font-weight:900;}
+.photobooth-preview-copy button{width:100%; min-height:44px; margin-top:10px; padding:11px; border-radius:13px; font-size:11px; font-weight:900;}
+.photobooth-print-button{background:linear-gradient(135deg,#D74D76,#9B315A); color:#fff;}
+.photobooth-copy-stepper{display:flex; align-items:center; gap:13px; width:max-content; margin:8px 0 12px; padding:6px; border:1px solid #E7D9D3; border-radius:100px; background:#fff;}
+.photobooth-copy-stepper button{width:42px; min-height:42px; margin:0; padding:0; border-radius:50%; background:#F8E3EB; color:#8A3156; font-size:23px;}
+.photobooth-copy-stepper output{min-width:28px; color:#603552; font-size:17px; font-weight:900; text-align:center;}
+.photobooth-preview-actions{display:flex; gap:8px;}
+.photobooth-preview-actions button{flex:1;}
+#photobooth-new-session{width:100%; min-height:40px; margin-top:9px; border-radius:12px; background:#EAF4E7; color:#276443; font-size:11px; font-weight:900;}
+.photobooth-camera-fullscreen{position:absolute; z-index:5; top:18px; right:18px; display:grid; width:46px; height:46px; place-items:center; border:1px solid rgba(255,255,255,.75); border-radius:15px; background:rgba(27,20,28,.48); color:#fff; font-size:21px;}
+.photobooth-camera-status{position:absolute; z-index:5; top:20px; left:20px; max-width:min(70vw,460px); margin:0; padding:7px 11px; border-radius:100px; background:rgba(27,20,28,.45); color:#fff; font-size:11px; text-shadow:0 1px 5px #000;}
+body.photobooth-kiosk-active{overflow:hidden;}
+#photobooth-capture-view:not(.hidden){position:fixed; z-index:1000; inset:0; display:flex; width:100vw; height:100vh; height:100dvh; align-items:center; justify-content:center; overflow:hidden; padding:0; background:#17151B;}
+#photobooth-capture-view:not(.hidden) .photobooth-camera-stage{position:absolute; inset:0; min-height:0; border:0; border-radius:0; box-shadow:none;}
+#photobooth-capture-view:not(.hidden) .photobooth-camera-stage video{width:100%; height:100%; max-height:none; aspect-ratio:auto; object-fit:cover;}
+#photobooth-capture-view:not(.hidden) .photobooth-camera-placeholder{position:absolute; inset:0; display:grid; place-items:center;}
+#photobooth-capture-view.is-capturing .photobooth-capture-start{display:none;}
+#photobooth-capture-view.is-preview{padding:24px; background:radial-gradient(circle at 12% 0%,rgba(255,230,155,.7),transparent 30%),radial-gradient(circle at 100% 100%,rgba(245,150,173,.34),transparent 35%),linear-gradient(145deg,#FFF9E8,#F7EAF0 55%,#E8F4E8);}
+#photobooth-capture-view.is-preview .photobooth-camera-top,
+#photobooth-capture-view.is-preview .photobooth-camera-stage,
+#photobooth-capture-view.is-preview .photobooth-capture-bar,
+#photobooth-capture-view.is-preview .photobooth-shot-grid{display:none!important;}
+#photobooth-capture-view.is-preview .photobooth-camera-status{position:absolute; top:18px; left:24px; background:rgba(255,255,255,.75); color:#37734F; text-shadow:none;}
+#photobooth-capture-view.is-preview .photobooth-preview-card{width:min(1200px,100%); max-height:calc(100dvh - 48px); grid-template-columns:minmax(0,1fr) minmax(250px,.62fr); gap:14px 28px; align-items:center; overflow:hidden; margin:0; padding:18px 22px; border-radius:26px; box-shadow:0 20px 60px -35px rgba(61,31,69,.65);}
+#photobooth-capture-view.is-preview .photobooth-preview-image{max-height:min(60vh,600px);}
+#photobooth-capture-view.is-preview .photobooth-recipient-card{padding:12px 14px;}
+#photobooth-capture-view.is-preview .photobooth-recipient-card p{margin:3px 0 8px;}
+#photobooth-capture-view.is-preview .photobooth-recipient-card select{width:100%; min-height:42px; padding:10px 12px; border:1px solid #DCCBD1; border-radius:11px; background:#fff; color:#4A3445; font-size:12px; font-weight:800;}
+#photobooth-capture-view.is-preview .photobooth-recipient-meta{margin-top:7px;}
+#photobooth-capture-view.is-preview .photobooth-soft-status{min-height:0; margin-top:5px;}
+#photobooth-capture-view.is-preview .photobooth-preview-copy p{margin-bottom:8px;}
+#photobooth-capture-view.is-preview .photobooth-preview-copy label{margin-top:7px;}
+#photobooth-capture-view.is-preview .photobooth-preview-copy button{min-height:40px; margin-top:7px;}
+#photobooth-capture-view.is-preview .photobooth-preview-copy label{font-size:13px;}
+#photobooth-capture-view.is-preview .photobooth-copy-stepper output{font-size:22px;}
+#photobooth-capture-view.is-preview .photobooth-copy-stepper button{font-size:25px;}
+#photobooth-capture-view.is-preview .photobooth-preview-copy button{font-size:13px;}
+#photobooth-capture-view.is-preview .photobooth-recipient-card select{font-size:14px;}
+#photobooth-capture-view.is-preview .photobooth-recipient-meta{font-size:12px;}
+#photobooth-capture-view.is-preview .photobooth-copy-stepper{margin:5px 0 8px;}
+#photobooth-capture-view.is-preview .photobooth-copy-stepper button{width:36px; min-height:36px;}
+.photobooth-history-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:15px; margin-top:15px;}
+.photobooth-history-card{overflow:hidden; border:1px solid #E7D9D3; border-radius:18px; background:#fff; box-shadow:0 12px 24px -20px rgba(61,31,69,.5);}
+.photobooth-history-card img{display:block; width:100%; max-height:320px; object-fit:contain; background:#F8F3EB;}
+.photobooth-history-card>div{padding:12px;}
+.photobooth-history-card b{display:block; color:#613652; font-size:12px;}
+.photobooth-history-card small{display:block; margin-top:4px; color:#786A73; font-size:10px; font-weight:700;}
+.photobooth-history-card button{width:100%; margin-top:10px; padding:9px; border-radius:11px; background:#EAF4E7; color:#276443; font-size:10px; font-weight:900;}
+.photobooth-history-heading{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+.photobooth-history-actions{display:flex; align-items:center; gap:9px;}
+.photobooth-history-delete{padding:9px 12px; border:1px solid #F1C9CC; border-radius:12px; background:#FDE8E7; color:#A33244; font-size:10px; font-weight:900;}
+.photobooth-history-delete:disabled{opacity:.55; cursor:not-allowed;}
+.photobooth-soft-status{min-height:18px; margin:10px 2px 0; color:#37734F; font-size:11px; font-weight:800;}
+.photobooth-soft-status.error{color:#B43E4E;}
+.photobooth-print-area{display:none;}
+@media (max-width:700px){
+  .photobooth-software{padding:14px; border-radius:20px;}
+  .photobooth-soft-header{align-items:flex-start;}
+  .photobooth-soft-actions{flex-direction:column; align-items:stretch;}
+  .photobooth-soft-actions button{white-space:nowrap;}
+  .photobooth-settings-card,.photobooth-preview-card{grid-template-columns:1fr;}
+  .photobooth-template-preview{max-height:210px;}
+  .photobooth-camera-stage{min-height:42vh;}
+  .photobooth-shot-grid{right:10px; bottom:12px; left:10px; gap:5px;}
+  .photobooth-shot-grid figure{border-width:1px; border-radius:9px;}
+  #photobooth-capture-view.is-preview{padding:12px;}
+  #photobooth-capture-view.is-preview .photobooth-preview-card{max-height:calc(100dvh - 24px); grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:10px; padding:12px;}
+  #photobooth-capture-view.is-preview .photobooth-preview-image{max-height:42vh;}
+  #photobooth-capture-view.is-preview .photobooth-recipient-card{padding:10px;}
+}
+@media (max-height:650px) and (min-width:701px){
+  #photobooth-capture-view.is-preview{padding:10px;}
+  #photobooth-capture-view.is-preview .photobooth-preview-card{max-height:calc(100dvh - 20px); gap:8px 20px; padding:10px 16px;}
+  #photobooth-capture-view.is-preview .photobooth-preview-image{max-height:40vh;}
+  #photobooth-capture-view.is-preview .photobooth-preview-copy h3{font-size:18px;}
+  #photobooth-capture-view.is-preview .photobooth-preview-copy p{display:none;}
+}
+@media (max-width:700px) and (max-height:620px){
+  #photobooth-capture-view.is-preview .photobooth-preview-card{gap:6px; padding:8px;}
+  #photobooth-capture-view.is-preview .photobooth-preview-image{max-height:34vh;}
+  #photobooth-capture-view.is-preview .photobooth-recipient-card h4{font-size:12px;}
+  #photobooth-capture-view.is-preview .photobooth-recipient-card p{display:none;}
+}
+@media print{
+  @page{size:4in 6in;margin:0;}
+  html,body{width:4in!important; min-width:0!important; margin:0!important; padding:0!important; background:#fff!important;}
+  body *{visibility:hidden!important;}
+  #photobooth-print-area,#photobooth-print-area *{visibility:visible!important;}
+  #photobooth-print-area{position:absolute!important; inset:0 auto auto 0!important; display:block!important; width:4in!important; margin:0!important; padding:0!important; background:#fff!important;}
+  .photobooth-print-page{display:flex!important; width:4in!important; height:6in!important; align-items:center!important; justify-content:center!important; overflow:hidden!important; break-after:page!important; page-break-after:always!important; background:#fff!important;}
+  .photobooth-print-page:last-child{break-after:auto!important; page-break-after:auto!important;}
+  .photobooth-print-page img{display:block!important; width:4in!important; height:6in!important; object-fit:fill!important;}
+}
 .pb-queue-heading{display:flex; align-items:end; justify-content:space-between; gap:12px; margin:8px 0 12px;}
 .pb-queue-heading h3{color:var(--green-dk); font-size:20px; font-weight:900;}
 .pb-queue-heading p{margin-top:3px; color:var(--ink-soft); font-size:12px; font-weight:700;}
@@ -1462,7 +1628,8 @@ tr:hover td{background:#FBFCF4;}
 .c-event-day .event-day-card:hover::after{transform:translate(2px,-2px);}
 .c-event-day .event-checkin{background:radial-gradient(circle at 100% 0%,#39B978,transparent 52%),linear-gradient(145deg,#087C45,#064D32);}
 .c-event-day .event-photobooth{background:radial-gradient(circle at 100% 0%,#FF9B80,transparent 52%),linear-gradient(145deg,#D9435D,#8B2346);}
-.c-event-day .c-menu .event-consumption{grid-column:1/-1; min-height:145px; flex-direction:row; align-items:center; text-align:left; background:radial-gradient(circle at 100% 0%,#F5D86F,transparent 52%),linear-gradient(145deg,#397347,#174B35);}
+.c-event-day .event-photo-software{background:radial-gradient(circle at 100% 0%,#F5D86F,transparent 52%),linear-gradient(145deg,#65406F,#3D315F);}
+.c-event-day .c-menu .event-consumption{grid-column:auto; min-height:222px; flex-direction:column; align-items:flex-start; text-align:left; background:radial-gradient(circle at 100% 0%,#F5D86F,transparent 52%),linear-gradient(145deg,#397347,#174B35);}
 .c-event-day .event-day-card .event-day-icon{display:grid; width:62px; height:62px; flex:none; place-items:center; border:1px solid rgba(255,255,255,.42); border-radius:20px; background:rgba(255,255,255,.16); box-shadow:0 12px 20px -14px rgba(0,0,0,.5);}
 .c-event-day .event-day-icon svg{width:32px; height:32px; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
 .c-event-day .event-day-copy{position:relative; z-index:1; display:block; width:100%; min-height:0; max-width:100%; padding-right:22px; color:#fff; text-align:left;}
@@ -3196,6 +3363,12 @@ body.game-flower-modal-active{overflow:hidden;}
       </div>
       <div class="ticket-actions"><button class="btn-sec" style="flex:1;" onclick="downloadTicket()">⬇ Unduh Tiket</button></div>
     </div>
+    <section class="queue-photo-result hidden" id="queue-photo-result">
+      <h3>Foto yang Dibagikan Kepadamu 🌸</h3>
+      <p>Foto yang dipilih panitia untukmu akan tersimpan di sini.</p>
+      <div class="queue-photo-grid" id="queue-photo-grid"></div>
+      <div class="queue-photo-status" id="queue-photo-status" role="status" aria-live="polite"></div>
+    </section>
   </div>
 
   <div class="p-page" data-page="garden">
@@ -3437,10 +3610,6 @@ body.game-flower-modal-active{overflow:hidden;}
         <div class="c-cat-title">OPERASIONAL HARI H</div>
         <p class="c-event-day-note">Akses cepat untuk kebutuhan utama saat acara berlangsung.</p>
         <div class="c-menu">
-          <button class="menu-card event-day-card event-checkin" onclick="cGoTo('checkin')">
-            <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M9 10l2.2 2.2L15 8.5"/></svg></div>
-            <span class="event-day-copy"><small>AKSES CEPAT • HARI H</small><b>Presensi Peserta</b><em>Pantau kehadiran dan verifikasi foto peserta.</em></span>
-          </button>
           <button class="menu-card event-day-card event-photobooth" onclick="cGoTo('photobooth')">
             <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="M4 8.5h3L8.6 6h6.8L17 8.5h3V19H4z"/><circle cx="12" cy="13.3" r="3.4"/><path d="M17.3 11.2h.01"/></svg></div>
             <span class="event-day-copy"><small>AKSES CEPAT • HARI H</small><b>Photobooth</b><em>Kelola antrean dan panggil peserta berikutnya.</em></span>
@@ -3448,6 +3617,14 @@ body.game-flower-modal-active{overflow:hidden;}
           <button class="menu-card event-day-card event-consumption" onclick="cGoTo('consumption')">
             <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="m4 8 8-4.5L20 8l-8 4.5L4 8Z"/><path d="M4 8v8l8 4.5 8-4.5V8M12 12.5v8"/></svg></div>
             <span class="event-day-copy"><small>AKSES CEPAT • HARI H</small><b>Distribusi Konsumsi</b><em>Rekap pesanan dan tandai paket makanan yang sudah diambil.</em></span>
+          </button>
+          <button class="menu-card event-day-card event-checkin" onclick="cGoTo('checkin')">
+            <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M9 10l2.2 2.2L15 8.5"/></svg></div>
+            <span class="event-day-copy"><small>AKSES CEPAT • HARI H</small><b>Presensi Peserta</b><em>Pantau kehadiran dan verifikasi foto peserta.</em></span>
+          </button>
+          <button class="menu-card event-day-card event-photo-software" onclick="openPhotoboothSoftware()">
+            <div class="event-day-icon"><svg viewBox="0 0 24 24"><path d="M4 7.5h16v11H4z"/><path d="M8 7.5 9.5 5h5L16 7.5"/><circle cx="12" cy="13" r="3.2"/><path d="M12 2.5v1M3 12H2M22 12h-1"/></svg></div>
+            <span class="event-day-copy"><small>STUDIO • HARI H</small><b>Software Photobooth</b><em>Ambil foto tanpa antrean dan bagikan ke akun peserta pilihan.</em></span>
           </button>
         </div>
       </div>
@@ -3583,6 +3760,109 @@ body.game-flower-modal-active{overflow:hidden;}
         <table><thead><tr><th>#</th><th>NAMA</th><th>NIM</th><th>WAKTU FOTO</th></tr></thead><tbody id="pb-completed-tbody"></tbody></table>
         <div id="pb-completed-empty" class="empty-state hidden">Belum ada sesi foto yang selesai.</div>
       </div>
+    </div>
+
+    <div class="c-page" data-cpage="photobooth-software">
+      <section class="photobooth-software" id="photobooth-software-root">
+        <header class="photobooth-soft-header">
+          <div class="photobooth-soft-brand">
+            <span class="photobooth-soft-mark" aria-hidden="true">✿</span>
+            <div><small>BLOOMS 2027 • STUDIO HARI H</small><h2>SOFTWARE PHOTOBOOTH</h2></div>
+          </div>
+          <div class="photobooth-soft-actions">
+            <button type="button" onclick="togglePhotoboothFullscreen()" id="photobooth-fullscreen-btn">⛶ Layar Penuh</button>
+            <button type="button" onclick="cGoTo('dashboard')">← Menu Panitia</button>
+          </div>
+        </header>
+        <div class="photobooth-soft-scroll">
+          <section id="photobooth-soft-home">
+            <div class="photobooth-soft-hero">
+              <small>STUDIO FOTO BLOOMS</small>
+              <h1>Abadikan momen, bawa pulang ceritanya.</h1>
+              <p>Empat jepretan, satu desain strip khas BLOOMS, lalu pilih sendiri peserta yang menerima foto.</p>
+            </div>
+            <div class="photobooth-soft-main-actions">
+              <button type="button" class="photobooth-soft-main-button start" onclick="startPhotoBoothSession()">
+                <span aria-hidden="true">📸</span><span><b>MULAI FOTO</b><small>Ambil 4 foto tanpa bergantung pada antrean.</small></span>
+              </button>
+              <button type="button" class="photobooth-soft-main-button history" onclick="showPhotoBoothHistory()">
+                <span aria-hidden="true">🖼️</span><span><b>RIWAYAT FOTO</b><small>Lihat hasil, unduh, atau cetak ulang sesi sebelumnya.</small></span>
+              </button>
+            </div>
+            <section class="photobooth-settings-card">
+              <div class="photobooth-settings-copy">
+                <h3>⚙️ Template &amp; pengaturan cetak</h3>
+                <p>Unggah gambar template untuk satu strip vertikal dengan empat area foto berwarna hijau terang (#00FF00). Sistem akan mengganti area hijau dengan jepretan peserta.</p>
+                <div class="photobooth-template-upload">
+                  <input type="file" id="photobooth-template-file" accept="image/png,image/jpeg,image/webp" onchange="handlePhotoBoothTemplateFile(this.files[0])" aria-label="Pilih file template photobooth">
+                  <button type="button" class="btn-mini watermelon" id="photobooth-template-save" onclick="savePhotoBoothTemplate()" disabled>Simpan Template</button>
+                </div>
+                <div class="photobooth-template-status" id="photobooth-template-status" role="status" aria-live="polite">Memuat pengaturan template...</div>
+                <div class="photobooth-kiosk-note"><b>Cetak otomatis:</b> pilih printer sebagai printer default Windows dan jalankan Chrome dengan <code>--kiosk --kiosk-printing</code>. Jika tidak, dialog cetak browser akan muncul.</div>
+              </div>
+              <img class="photobooth-template-preview hidden" id="photobooth-template-preview" alt="Pratinjau template strip photobooth">
+            </section>
+          </section>
+
+          <section id="photobooth-capture-view" class="hidden" aria-label="Studio kamera photobooth">
+            <h3 id="photobooth-session-title" class="hidden">Sesi Foto</h3>
+            <div class="photobooth-soft-status photobooth-camera-status" id="photobooth-session-status" role="status" aria-live="polite"></div>
+            <button type="button" class="photobooth-camera-fullscreen" id="photobooth-camera-fullscreen-btn" onclick="togglePhotoboothFullscreen()" aria-label="Layar penuh" title="Layar penuh">⛶</button>
+            <div class="photobooth-camera-stage" id="photobooth-camera-stage">
+              <video id="photobooth-video" autoplay muted playsinline></video>
+              <div class="photobooth-camera-placeholder hidden" id="photobooth-camera-placeholder">Menyiapkan kamera...</div>
+              <div class="photobooth-countdown hidden" id="photobooth-countdown" aria-live="assertive"></div>
+              <div class="photobooth-flash" id="photobooth-flash" aria-hidden="true"></div>
+              <div class="photobooth-capture-bar" id="photobooth-capture-controls">
+                <button type="button" class="photobooth-capture-start" id="photobooth-capture-start" onclick="captureFourPhotoBoothShots()">MULAI FOTO</button>
+              </div>
+              <div class="photobooth-shot-grid" id="photobooth-shot-grid" aria-label="Empat hasil jepretan"></div>
+            </div>
+            <section class="photobooth-preview-card hidden" id="photobooth-preview-card">
+              <img class="photobooth-preview-image" id="photobooth-composite-preview" alt="Pratinjau dua strip foto BLOOMS">
+              <div class="photobooth-preview-copy">
+                <h3>Pratinjau cetak</h3>
+                <p>Dua strip identik akan tercetak pada setiap lembar foto 4×6 inci.</p>
+                <div id="photobooth-print-controls">
+                  <label for="photobooth-print-copies">Print Copy</label>
+                  <div class="photobooth-copy-stepper" aria-label="Jumlah print copy">
+                    <button type="button" id="photobooth-copy-minus" onclick="adjustPhotoBoothPrintCopies(-1)" aria-label="Kurangi print copy">−</button>
+                    <output id="photobooth-print-copies-value" aria-live="polite">1</output>
+                    <button type="button" id="photobooth-copy-plus" onclick="adjustPhotoBoothPrintCopies(1)" aria-label="Tambah print copy">+</button>
+                  </div>
+                  <input type="hidden" id="photobooth-print-copies" value="1">
+                  <button type="button" class="photobooth-print-button" id="photobooth-save-print" onclick="saveAndPrintPhotoBooth()">CETAK FOTO</button>
+                </div>
+              </div>
+              <section class="photobooth-recipient-card hidden" id="photobooth-recipient-card">
+                <h4>Bagikan foto ke peserta</h4>
+                <p>Pilih satu peserta untuk menerima foto ini di halaman antreannya.</p>
+                <select id="photobooth-recipient-select" onchange="selectPhotoBoothRecipient(this.value)" aria-label="Pilih satu peserta">
+                  <option value="">Pilih peserta...</option>
+                </select>
+                <div class="photobooth-recipient-meta">
+                  <span id="photobooth-recipient-count">Belum ada peserta dipilih</span>
+                  <button type="button" class="photobooth-share-button" id="photobooth-share-button" onclick="shareSelectedPhotoBoothRecipients()" disabled>Bagikan foto</button>
+                </div>
+                <div class="photobooth-soft-status" id="photobooth-recipient-status" role="status" aria-live="polite"></div>
+                <button type="button" class="photobooth-new-session hidden" id="photobooth-new-session" onclick="startPhotoBoothSession()">Mulai Sesi Baru</button>
+              </section>
+            </section>
+          </section>
+
+          <section id="photobooth-history-view" class="hidden">
+            <div class="photobooth-history-heading">
+              <div><h3>Riwayat Foto</h3><div class="photobooth-soft-status" id="photobooth-history-status" role="status" aria-live="polite"></div></div>
+              <div class="photobooth-history-actions">
+                <button type="button" class="photobooth-history-delete" id="photobooth-history-delete" onclick="requestPhotoBoothHistoryDelete()">Hapus Seluruh Riwayat</button>
+                <button type="button" class="btn-mini outline" onclick="showPhotoBoothHome()">← Kembali</button>
+              </div>
+            </div>
+            <div class="photobooth-history-grid" id="photobooth-history-grid"></div>
+          </section>
+        </div>
+        <div class="photobooth-print-area" id="photobooth-print-area" aria-hidden="true"></div>
+      </section>
     </div>
 
     <div class="c-page" data-cpage="satisfaction">
@@ -4084,6 +4364,22 @@ body.game-flower-modal-active{overflow:hidden;}
   </section>
 </div>
 
+<div class="modal-overlay" id="photobooth-delete-auth-modal" onclick="if(event.target===this)closeModal('photobooth-delete-auth-modal')">
+  <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="photobooth-delete-auth-title">
+    <h3 id="photobooth-delete-auth-title">Konfirmasi Panitia</h3>
+    <p class="sub">Masuk dengan akun Supabase Auth panitia yang telah diberi izin hapus. Riwayat, relasi penerima, dan file fotonya akan dihapus.</p>
+    <form id="photobooth-delete-auth-form" onsubmit="submitPhotoBoothHistoryDelete(event)">
+      <div class="field"><label for="photobooth-delete-email">Email panitia</label><input id="photobooth-delete-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="photobooth-delete-password">Password</label><input id="photobooth-delete-password" type="password" autocomplete="current-password" required></div>
+      <div class="photobooth-soft-status" id="photobooth-delete-auth-status" role="status" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-mini outline" onclick="closeModal('photobooth-delete-auth-modal')">Batal</button>
+        <button type="submit" class="btn-mini watermelon" id="photobooth-delete-submit">Masuk &amp; Hapus</button>
+      </div>
+    </form>
+  </section>
+</div>
+
 
 <div class="modal-overlay" id="selfie-modal">
   <div class="modal-box">
@@ -4351,6 +4647,28 @@ let CURRENT = null;        // nim peserta/panitia yang sedang login
 let currentUser = null;    // objek data user yang sedang login (hasil fetch dari tabel participants)
 let ckFilter = 'all';
 let pbTab = 'upnext';
+let photoBoothTemplateFile = null;
+let photoBoothTemplateImage = null;
+let photoBoothTemplateObjectUrl = null;
+let photoBoothTemplatePath = '';
+let photoBoothTemplateUrl = '';
+let photoBoothTemplateSlots = [];
+let photoBoothCaptureStream = null;
+let photoBoothCaptureCancelled = false;
+let photoBoothShots = [];
+let photoBoothCompositeDataUrl = '';
+let photoBoothParticipants = [];
+let photoBoothSelectedRecipient = '';
+let photoBoothCurrentPhoto = null;
+let photoBoothSaved = false;
+let photoBoothPrintComplete = false;
+let photoBoothShareComplete = false;
+let photoBoothCaptureReturnParent = null;
+let photoBoothCaptureReturnNextSibling = null;
+let photoBoothBusy = false;
+let photoBoothSaving = false;
+let photoBoothPrintCopies = 1;
+let photoBoothDeleteBusy = false;
 let ciPhotoFile = null;
 let ciPhotoPreviewUrl = null;
 let ciCameraStream = null;
@@ -4429,6 +4747,7 @@ function enterApp(user){
 
 function logout(){
   closeCheckinCamera();
+  closePhotoBoothSoftware();
   stopTimekeeper();
   stopBloomsTalkTimer();
   CURRENT = null; currentUser = null;
@@ -4738,6 +5057,7 @@ async function renderQueuePage(){
   }else{
     skipNote.classList.add('hidden');
   }
+  await renderParticipantPhotoShares(CURRENT);
   $id('tk-used-stamp').classList.toggle('hidden', !!mine || !doneMine);
 
   if(mine){
@@ -4767,7 +5087,7 @@ async function renderQueuePage(){
       document.getElementById('tk-ahead').textContent = 0;
       const alertBox = document.getElementById('q-alert');
       alertBox.className='msg-banner msg-good';
-      alertBox.innerHTML = '<div><b>Sesi Selesai!</b><br>Terima kasih sudah berfoto bersama kami! Fotonya akan segera dibagikan.</div>';
+      alertBox.innerHTML = '<div><b>Sesi Selesai!</b><br>Terima kasih sudah berfoto bersama kami! Jika panitia membagikan fotomu, hasilnya akan muncul di bagian bawah halaman ini.</div>';
     }
   }
 }
@@ -4795,6 +5115,78 @@ async function joinQueue(){
   finally{ btn.disabled=false; btn.textContent='Ambil Nomor Antrean'; }
 }
 function refreshQueue(){ renderQueuePage(); }
+async function renderParticipantPhotoShares(nim){
+  const section=$id('queue-photo-result');
+  const grid=$id('queue-photo-grid');
+  const status=$id('queue-photo-status');
+  grid.replaceChildren();
+  status.textContent='';
+  section.classList.add('hidden');
+  if(!nim) return;
+  try{
+    const {data:shares,error:shareError}=await sb.from('photobooth_photo_recipients')
+      .select('photo_id,created_at')
+      .eq('participant_nim',nim)
+      .order('created_at',{ascending:false})
+      .limit(100);
+    if(shareError) throw shareError;
+    if(!shares || !shares.length) return;
+    const photoIds=[...new Set(shares.map(share=>share.photo_id))];
+    const {data:photos,error:photoError}=await sb.from('photobooth_photos')
+      .select('id,storage_path,created_at')
+      .in('id',photoIds);
+    if(photoError) throw photoError;
+    const photoById=new Map((photos||[]).map(photo=>[photo.id,photo]));
+    shares.forEach(share=>{
+      const photo=photoById.get(share.photo_id);
+      if(!photo) return;
+      const card=document.createElement('article');
+      card.className='queue-photo-item';
+      const image=document.createElement('img');
+      image.src=photoBoothGetPublicUrl(photo.storage_path);
+      image.alt='Foto photobooth yang dibagikan';
+      image.loading='lazy';
+      const body=document.createElement('div');
+      const createdAt=photo.created_at||share.created_at;
+      const date=document.createElement('small');
+      date.textContent=createdAt
+        ? new Date(createdAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})
+        : 'Foto BLOOMS';
+      const download=document.createElement('button');
+      download.type='button';
+      download.className='btn-sec';
+      download.textContent='⬇ Unduh Foto PNG';
+      download.onclick=()=>downloadPhotoboothPhoto(photo.storage_path,photo.id);
+      body.append(date,download);
+      card.append(image,body);
+      grid.appendChild(card);
+    });
+    if(grid.children.length) section.classList.remove('hidden');
+  }catch(error){
+    console.error('Foto yang dibagikan tidak dapat dimuat:',error);
+    status.textContent='Foto yang dibagikan belum dapat dimuat. Coba perbarui halaman antrean.';
+    section.classList.remove('hidden');
+  }
+}
+async function downloadPhotoboothPhoto(path, identifier){
+  if(!path) return;
+  try{
+    const { data, error } = await sb.storage.from('photobooth').download(path);
+    if(error) throw error;
+    const url = URL.createObjectURL(data);
+    const link = document.createElement('a');
+    link.href = url;
+    const safeId=String(identifier||Date.now()).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);
+    link.download = `BLOOMS_PHOTOBOOTH_${safeId}.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }catch(error){
+    console.error('Foto photobooth tidak dapat diunduh:', error);
+    toast('Foto belum dapat diunduh. Silakan coba lagi.', 'warn');
+  }
+}
 async function checkQueueReminder(){
   if(!CURRENT || !currentUser || currentUser.role !== 'participant' || queueReminderPollInFlight) return;
   const participantNim = CURRENT;
@@ -5295,15 +5687,31 @@ async function renderPhotobooth(){
   });
 }
 async function completeAndNext(){
-  const { data: q } = await sb.from('queue').select('*').order('ticket', {ascending:true});
-  const serving = (q||[]).find(t=>t.status==='serving');
-  if(serving){
+  try{
+    const {data: servingRows,error: servingError}=await sb.from('queue').select('id').eq('status','serving').order('ticket',{ascending:true}).limit(1);
+    if(servingError) throw servingError;
+    const serving=servingRows&&servingRows[0];
+    if(!serving){
+      toast('Belum ada sesi photobooth yang sedang dilayani.', 'info');
+      return;
+    }
     const doneAt = new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
-    await sb.from('queue').update({ status:'done', done_at: doneAt }).eq('id', serving.id);
+    const { data, error } = await sb.rpc('finish_photobooth_current', {p_queue_id:String(serving.id),p_done_at:doneAt});
+    if(error) throw error;
+    const result = Array.isArray(data) ? data[0] : data;
+    if(!result || !result.ok){
+      toast('Belum ada sesi photobooth yang sedang dilayani.', 'info');
+      return;
+    }
+    toast(result.called_name
+      ? `${result.completed_name} selesai. Giliran ${result.called_name}.`
+      : `${result.completed_name} selesai. Antrean sedang kosong.`, 'good');
+  }catch(error){
+    console.error('Sesi photobooth tidak dapat diselesaikan:', error);
+    toast('Sesi tidak dapat diselesaikan. Pastikan migrasi software photobooth sudah dijalankan.', 'warn');
   }
-  const { data: waitingRows } = await sb.from('queue').select('*').eq('status','waiting').order('ticket').limit(1);
-  if(waitingRows && waitingRows.length) await sb.from('queue').update({status:'serving'}).eq('id', waitingRows[0].id);
-  renderPhotobooth(); renderDashboardStats();
+  await renderPhotobooth();
+  renderDashboardStats();
 }
 async function skipCurrent(){
   const button = $id('pb-skip-btn');
@@ -7960,6 +8368,7 @@ document.addEventListener('keydown', event=>{
 
 /* (10) cGoTo diperbarui: Groups & Database dianggap satu nav "dbhub" */
 function cGoTo(page){
+  if(page !== 'photobooth-software') closePhotoBoothSoftware();
   document.querySelectorAll('#committee-app .c-page').forEach(p=>p.classList.remove('active'));
   document.querySelector(`#committee-app .c-page[data-cpage="${page}"]`).classList.add('active');
   const navKey = page==='profile' ? 'profile' : (page==='consumption' ? 'consumption' : ((page==='groups'||page==='database'||page==='game-roster') ? 'dbhub' : 'dashboard'));
@@ -7987,7 +8396,866 @@ function renderCommitteePage(page){
   if(page==='dump') renderDumpPageC();
   if(page==='timekeeper') loadRundown();
   if(page==='bloomstalk' && !editorLoaded) loadBloomsTalkSettings();
+  if(page==='photobooth-software') loadPhotoBoothSoftware();
   if(page==='profile' && !editorLoaded) loadCommitteeProfile();
+}
+
+function photoBoothSetStatus(id, message, isError){
+  const el = $id(id);
+  if(!el) return;
+  el.textContent = message;
+  el.classList.toggle('error', !!isError);
+}
+function photoBoothGetPublicUrl(path){
+  return sb.storage.from('photobooth').getPublicUrl(path).data.publicUrl;
+}
+function photoBoothLoadImage(url, crossOrigin){
+  return new Promise((resolve, reject)=>{
+    const image = new Image();
+    if(crossOrigin) image.crossOrigin = 'anonymous';
+    image.onload = ()=>resolve(image);
+    image.onerror = ()=>reject(new Error('Gambar template tidak dapat dimuat.'));
+    image.src = url;
+  });
+}
+function photoBoothDetectSlots(image){
+  const maxSide = 1000;
+  const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+  const width = Math.max(1, Math.round(image.naturalWidth * scale));
+  const height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d', {willReadFrequently:true});
+  context.drawImage(image, 0, 0, width, height);
+  const pixels = context.getImageData(0, 0, width, height).data;
+  const components = [];
+  const findRoot = index=>{
+    while(components[index].root !== index) index = components[index].root;
+    return index;
+  };
+  let previousRuns = [];
+  for(let y=0; y<height; y++){
+    const runs = [];
+    let start = -1;
+    for(let x=0; x<=width; x++){
+      const offset = (y*width+x)*4;
+      const green = x < width && pixels[offset+1] > 170 && pixels[offset] < 105 && pixels[offset+2] < 105;
+      if(green && start < 0) start = x;
+      if((!green || x === width) && start >= 0){
+        if(x-start >= Math.max(4, Math.round(width*0.012))){
+          let matches = previousRuns.filter(run=>run.end >= start-1 && run.start <= x+1);
+          let component;
+          if(matches.length){
+            component = findRoot(matches[0].component);
+            matches.slice(1).forEach(run=>{
+              const otherRoot = findRoot(run.component);
+              if(otherRoot !== component){
+                const root = components[component];
+                const old = components[otherRoot];
+                root.left = Math.min(root.left, old.left); root.right = Math.max(root.right, old.right);
+                root.top = Math.min(root.top, old.top); root.bottom = Math.max(root.bottom, old.bottom);
+                old.root = component;
+              }
+            });
+          }else{
+            component = components.length;
+            components.push({left:start,right:x-1,top:y,bottom:y,root:component});
+          }
+          const current = components[component];
+          current.left = Math.min(current.left, start); current.right = Math.max(current.right, x-1);
+          current.top = Math.min(current.top, y); current.bottom = Math.max(current.bottom, y);
+          runs.push({start,end:x-1,component});
+        }
+        start = -1;
+      }
+    }
+    previousRuns = runs;
+  }
+  const minArea = Math.max(100, width*height*0.0007);
+  const boxes = [];
+  components.forEach((component, index)=>{
+    if(component.root !== index) return;
+    const boxWidth = component.right-component.left+1;
+    const boxHeight = component.bottom-component.top+1;
+    if(boxWidth*boxHeight < minArea) return;
+    boxes.push({
+      x:component.left/width*image.naturalWidth,
+      y:component.top/height*image.naturalHeight,
+      width:boxWidth/width*image.naturalWidth,
+      height:boxHeight/height*image.naturalHeight
+    });
+  });
+  boxes.sort((a,b)=>a.y-b.y || a.x-b.x);
+  if(boxes.length !== 4) throw new Error('Template harus memiliki tepat 4 bidang foto berwarna hijau terang (#00FF00).');
+  return boxes;
+}
+async function loadPhotoBoothSoftware(){
+  const status = $id('photobooth-template-status');
+  photoBoothUpdateFullscreenButton();
+  if(!photoBoothSaved){
+    $id('photobooth-soft-home').classList.remove('hidden');
+    $id('photobooth-capture-view').classList.add('hidden');
+    $id('photobooth-history-view').classList.add('hidden');
+    $id('photobooth-camera-stage').classList.remove('hidden');
+    $id('photobooth-capture-controls').classList.remove('hidden');
+    $id('photobooth-shot-grid').classList.remove('hidden');
+  }
+  if(status) photoBoothSetStatus('photobooth-template-status', 'Memuat pengaturan template...', false);
+  try{
+    const {data:setting,error:settingError}=await sb.from('settings').select('value').eq('key','photobooth_template_path').maybeSingle();
+    if(settingError) throw settingError;
+    const path = setting ? setting.value : null;
+    photoBoothTemplatePath = path || '';
+    photoBoothTemplateUrl = path ? photoBoothGetPublicUrl(path) : '';
+    photoBoothTemplateImage = photoBoothTemplateUrl ? await photoBoothLoadImage(photoBoothTemplateUrl, true) : null;
+    photoBoothTemplateSlots = photoBoothTemplateImage ? photoBoothDetectSlots(photoBoothTemplateImage) : [];
+    const preview = $id('photobooth-template-preview');
+    if(preview && photoBoothTemplateUrl){
+      preview.src = photoBoothTemplateUrl;
+      preview.classList.remove('hidden');
+      photoBoothSetStatus('photobooth-template-status', 'Template siap: 4 bidang foto terdeteksi.', false);
+    }else if(preview){
+      preview.removeAttribute('src');
+      preview.classList.add('hidden');
+      photoBoothSetStatus('photobooth-template-status', 'Belum ada template. Unggah template strip dengan 4 bidang hijau.', false);
+    }
+  }catch(error){
+    console.error('Pengaturan software photobooth tidak dapat dimuat:', error);
+    photoBoothSetStatus('photobooth-template-status', 'Template tidak dapat dimuat. Periksa koneksi, izin bucket, dan format 4 bidang hijau.', true);
+  }
+  try{
+    await loadPhotoBoothParticipants();
+  }catch(error){
+    console.error('Daftar peserta untuk berbagi foto tidak dapat dimuat:',error);
+    photoBoothSetStatus('photobooth-recipient-status','Daftar peserta tidak dapat dimuat. Periksa koneksi dan izin data.',true);
+  }
+}
+async function loadPhotoBoothParticipants(){
+  photoBoothSetStatus('photobooth-recipient-status','Memuat daftar peserta...',false);
+  const {data,error}=await sb.from('participants')
+    .select('nim,name')
+    .eq('role','participant')
+    .order('name',{ascending:true})
+    .limit(2000);
+  if(error) throw error;
+  photoBoothParticipants=data||[];
+  renderPhotoBoothRecipientOptions();
+  photoBoothSetStatus('photobooth-recipient-status',`${photoBoothParticipants.length} peserta tersedia untuk dibagikan.`,false);
+}
+function renderPhotoBoothRecipientOptions(){
+  const select=$id('photobooth-recipient-select');
+  if(!select) return;
+  const selected=photoBoothSelectedRecipient;
+  select.replaceChildren(new Option('Pilih peserta...',''));
+  photoBoothParticipants.forEach(person=>{
+    const option=new Option(`${person.name||'Tanpa nama'} • ${person.nim}`,person.nim);
+    select.add(option);
+  });
+  select.value=photoBoothParticipants.some(person=>person.nim===selected)?selected:'';
+  photoBoothSelectedRecipient=select.value;
+  photoBoothUpdateRecipientSelection();
+}
+function selectPhotoBoothRecipient(nim){
+  photoBoothSelectedRecipient=nim;
+  photoBoothUpdateRecipientSelection();
+}
+function photoBoothUpdateRecipientSelection(){
+  const selected=photoBoothParticipants.find(person=>person.nim===photoBoothSelectedRecipient);
+  const label=$id('photobooth-recipient-count');
+  const button=$id('photobooth-share-button');
+  const select=$id('photobooth-recipient-select');
+  if(label) label.textContent=selected?`Penerima: ${selected.name||selected.nim}`:'Belum ada peserta dipilih';
+  if(select) select.disabled=photoBoothShareComplete||photoBoothBusy;
+  if(button){
+    button.disabled=!photoBoothSaved||!photoBoothPrintComplete||!photoBoothSelectedRecipient||photoBoothBusy||photoBoothShareComplete;
+    button.textContent=photoBoothShareComplete?'Foto sudah dikirim':selected?'Kirim ke peserta':'Bagikan foto';
+  }
+}
+async function handlePhotoBoothTemplateFile(file){
+  if(!file) return;
+  $id('photobooth-template-file').value='';
+  photoBoothTemplateFile = null;
+  $id('photobooth-template-save').disabled = true;
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 10*1024*1024){
+    photoBoothSetStatus('photobooth-template-status', 'Pilih PNG, JPG, atau WEBP berukuran maksimal 10 MB.', true);
+    return;
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try{
+    const image = await photoBoothLoadImage(objectUrl, false);
+    if(image.naturalWidth < 200 || image.naturalHeight < 400 || image.naturalWidth > 5000 || image.naturalHeight > 8000){
+      throw new Error('Ukuran template harus minimal 200 × 400 px dan maksimal 5000 × 8000 px.');
+    }
+    const slots = photoBoothDetectSlots(image);
+    if(photoBoothTemplateObjectUrl) URL.revokeObjectURL(photoBoothTemplateObjectUrl);
+    photoBoothTemplateObjectUrl = objectUrl;
+    photoBoothTemplateFile = file;
+    photoBoothTemplateImage = image;
+    photoBoothTemplateSlots = slots;
+    $id('photobooth-template-preview').src = objectUrl;
+    $id('photobooth-template-preview').classList.remove('hidden');
+    $id('photobooth-template-save').disabled = false;
+    photoBoothSetStatus('photobooth-template-status', '4 bidang foto terdeteksi. Simpan template untuk mengaktifkannya.', false);
+  }catch(error){
+    URL.revokeObjectURL(objectUrl);
+    console.error('Template photobooth tidak valid:', error);
+    photoBoothSetStatus('photobooth-template-status', error.message || 'Template tidak valid.', true);
+  }
+}
+async function savePhotoBoothTemplate(){
+  const button = $id('photobooth-template-save');
+  if(!photoBoothTemplateFile || photoBoothBusy) return;
+  button.disabled = true;
+  photoBoothSetStatus('photobooth-template-status', 'Mengunggah template...', false);
+  let uploadedPath = '';
+  try{
+    const file = photoBoothTemplateFile;
+    const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/webp' ? 'webp' : 'png';
+    uploadedPath = `templates/${Date.now()}-${Math.random().toString(36).slice(2,9)}.${ext}`;
+    const {error} = await sb.storage.from('photobooth').upload(uploadedPath, file, {contentType:file.type, upsert:false});
+    if(error) throw error;
+    try{
+      await setSetting('photobooth_template_path', uploadedPath);
+    }catch(error){
+      console.error('Template terunggah tetapi pengaturannya gagal disimpan; file perlu dibersihkan oleh admin:',uploadedPath);
+      throw error;
+    }
+    photoBoothTemplatePath = uploadedPath;
+    photoBoothTemplateUrl = photoBoothGetPublicUrl(uploadedPath);
+    photoBoothTemplateFile = null;
+    if(photoBoothTemplateObjectUrl){ URL.revokeObjectURL(photoBoothTemplateObjectUrl); photoBoothTemplateObjectUrl = null; }
+    $id('photobooth-template-preview').src = photoBoothTemplateUrl;
+    photoBoothSetStatus('photobooth-template-status', 'Template berhasil disimpan dan siap digunakan.', false);
+    toast('Template photobooth berhasil disimpan.', 'good');
+  }catch(error){
+    console.error('Template photobooth tidak dapat disimpan:', error);
+    photoBoothSetStatus('photobooth-template-status', 'Template gagal disimpan. Periksa migrasi dan izin bucket photobooth.', true);
+    toast('Template gagal disimpan. Periksa migrasi dan izin bucket.', 'warn');
+  }finally{
+    button.disabled = !photoBoothTemplateFile;
+  }
+}
+async function togglePhotoboothFullscreen(){
+  const root = $id('photobooth-software-root');
+  try{
+    if(document.fullscreenElement === root) await document.exitFullscreen();
+    else await root.requestFullscreen();
+  }catch(error){
+    console.error('Mode layar penuh tidak tersedia:', error);
+    toast('Layar penuh tidak tersedia pada browser ini.', 'warn');
+  }
+  photoBoothUpdateFullscreenButton();
+}
+function openPhotoboothSoftware(){
+  cGoTo('photobooth-software');
+  togglePhotoboothFullscreen();
+}
+function photoBoothUpdateFullscreenButton(){
+  const button = $id('photobooth-fullscreen-btn');
+  const cameraButton=$id('photobooth-camera-fullscreen-btn');
+  const isFullscreen=document.fullscreenElement === $id('photobooth-software-root');
+  if(button) button.textContent = isFullscreen ? '⛶ Keluar Layar Penuh' : '⛶ Layar Penuh';
+  if(cameraButton){
+    const label=isFullscreen?'Keluar layar penuh':'Layar penuh';
+    cameraButton.setAttribute('aria-label',label);
+    cameraButton.title=label;
+  }
+}
+document.addEventListener('fullscreenchange', photoBoothUpdateFullscreenButton);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!$id('photobooth-capture-view').classList.contains('hidden')){
+    cancelPhotoBoothCapture();
+  }
+});
+function closePhotoBoothSoftware(){
+  photoBoothCaptureCancelled = true;
+  document.body.classList.remove('photobooth-kiosk-active');
+  $id('photobooth-capture-view').classList.add('hidden');
+  photoBoothRestoreCaptureView();
+  if(photoBoothCaptureStream){
+    photoBoothCaptureStream.getTracks().forEach(track=>track.stop());
+    photoBoothCaptureStream = null;
+  }
+  const root = $id('photobooth-software-root');
+  if(root && document.fullscreenElement === root) document.exitFullscreen().catch(error=>console.error('Layar penuh tidak dapat ditutup:', error));
+}
+async function startPhotoBoothSession(){
+  if(photoBoothBusy) return;
+  try{
+    if(!photoBoothTemplateImage || photoBoothTemplateSlots.length !== 4){
+      toast('Unggah dan simpan template dengan 4 bidang foto terlebih dahulu.', 'warn');
+      return;
+    }
+    if(photoBoothTemplateFile){
+      toast('Simpan template baru terlebih dahulu sebelum memulai sesi.', 'warn');
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      throw new Error('Kamera memerlukan browser modern melalui HTTPS atau localhost.');
+    }
+    photoBoothCaptureCancelled = false;
+    photoBoothShots = [];
+    photoBoothCompositeDataUrl = '';
+    photoBoothCurrentPhoto = null;
+    photoBoothSaved = false;
+    photoBoothPrintComplete = false;
+    photoBoothShareComplete = false;
+    photoBoothPrintCopies = 1;
+    $id('photobooth-print-copies').value='1';
+    $id('photobooth-print-copies-value').textContent='1';
+    $id('photobooth-copy-minus').disabled=false;
+    $id('photobooth-copy-plus').disabled=false;
+    photoBoothSelectedRecipient='';
+    $id('photobooth-recipient-select').value='';
+    renderPhotoBoothRecipientOptions();
+    photoBoothMoveCaptureViewToBody();
+    document.body.classList.add('photobooth-kiosk-active');
+    $id('photobooth-capture-view').classList.remove('is-preview','is-capturing');
+    $id('photobooth-camera-stage').classList.remove('hidden');
+    $id('photobooth-capture-controls').classList.remove('hidden');
+    $id('photobooth-shot-grid').classList.remove('hidden');
+    $id('photobooth-capture-start').disabled=false;
+    $id('photobooth-save-print').textContent='CETAK FOTO';
+    $id('photobooth-session-title').textContent = 'Sesi Foto Baru';
+    $id('photobooth-recipient-card').classList.add('hidden');
+    $id('photobooth-new-session').classList.add('hidden');
+    $id('photobooth-print-controls').classList.remove('hidden');
+    $id('photobooth-save-print').classList.remove('hidden');
+    photoBoothSetStatus('photobooth-session-status', 'Meminta izin kamera...', false);
+    $id('photobooth-soft-home').classList.add('hidden');
+    $id('photobooth-capture-view').classList.remove('hidden');
+    $id('photobooth-history-view').classList.add('hidden');
+    $id('photobooth-preview-card').classList.add('hidden');
+    $id('photobooth-shot-grid').innerHTML = '';
+    $id('photobooth-shot-grid').classList.remove('hidden');
+    $id('photobooth-camera-placeholder').textContent = 'Meminta izin kamera...';
+    $id('photobooth-camera-placeholder').classList.remove('hidden');
+    $id('photobooth-capture-start').disabled = true;
+    $id('photobooth-save-print').disabled = true;
+    photoBoothCaptureStream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}
+    });
+    if(photoBoothCaptureCancelled){
+      photoBoothCaptureStream.getTracks().forEach(track=>track.stop());
+      photoBoothCaptureStream = null;
+      return;
+    }
+    const video = $id('photobooth-video');
+    video.srcObject = photoBoothCaptureStream;
+    await video.play();
+    $id('photobooth-camera-placeholder').classList.add('hidden');
+    $id('photobooth-capture-start').disabled = false;
+    photoBoothSetStatus('photobooth-session-status', 'Kamera siap. Pastikan peserta berada di tengah frame.', false);
+  }catch(error){
+    console.error('Kamera photobooth tidak dapat dibuka:', error);
+    photoBoothSetStatus('photobooth-session-status', error.message || 'Kamera tidak dapat dibuka. Periksa izin kamera.', true);
+    toast(error.message || 'Kamera tidak dapat dibuka. Periksa izin kamera.', 'warn');
+    photoBoothStopCamera();
+  }
+}
+function photoBoothStopCamera(){
+  const video = $id('photobooth-video');
+  if(video) video.srcObject = null;
+  if(photoBoothCaptureStream){
+    photoBoothCaptureStream.getTracks().forEach(track=>track.stop());
+    photoBoothCaptureStream = null;
+  }
+}
+function photoBoothWait(ms){
+  return new Promise(resolve=>setTimeout(resolve, ms));
+}
+function photoBoothDrawShotGrid(){
+  $id('photobooth-shot-grid').innerHTML = photoBoothShots.map((src,index)=>
+    `<figure><img src="${src}" alt="Hasil foto ${index+1}"><figcaption>FOTO ${String(index+1).padStart(2,'0')}</figcaption></figure>`
+  ).join('');
+}
+async function captureFourPhotoBoothShots(){
+  if(photoBoothBusy || !photoBoothCaptureStream) return;
+  const video = $id('photobooth-video');
+  if(video.readyState < 2 || !video.videoWidth || !video.videoHeight){
+    photoBoothSetStatus('photobooth-session-status', 'Kamera belum siap. Tunggu sebentar lalu coba lagi.', true);
+    return;
+  }
+  photoBoothBusy = true;
+  photoBoothCaptureCancelled = false;
+  photoBoothShots = [];
+  photoBoothCompositeDataUrl = '';
+  photoBoothSaved = false;
+  photoBoothPrintComplete = false;
+  photoBoothShareComplete=false;
+  $id('photobooth-capture-view').classList.add('is-capturing');
+  $id('photobooth-capture-view').classList.remove('is-preview');
+  $id('photobooth-camera-stage').classList.remove('hidden');
+  $id('photobooth-capture-controls').classList.remove('hidden');
+  $id('photobooth-shot-grid').classList.remove('hidden');
+  $id('photobooth-preview-card').classList.add('hidden');
+  $id('photobooth-capture-start').disabled = true;
+  $id('photobooth-shot-grid').innerHTML = '';
+  const countdown = $id('photobooth-countdown');
+  const flash = $id('photobooth-flash');
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  const context = canvas.getContext('2d');
+  try{
+    for(let i=0; i<4; i++){
+      for(let n=5; n>0; n--){
+        if(photoBoothCaptureCancelled) return;
+        countdown.textContent = n;
+        countdown.classList.remove('hidden');
+        await photoBoothWait(1000);
+      }
+      if(photoBoothCaptureCancelled) return;
+      countdown.classList.add('hidden');
+      flash.classList.remove('active');
+      void flash.offsetWidth;
+      flash.classList.add('active');
+      await photoBoothWait(80);
+      if(photoBoothCaptureCancelled) return;
+      context.save();
+      context.translate(canvas.width,0);
+      context.scale(-1,1);
+      context.drawImage(video,0,0,canvas.width,canvas.height);
+      context.restore();
+      photoBoothShots.push(canvas.toDataURL('image/jpeg',0.92));
+      photoBoothDrawShotGrid();
+      photoBoothSetStatus('photobooth-session-status', `Foto ${i+1} dari 4 tersimpan.`, false);
+      await photoBoothWait(220);
+    }
+    photoBoothCompositeDataUrl = await photoBoothComposePrintImage();
+    if(photoBoothCaptureCancelled) return;
+    $id('photobooth-composite-preview').src = photoBoothCompositeDataUrl;
+    $id('photobooth-camera-stage').classList.add('hidden');
+    $id('photobooth-capture-controls').classList.add('hidden');
+    $id('photobooth-shot-grid').classList.add('hidden');
+    $id('photobooth-preview-card').classList.remove('hidden');
+    $id('photobooth-save-print').disabled = false;
+    photoBoothUpdateRecipientSelection();
+    $id('photobooth-capture-view').classList.remove('is-capturing');
+    $id('photobooth-capture-view').classList.add('is-preview');
+    photoBoothStopCamera();
+    photoBoothSetStatus('photobooth-session-status', 'Empat foto siap. Atur jumlah print copy lalu cetak.', false);
+  }catch(error){
+    console.error('Foto photobooth tidak dapat diproses:', error);
+    photoBoothSetStatus('photobooth-session-status', error.message || 'Hasil foto tidak dapat diproses.', true);
+    toast('Hasil foto tidak dapat diproses. Periksa template dan ulangi sesi.', 'warn');
+  }finally{
+    countdown.classList.add('hidden');
+    flash.classList.remove('active');
+    photoBoothBusy = false;
+    if(!photoBoothCaptureCancelled && !photoBoothSaved && !$id('photobooth-capture-view').classList.contains('is-preview')){
+      $id('photobooth-capture-view').classList.remove('is-capturing');
+      $id('photobooth-capture-start').disabled = false;
+    }
+  }
+}
+function adjustPhotoBoothPrintCopies(change){
+  if(photoBoothSaved) return;
+  const field=$id('photobooth-print-copies');
+  const copies=Math.max(1,Math.min(5,Number(field.value||1)+change));
+  field.value=String(copies);
+  $id('photobooth-print-copies-value').textContent=String(copies);
+  photoBoothPrintCopies=copies;
+}
+async function photoBoothComposePrintImage(){
+  if(photoBoothShots.length !== 4 || !photoBoothTemplateImage || photoBoothTemplateSlots.length !== 4){
+    throw new Error('Diperlukan tepat 4 foto dan 4 bidang template.');
+  }
+  const sourceWidth = photoBoothTemplateImage.naturalWidth;
+  const sourceHeight = photoBoothTemplateImage.naturalHeight;
+  const scale = Math.min(520/sourceWidth, 1600/sourceHeight);
+  const stripWidth = Math.max(1, Math.round(sourceWidth*scale));
+  const stripHeight = Math.max(1, Math.round(sourceHeight*scale));
+  const strip = document.createElement('canvas');
+  strip.width = stripWidth; strip.height = stripHeight;
+  const context = strip.getContext('2d');
+  const photos = await Promise.all(photoBoothShots.map(src=>photoBoothLoadImage(src,false)));
+  photoBoothTemplateSlots.forEach((slot,index)=>{
+    const x=slot.x*scale, y=slot.y*scale, w=slot.width*scale, h=slot.height*scale;
+    const image=photos[index], sourceRatio=image.naturalWidth/image.naturalHeight, targetRatio=w/h;
+    let sx=0, sy=0, sw=image.naturalWidth, sh=image.naturalHeight;
+    if(sourceRatio > targetRatio){
+      sw=image.naturalHeight*targetRatio;
+      sx=(image.naturalWidth-sw)/2;
+    }else{
+      sh=image.naturalWidth/targetRatio;
+      sy=(image.naturalHeight-sh)/2;
+    }
+    context.drawImage(image,sx,sy,sw,sh,x,y,w,h);
+  });
+  const overlay=document.createElement('canvas');
+  overlay.width=stripWidth; overlay.height=stripHeight;
+  const overlayContext=overlay.getContext('2d');
+  overlayContext.drawImage(photoBoothTemplateImage,0,0,stripWidth,stripHeight);
+  photoBoothTemplateSlots.forEach(slot=>overlayContext.clearRect(slot.x*scale,slot.y*scale,slot.width*scale,slot.height*scale));
+  context.drawImage(overlay,0,0);
+
+  const output=document.createElement('canvas');
+  const gap=3;
+  output.width=stripWidth*2+gap;
+  output.height=stripHeight;
+  const outputContext=output.getContext('2d');
+  outputContext.fillStyle='#FFFFFF';
+  outputContext.fillRect(stripWidth,0,gap,stripHeight);
+  outputContext.drawImage(strip,0,0);
+  outputContext.drawImage(strip,stripWidth+gap,0);
+  return output.toDataURL('image/png');
+}
+function cancelPhotoBoothCapture(){
+  if(photoBoothSaving){
+    toast('Tunggu penyimpanan foto selesai terlebih dahulu.', 'info');
+    return;
+  }
+  if(photoBoothSaved){ returnToPhotoBoothHome(); return; }
+  photoBoothCaptureCancelled = true;
+  photoBoothStopCamera();
+  const countdown=$id('photobooth-countdown');
+  if(countdown) countdown.classList.add('hidden');
+  photoBoothSetStatus('photobooth-session-status', 'Sesi foto dibatalkan.', false);
+  returnToPhotoBoothHome();
+}
+function returnToPhotoBoothHome(){
+  photoBoothCaptureCancelled = true;
+  photoBoothStopCamera();
+  document.body.classList.remove('photobooth-kiosk-active');
+  $id('photobooth-capture-view').classList.add('hidden');
+  $id('photobooth-capture-view').classList.remove('is-preview','is-capturing');
+  photoBoothRestoreCaptureView();
+  $id('photobooth-history-view').classList.add('hidden');
+  $id('photobooth-soft-home').classList.remove('hidden');
+}
+function photoBoothMoveCaptureViewToBody(){
+  const view=$id('photobooth-capture-view');
+  if(view.parentElement===document.body) return;
+  photoBoothCaptureReturnParent=view.parentElement;
+  photoBoothCaptureReturnNextSibling=view.nextSibling;
+  document.body.appendChild(view);
+}
+function photoBoothRestoreCaptureView(){
+  const view=$id('photobooth-capture-view');
+  if(!photoBoothCaptureReturnParent||view.parentElement!==document.body) return;
+  const sibling=photoBoothCaptureReturnNextSibling;
+  photoBoothCaptureReturnParent.insertBefore(view,sibling&&sibling.parentElement===photoBoothCaptureReturnParent?sibling:null);
+  photoBoothCaptureReturnParent=null;
+  photoBoothCaptureReturnNextSibling=null;
+}
+function photoBoothSetPrintPages(src, copies){
+  const area=$id('photobooth-print-area');
+  area.replaceChildren();
+  for(let i=0;i<copies;i++){
+    const page=document.createElement('div');
+    page.className='photobooth-print-page';
+    const image=document.createElement('img');
+    image.src=src;
+    image.alt='Dua strip foto BLOOMS';
+    page.appendChild(image);
+    area.appendChild(page);
+  }
+}
+async function photoBoothPrint(src, copies){
+  photoBoothSetPrintPages(src,copies);
+  const images=Array.from($id('photobooth-print-area').querySelectorAll('img'));
+  await Promise.all(images.map(image=>image.decode()));
+  window.print();
+}
+async function saveAndPrintPhotoBooth(){
+  const button=$id('photobooth-save-print');
+  if(photoBoothBusy || photoBoothPrintComplete || !photoBoothCompositeDataUrl) return;
+  const copies=Number($id('photobooth-print-copies').value);
+  if(!Number.isInteger(copies) || copies<1 || copies>5){
+    toast('Jumlah cetak harus antara 1 sampai 5 lembar.', 'warn');
+    return;
+  }
+  photoBoothBusy=true;
+  photoBoothSaving=true;
+  button.disabled=true;
+  button.textContent='MENYIMPAN & MENCETAK...';
+  let uploadedPath='';
+  try{
+    if(!photoBoothSaved){
+      const response=await fetch(photoBoothCompositeDataUrl);
+      const blob=await response.blob();
+      uploadedPath=`photos/${Date.now()}-${Math.random().toString(36).slice(2,9)}.png`;
+      const upload=await sb.storage.from('photobooth').upload(uploadedPath,blob,{contentType:'image/png',upsert:false});
+      if(upload.error) throw upload.error;
+      const {data:photo,error:photoError}=await sb.from('photobooth_photos')
+        .insert({storage_path:uploadedPath,print_copies:copies})
+        .select('id,storage_path,print_copies,created_at')
+        .single();
+      if(photoError || !photo){
+        console.error('Foto terunggah tetapi metadata gagal disimpan; file perlu dibersihkan oleh admin:',uploadedPath);
+        if(photoError) throw photoError;
+        throw new Error('Metadata foto tidak tersimpan.');
+      }
+      photoBoothCurrentPhoto=photo;
+      photoBoothPrintCopies=copies;
+      photoBoothSaved=true;
+      $id('photobooth-copy-minus').disabled=true;
+      $id('photobooth-copy-plus').disabled=true;
+    }
+    await photoBoothPrint(photoBoothCompositeDataUrl,photoBoothPrintCopies);
+    photoBoothPrintComplete=true;
+    $id('photobooth-print-controls').classList.add('hidden');
+    $id('photobooth-recipient-card').classList.remove('hidden');
+    $id('photobooth-new-session').classList.remove('hidden');
+    photoBoothSetStatus('photobooth-session-status', `Selesai mencetak ${copies} copy. Pilih satu peserta untuk menerima foto.`, false);
+    toast('PNG berhasil disimpan dan dikirim ke printer.', 'good');
+  }catch(error){
+    console.error('Foto atau pekerjaan cetak photobooth gagal:',error);
+    const message=photoBoothSaved
+      ? 'PNG tersimpan, tetapi proses cetak gagal. Tekan ULANGI CETAK setelah memeriksa printer.'
+      : 'Foto gagal disimpan. Periksa koneksi dan migrasi photobooth.';
+    photoBoothSetStatus('photobooth-session-status', error.message || message, true);
+    toast(message, 'warn');
+  }finally{
+    photoBoothBusy=false;
+    photoBoothSaving=false;
+    button.disabled=photoBoothPrintComplete;
+    button.textContent=photoBoothSaved?'ULANGI CETAK':'CETAK FOTO';
+    photoBoothUpdateRecipientSelection();
+  }
+}
+async function shareSelectedPhotoBoothRecipients(){
+  if(!photoBoothSaved || !photoBoothPrintComplete || !photoBoothCurrentPhoto || !photoBoothSelectedRecipient || photoBoothBusy) return;
+  photoBoothBusy=true;
+  photoBoothUpdateRecipientSelection();
+  photoBoothSetStatus('photobooth-recipient-status','Membagikan foto...',false);
+  try{
+    const {data:existing,error:existingError}=await sb.from('photobooth_photo_recipients')
+      .select('participant_nim')
+      .eq('photo_id',photoBoothCurrentPhoto.id)
+      .limit(1)
+      .maybeSingle();
+    if(existingError) throw existingError;
+    if(existing&&existing.participant_nim!==photoBoothSelectedRecipient){
+      throw new Error('Foto ini sudah dikirim ke peserta lain. Mulai sesi baru untuk penerima berbeda.');
+    }
+    const record={
+      photo_id:photoBoothCurrentPhoto.id,
+      participant_nim:photoBoothSelectedRecipient
+    };
+    const {error}=await sb.from('photobooth_photo_recipients')
+      .upsert([record],{onConflict:'photo_id,participant_nim',ignoreDuplicates:true});
+    if(error) throw error;
+    const selected=photoBoothParticipants.find(person=>person.nim===photoBoothSelectedRecipient);
+    const recipient=selected?selected.name||selected.nim:photoBoothSelectedRecipient;
+    photoBoothShareComplete=true;
+    photoBoothSetStatus('photobooth-recipient-status',`Foto berhasil dikirim ke ${recipient}.`,false);
+    toast(`Foto berhasil dikirim ke ${recipient}.`, 'good');
+  }catch(error){
+    console.error('Foto tidak dapat dibagikan ke peserta:',error);
+    const message=error.message||'Foto tidak dapat dibagikan. Periksa migrasi dan koneksi.';
+    photoBoothSetStatus('photobooth-recipient-status',message,true);
+    toast(message, 'warn');
+  }finally{
+    photoBoothBusy=false;
+    photoBoothUpdateRecipientSelection();
+  }
+}
+function showPhotoBoothHome(){
+  photoBoothStopCamera();
+  document.body.classList.remove('photobooth-kiosk-active');
+  $id('photobooth-capture-view').classList.remove('is-preview','is-capturing');
+  $id('photobooth-history-view').classList.add('hidden');
+  $id('photobooth-capture-view').classList.add('hidden');
+  photoBoothRestoreCaptureView();
+  $id('photobooth-soft-home').classList.remove('hidden');
+}
+async function showPhotoBoothHistory(){
+  photoBoothStopCamera();
+  document.body.classList.remove('photobooth-kiosk-active');
+  $id('photobooth-capture-view').classList.remove('is-preview','is-capturing');
+  $id('photobooth-soft-home').classList.add('hidden');
+  $id('photobooth-capture-view').classList.add('hidden');
+  $id('photobooth-history-view').classList.remove('hidden');
+  const grid=$id('photobooth-history-grid');
+  grid.innerHTML='';
+  photoBoothSetStatus('photobooth-history-status','Memuat riwayat foto...',false);
+  try{
+    const {data,error}=await sb.from('photobooth_photos')
+      .select('id,storage_path,print_copies,created_at')
+      .order('created_at',{ascending:false})
+      .limit(100);
+    if(error) throw error;
+    const rows=data||[];
+    if(!rows.length){
+      photoBoothSetStatus('photobooth-history-status','Belum ada hasil foto yang tersimpan.',false);
+      return;
+    }
+    photoBoothSetStatus('photobooth-history-status',`${rows.length} sesi terakhir`,false);
+    rows.forEach(row=>{
+      const card=document.createElement('article');
+      card.className='photobooth-history-card';
+      const image=document.createElement('img');
+      image.src=photoBoothGetPublicUrl(row.storage_path);
+      image.alt='Hasil foto photobooth BLOOMS';
+      image.loading='lazy';
+      const body=document.createElement('div');
+      const title=document.createElement('b');
+      const shortId=String(row.id).slice(0,8).toUpperCase();
+      title.textContent=`Foto ${shortId}`;
+      const detail=document.createElement('small');
+      const time=row.created_at
+        ? new Date(row.created_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})
+        : 'Waktu tidak tersedia';
+      detail.textContent=`${time} • ${row.print_copies||0} lembar`;
+      const share=document.createElement('button');
+      share.type='button';
+      share.className='photobooth-history-share';
+      share.textContent='Bagikan ke peserta';
+      share.onclick=()=>sharePhotoBoothFromHistory(row.id);
+      const download=document.createElement('button');
+      download.type='button';
+      download.textContent='Unduh PNG';
+      download.onclick=()=>downloadPhotoboothPhoto(row.storage_path,row.id);
+      const reprint=document.createElement('button');
+      reprint.type='button';
+      reprint.className='photobooth-history-reprint';
+      reprint.textContent='Cetak ulang';
+      reprint.onclick=()=>printSavedPhotoBooth(row.storage_path,row.print_copies||1);
+      body.append(title,detail,share,download,reprint);
+      card.append(image,body);
+      grid.appendChild(card);
+    });
+  }catch(error){
+    console.error('Riwayat photobooth tidak dapat dimuat:',error);
+    photoBoothSetStatus('photobooth-history-status','Riwayat gagal dimuat. Periksa koneksi dan migrasi photobooth.',true);
+  }
+}
+function requestPhotoBoothHistoryDelete(){
+  if(photoBoothDeleteBusy) return;
+  if(!currentUser || currentUser.role==='participant'){
+    toast('Hanya panitia yang dapat menghapus riwayat foto.', 'warn');
+    return;
+  }
+  if(!window.confirm('Hapus seluruh riwayat foto, termasuk foto yang sudah dibagikan ke akun peserta? Tindakan ini tidak dapat dibatalkan.')) return;
+  $id('photobooth-delete-auth-form').reset();
+  photoBoothSetStatus('photobooth-delete-auth-status','',false);
+  openModal('photobooth-delete-auth-modal');
+  $id('photobooth-delete-email').focus();
+}
+async function photoBoothDeleteErrorMessage(error){
+  const context=error&&error.context;
+  if(context&&typeof context.clone==='function'){
+    try{
+      const body=await context.clone().json();
+      if(body&&body.error){
+        const partialCount=Number(body.deletedCount)||0;
+        return body.error+(partialCount?` ${partialCount} foto sebelumnya sudah dihapus.`:'');
+      }
+    }catch(parseError){
+      console.warn('Rincian error penghapusan riwayat tidak dapat dibaca:',parseError);
+    }
+  }
+  return error&&error.message?error.message:'Penghapusan riwayat gagal.';
+}
+async function submitPhotoBoothHistoryDelete(event){
+  event.preventDefault();
+  if(photoBoothDeleteBusy) return;
+  if(!currentUser || currentUser.role==='participant'){
+    photoBoothSetStatus('photobooth-delete-auth-status','Hanya panitia yang dapat menghapus riwayat foto.',true);
+    return;
+  }
+  const email=$id('photobooth-delete-email').value.trim();
+  const password=$id('photobooth-delete-password').value;
+  const button=$id('photobooth-delete-submit');
+  if(!email||!password) return;
+  photoBoothDeleteBusy=true;
+  button.disabled=true;
+  button.textContent='MEMPROSES...';
+  photoBoothSetStatus('photobooth-delete-auth-status','Memverifikasi akun panitia...',false);
+  let signedIn=false;
+  let refreshHistory=false;
+  try{
+    const {data:authData,error:authError}=await sb.auth.signInWithPassword({email,password});
+    if(authError) throw new Error(`Login Supabase Auth gagal: ${authError.message}`);
+    if(!authData.session) throw new Error('Supabase Auth tidak memberikan sesi yang diperlukan.');
+    signedIn=true;
+    photoBoothSetStatus('photobooth-delete-auth-status','Menghapus foto dan relasi penerima...',false);
+    const {data,error}=await sb.functions.invoke('delete-photobooth-history',{body:{}});
+    refreshHistory=true;
+    if(error) throw new Error(await photoBoothDeleteErrorMessage(error));
+    if(!data||data.ok!==true) throw new Error(data&&data.error?data.error:'Server tidak mengonfirmasi penghapusan.');
+    closeModal('photobooth-delete-auth-modal');
+    toast(`Riwayat berhasil dihapus. ${data.deletedCount||0} foto dan relasi penerimanya sudah dicabut.`, 'good');
+  }catch(error){
+    console.error('Riwayat photobooth tidak dapat dihapus:',error);
+    photoBoothSetStatus('photobooth-delete-auth-status',error.message||'Penghapusan riwayat gagal.',true);
+    toast(error.message||'Penghapusan riwayat gagal.', 'warn');
+  }finally{
+    $id('photobooth-delete-password').value='';
+    if(signedIn){
+      try{
+        const {error:signOutError}=await sb.auth.signOut();
+        if(signOutError) throw signOutError;
+      }catch(signOutError){
+        console.error('Sesi Supabase Auth panitia tidak dapat ditutup:',signOutError);
+        toast('Proses selesai, tetapi sesi Supabase Auth gagal ditutup. Keluar dari akun Supabase di perangkat ini.', 'warn');
+      }
+    }
+    photoBoothDeleteBusy=false;
+    button.disabled=false;
+    button.textContent='Masuk & Hapus';
+    if(refreshHistory) await showPhotoBoothHistory();
+  }
+}
+async function sharePhotoBoothFromHistory(photoId){
+  try{
+    const {data:photo,error}=await sb.from('photobooth_photos')
+      .select('id,storage_path,print_copies,created_at')
+      .eq('id',photoId)
+      .single();
+    if(error) throw error;
+    photoBoothCurrentPhoto=photo;
+    photoBoothSaved=true;
+    photoBoothPrintComplete=true;
+    photoBoothShareComplete=false;
+    photoBoothCompositeDataUrl='';
+    photoBoothSelectedRecipient='';
+    $id('photobooth-recipient-select').value='';
+    $id('photobooth-session-title').textContent='Bagikan Foto';
+    $id('photobooth-composite-preview').src=photoBoothGetPublicUrl(photo.storage_path);
+    $id('photobooth-print-copies').value=String(photo.print_copies||1);
+    $id('photobooth-print-copies-value').textContent=String(photo.print_copies||1);
+    $id('photobooth-copy-minus').disabled=true;
+    $id('photobooth-copy-plus').disabled=true;
+    $id('photobooth-print-controls').classList.add('hidden');
+    $id('photobooth-save-print').disabled=true;
+    $id('photobooth-recipient-card').classList.remove('hidden');
+    $id('photobooth-new-session').classList.remove('hidden');
+    $id('photobooth-camera-stage').classList.add('hidden');
+    $id('photobooth-capture-controls').classList.add('hidden');
+    $id('photobooth-shot-grid').classList.add('hidden');
+    $id('photobooth-preview-card').classList.remove('hidden');
+    photoBoothSetStatus('photobooth-session-status','Pilih peserta yang akan menerima foto ini.',false);
+    photoBoothSetStatus('photobooth-recipient-status','',false);
+    $id('photobooth-soft-home').classList.add('hidden');
+    $id('photobooth-history-view').classList.add('hidden');
+    photoBoothMoveCaptureViewToBody();
+    $id('photobooth-capture-view').classList.remove('hidden');
+    $id('photobooth-capture-view').classList.add('is-preview');
+    document.body.classList.add('photobooth-kiosk-active');
+    renderPhotoBoothRecipientOptions();
+  }catch(error){
+    console.error('Foto dari riwayat tidak dapat dibuka untuk dibagikan:',error);
+    toast('Foto tidak dapat dibuka untuk dibagikan.', 'warn');
+  }
+}
+async function printSavedPhotoBooth(path,copies){
+  const count=Math.max(1,Math.min(5,Number(copies)||1));
+  try{
+    const {data,error}=await sb.storage.from('photobooth').download(path);
+    if(error) throw error;
+    const url=URL.createObjectURL(data);
+    try{
+      await photoBoothPrint(url,count);
+    }finally{
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+  }catch(error){
+    console.error('Foto riwayat tidak dapat dicetak:',error);
+    toast('Foto tidak dapat dicetak ulang. Periksa akses penyimpanan.', 'warn');
+  }
 }
 
 let consumptionData = [];
