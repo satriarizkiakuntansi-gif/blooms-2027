@@ -377,36 +377,6 @@ svg.fl,.flower{display:none;}
 .p-group-chip::before{content:'🌿';}
 .p-group-chip b{color:var(--watermelon); font-size:13.5px;}
 .p-banner-links{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; position:relative; z-index:2;}
-.p-banner-orders{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:15px; position:relative; z-index:2;}
-.p-banner-orders-heading{grid-column:1/-1; display:flex; align-items:center; gap:8px; margin-bottom:-2px; color:#fff; font-size:14px; font-weight:900;}
-.p-banner-orders-heading svg{width:19px; height:19px; fill:var(--yellow); flex-shrink:0; filter:drop-shadow(0 2px 3px rgba(0,0,0,.16));}
-.p-banner-order{position:relative; isolation:isolate; display:flex; align-items:center; gap:10px; min-width:0; min-height:80px; padding:11px; overflow:hidden; border:1px solid rgba(255,255,255,.7); border-radius:18px; box-shadow:0 10px 18px -12px rgba(0,0,0,.5); transition:transform .22s ease, box-shadow .22s ease;}
-.p-banner-order::after{content:''; position:absolute; z-index:-1; width:70px; height:70px; top:-37px; right:-24px; border-radius:50%; background:rgba(255,255,255,.45);}
-.p-banner-order:hover{transform:translateY(-3px); box-shadow:0 14px 22px -12px rgba(0,0,0,.55);}
-.p-banner-order:active{transform:scale(.97);}
-.p-banner-order.food{background:linear-gradient(140deg,#FFFEF2,var(--cream)); color:var(--green-dk);}
-.p-banner-order.food::after{background:rgba(250,222,115,.35);}
-.p-banner-order.drink{background:linear-gradient(140deg,#FFF8F7,#FCE4E7); color:#8F3445;}
-.p-banner-order.drink::after{background:rgba(241,94,115,.12);}
-.p-banner-order-icon{width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; border-radius:15px; background:var(--green-soft); box-shadow:0 5px 10px -7px rgba(0,0,0,.25); transition:transform .25s cubic-bezier(.2,.8,.2,1);}
-.p-banner-order-icon svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
-.p-banner-order:hover .p-banner-order-icon{transform:rotate(-8deg) scale(1.1);}
-.p-banner-order.drink .p-banner-order-icon{background:rgba(241,94,115,.13);}
-.p-banner-order-copy{min-width:0;}
-.p-banner-order-copy small{display:block; margin-bottom:4px; color:inherit; opacity:.72; font-size:10px; font-weight:900; letter-spacing:.1em;}
-.p-banner-order-copy b{display:block; color:var(--green-dk); font-size:15px; line-height:1.25; font-weight:900; overflow-wrap:anywhere;}
-.p-banner-order.drink .p-banner-order-copy b{color:#75313C;}
-@media (max-width:360px){
-  .p-banner-orders{gap:7px;}
-  .p-banner-order{gap:6px; min-height:74px; padding:8px;}
-  .p-banner-order-icon{width:36px; height:36px; border-radius:12px;}
-  .p-banner-order-icon svg{width:21px; height:21px;}
-  .p-banner-order-copy b{font-size:13px;}
-}
-@media (prefers-reduced-motion:reduce){
-  .p-banner-order,.p-banner-order-icon{transition:none;}
-  .p-banner-order:hover,.p-banner-order:active,.p-banner-order:hover .p-banner-order-icon{transform:none;}
-}
 
 .p-section{padding:26px 22px 2px;}
 .p-section h2{font-size:19px; font-weight:800; color:var(--green-dk); display:flex; align-items:center; gap:8px;}
@@ -476,6 +446,7 @@ svg.fl,.flower{display:none;}
 .ticket-card .tk-label{font-size:11.5px; font-weight:800; opacity:.9; letter-spacing:.1em;}
 .ticket-card .tk-num{font-family:'Fraunces',serif; font-size:66px; font-weight:800; margin:4px 0 12px; line-height:1;}
 .ticket-card .tk-ahead{display:inline-block; background:rgba(255,255,255,.24); padding:8px 16px; border-radius:100px; font-size:13px; font-weight:800;}
+.ticket-skip-note{display:inline-block; margin-top:11px; padding:7px 12px; border:1px solid rgba(255,255,255,.32); border-radius:100px; background:rgba(116,35,52,.2); font-size:11px; font-weight:900; letter-spacing:.02em;}
 .ticket-note{font-size:12.5px; color:var(--ink-soft); text-align:center; padding:12px 28px 0; line-height:1.6;}
 .ticket-actions{display:flex; gap:10px; padding:16px 20px 0;}
 .ticket-actions button{flex:1; padding:13px; border-radius:14px; font-weight:800; font-size:13px;}
@@ -847,6 +818,80 @@ tr:hover td{background:#FBFCF4;}
 .sopedit-hint{font-size:11.5px; color:var(--ink-soft); font-weight:700; margin-top:6px;}
 .sopedit-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; max-width:720px;}
 
+/* BLOOMS Talk moderator script */
+.blooms-talk-editor-card{max-width:980px; padding:22px; border:1px solid #E5EBDD; border-radius:24px; background:linear-gradient(145deg,#fff,#FBFCF5); box-shadow:var(--shadow);}
+.blooms-talk-editor-heading{display:flex; align-items:center; gap:13px; margin-bottom:18px;}
+.blooms-talk-editor-icon{display:grid; width:48px; height:48px; flex:none; place-items:center; border-radius:16px; background:#FCE6EA; color:#B7425C; font-size:26px;}
+.blooms-talk-editor-heading h3,.blooms-talk-script-heading h3{color:var(--green-dk); font-size:16px; font-weight:900;}
+.blooms-talk-editor-heading p,.blooms-talk-script-heading p{margin-top:3px; color:var(--ink-soft); font-size:11px; font-weight:700; line-height:1.45;}
+.blooms-talk-theme-field{max-width:650px; margin-bottom:20px;}
+.blooms-talk-script-heading{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;}
+.blooms-talk-script-heading>span{padding:6px 9px; border-radius:100px; background:#EEF6E8; color:#457148; font-size:9px; font-weight:900; letter-spacing:.08em; white-space:nowrap;}
+.blooms-talk-script-editor{display:flex; flex-direction:column; gap:10px;}
+.blooms-talk-edit-row{padding:13px; border:1px solid #E5EBDD; border-radius:16px; background:#fff;}
+.blooms-talk-edit-row-top{display:flex; align-items:center; gap:9px; margin-bottom:9px;}
+.blooms-talk-edit-number{display:grid; width:30px; height:30px; flex:none; place-items:center; border-radius:10px; background:#EAF4E7; color:#39734D; font-size:11px; font-weight:900;}
+.blooms-talk-edit-title{flex:1; min-width:0; padding:8px 10px; border:1.5px solid #E3E9DC; border-radius:10px; background:#FBFCF7; color:var(--green-dk); font:900 12px 'Nunito',sans-serif;}
+.blooms-talk-edit-title:focus{outline:none; border-color:var(--green); background:#fff; box-shadow:0 0 0 3px rgba(0,122,63,.1);}
+.blooms-talk-edit-actions{display:flex; gap:5px;}
+.blooms-talk-edit-actions button{min-width:32px; padding:6px 8px; margin:0 !important;}
+.blooms-talk-edit-row textarea{display:block; width:100%; min-height:82px; padding:11px 12px; border:1.5px solid #E3E9DC; border-radius:12px; background:#FBFCF7; color:var(--ink); font:700 13px/1.55 'Nunito',sans-serif; resize:vertical;}
+.blooms-talk-edit-row textarea:focus{outline:none; border-color:var(--green); background:#fff; box-shadow:0 0 0 3px rgba(0,122,63,.1);}
+.blooms-talk-editor-actions{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:14px;}
+.blooms-talk-editor-actions .add-btn{margin-left:auto;}
+.blooms-talk-editor-status{min-height:18px; margin-top:10px; color:var(--green-dk); font-size:11px; font-weight:800;}
+.blooms-talk-editor-status.error{color:#A63449;}
+.blooms-talk-duration-note{padding:10px 12px; border-radius:12px; background:#FFF7DC; color:#7A5410; font-size:10px; font-weight:800; line-height:1.45;}
+.blooms-talk-duration-note.error{background:#FFF1F1; color:#A63449;}
+.blooms-talk-live-overlay{position:fixed; inset:0; z-index:270; display:none; align-items:stretch; justify-content:stretch; padding:0; background:#063820;}
+.blooms-talk-live-overlay.show{display:flex;}
+.blooms-talk-live-panel{display:flex; width:100%; height:100vh; height:100dvh; min-height:100vh; min-height:100dvh; flex-direction:column; overflow:hidden; padding:clamp(16px,2.4vw,32px); background:radial-gradient(circle at 75% -18%,rgba(241,157,58,.25),transparent 40%),linear-gradient(145deg,#064325,#032819); color:#fff;}
+.blooms-talk-live-header{display:grid; grid-template-columns:minmax(160px,.8fr) minmax(260px,1.8fr) minmax(180px,.8fr) 42px; align-items:center; gap:clamp(12px,2vw,28px); padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.15);}
+.blooms-talk-live-brand{display:flex; align-items:center; gap:9px;}
+.blooms-talk-live-brand>span{color:#FADE73; font-size:29px;}
+.blooms-talk-live-brand small,.blooms-talk-live-brand b{display:block;}
+.blooms-talk-live-brand small{color:#A8D5B8; font-size:9px; font-weight:900; letter-spacing:.17em;}
+.blooms-talk-live-brand b{margin-top:3px; font-size:11px; font-weight:900; letter-spacing:.08em;}
+.blooms-talk-live-theme{min-width:0; text-align:center;}
+.blooms-talk-live-theme small{color:#C1DFC9; font-size:9px; font-weight:900; letter-spacing:.18em;}
+.blooms-talk-live-theme h1{overflow:hidden; margin-top:4px; color:#FFE997; font-family:'Fraunces',serif; font-size:clamp(20px,2.3vw,34px); font-weight:800; line-height:1.15; text-overflow:ellipsis;}
+.blooms-talk-live-clock{display:flex; flex-direction:column; align-items:flex-end; min-width:0; font-variant-numeric:tabular-nums;}
+.blooms-talk-live-clock small{color:#BDD9C6; font-size:8px; font-weight:900; letter-spacing:.16em;}
+.blooms-talk-live-clock b{margin:1px 0; color:#fff; font-family:'Nunito',sans-serif; font-size:clamp(34px,4vw,56px); font-weight:1000; letter-spacing:-.06em; line-height:1;}
+.blooms-talk-live-clock span{color:#A8D5B8; font-size:8px; font-weight:900; letter-spacing:.11em; text-align:right;}
+.blooms-talk-live-overlay.is-overtime .blooms-talk-live-clock b,.blooms-talk-live-overlay.is-overtime .blooms-talk-live-clock span{color:#FF7184;}
+.blooms-talk-live-meta{display:flex; justify-content:space-between; gap:12px; padding:11px 4px; color:#B8D7C2; font-size:9px; font-weight:900; letter-spacing:.12em;}
+.blooms-talk-live-scripts{display:flex; min-height:0; flex:1; flex-direction:column; gap:12px; overflow-y:auto; padding:4px 5px 16px 2px; scrollbar-color:rgba(255,255,255,.28) transparent; scrollbar-width:thin;}
+.blooms-talk-live-script{display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:16px; padding:clamp(16px,2vw,25px); border:1px solid rgba(255,255,255,.16); border-radius:20px; background:rgba(255,255,255,.075); transition:background .2s,border-color .2s,opacity .2s;}
+.blooms-talk-live-script.is-done{border-color:rgba(250,222,115,.4); background:rgba(250,222,115,.1);}
+.blooms-talk-live-script input{width:26px; height:26px; margin:3px 0 0; accent-color:#FADE73; cursor:pointer;}
+.blooms-talk-live-script-content{min-width:0;}
+.blooms-talk-live-script h3{margin:0 0 8px; color:#FADE73; font-size:clamp(15px,1.5vw,20px); font-weight:900; line-height:1.35;}
+.blooms-talk-live-script label{color:#F4F7F1; font-size:clamp(18px,2.1vw,29px); font-weight:700; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; cursor:pointer;}
+.blooms-talk-live-script.is-done h3{color:#D8C980;}
+.blooms-talk-live-script.is-done label{color:#BDD9C6; text-decoration:line-through; text-decoration-color:rgba(250,222,115,.65);}
+.blooms-talk-live-empty{margin:auto; padding:30px; color:#C2D9C8; font-size:17px; font-weight:800; text-align:center;}
+.blooms-talk-live-footer{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.15);}
+.blooms-talk-live-footer .timekeeper-start-button{min-width:230px;}
+.blooms-talk-live-footer .timekeeper-extra-time button:last-child{border-color:rgba(255,255,255,.14); color:#C4D8C9;}
+@media (max-width:760px){
+  .blooms-talk-live-panel{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));}
+  .blooms-talk-live-header{grid-template-columns:1fr auto; gap:10px; padding-bottom:10px;}
+  .blooms-talk-live-brand{grid-column:1; grid-row:1;}
+  .blooms-talk-live-header>.timekeeper-live-close{grid-column:2; grid-row:1;}
+  .blooms-talk-live-theme{grid-column:1; grid-row:2; text-align:left;}
+  .blooms-talk-live-clock{grid-column:2; grid-row:2; align-items:flex-end;}
+  .blooms-talk-live-clock b{font-size:36px;}
+  .blooms-talk-live-meta{padding:8px 2px; font-size:8px;}
+  .blooms-talk-live-script{grid-template-columns:30px minmax(0,1fr); gap:11px; padding:14px;}
+  .blooms-talk-live-script input{width:23px; height:23px;}
+  .blooms-talk-live-script label{font-size:18px;}
+  .blooms-talk-live-footer{gap:8px;}
+  .blooms-talk-live-footer .timekeeper-start-button{width:100%; min-width:0;}
+  .blooms-talk-editor-card{padding:15px;}
+  .blooms-talk-editor-actions .add-btn{margin-left:0;}
+}
+
 /* game editor */
 .game-admin-hero{position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between; gap:18px; overflow:hidden; margin-bottom:18px; padding:24px; border-radius:26px; color:#fff; background:radial-gradient(circle at 100% 0%,rgba(247,120,139,.55),transparent 40%),linear-gradient(135deg,#075D3A,#35264E); box-shadow:var(--shadow-lg);}
 .game-admin-hero::after{content:'✦'; position:absolute; z-index:-1; right:22px; top:-35px; color:rgba(255,255,255,.1); font-size:150px; line-height:1;}
@@ -906,6 +951,66 @@ tr:hover td{background:#FBFCF4;}
 .game-reset-card h3{color:#A63449; font-size:14px; font-weight:900;}
 .game-reset-card p{max-width:680px; margin-top:4px; color:var(--ink-soft); font-size:11px; font-weight:700; line-height:1.5;}
 .game-reset-card button{flex-shrink:0;}
+.game-access-card{display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:20px; padding:17px 19px; border:1px solid #DCE8D7; border-radius:18px; background:linear-gradient(120deg,#F5FAEF,#fff); box-shadow:var(--shadow);}
+.game-access-card.is-off{border-color:#F0D8D8; background:linear-gradient(120deg,#FFF3F1,#fff);}
+.game-access-copy{display:flex; align-items:center; gap:12px; min-width:0;}
+.game-access-icon{display:grid; width:42px; height:42px; flex:none; place-items:center; border-radius:14px; background:#E4F2E3; color:#24754A; font-size:20px;}
+.game-access-card.is-off .game-access-icon{background:#FBE3E2; color:#AD4952;}
+.game-access-copy h3{color:var(--green-dk); font-size:14px; font-weight:900;}
+.game-access-copy p{margin-top:3px; color:var(--ink-soft); font-size:10px; font-weight:700; line-height:1.45;}
+.game-access-toggle{display:inline-flex; align-items:center; gap:9px; flex:none; padding:7px 10px 7px 13px; border:1px solid #C9DEC9; border-radius:100px; background:#fff; color:#28764A; font-size:10px; font-weight:900;}
+.game-access-toggle.is-off{border-color:#E8C9C9; color:#A64A52;}
+.game-access-track{display:flex; width:37px; height:21px; align-items:center; padding:3px; border-radius:100px; background:#31945B; transition:background .18s ease;}
+.game-access-toggle.is-off .game-access-track{background:#CF7375;}
+.game-access-knob{width:15px; height:15px; border-radius:50%; background:#fff; box-shadow:0 1px 3px #0002; transform:translateX(16px); transition:transform .18s ease;}
+.game-access-toggle.is-off .game-access-knob{transform:translateX(0);}
+.game-access-toggle:disabled{opacity:.55; cursor:wait;}
+.game-access-status{margin:8px 2px 0; color:var(--ink-soft); font-size:10px; font-weight:700;}
+.game-access-status.error{color:#A63449;}
+.game-participant-gate{position:relative; overflow:hidden; margin:18px 20px 0; padding:30px 22px; border:1px solid #DDE9D8; border-radius:26px; background:radial-gradient(circle at 100% 0%,rgba(250,222,115,.38),transparent 36%),linear-gradient(145deg,#fff,#F5F9EA); box-shadow:var(--shadow); text-align:center;}
+.game-participant-gate-icon{display:grid; width:64px; height:64px; margin:0 auto 13px; place-items:center; border:1px solid #DCE8D7; border-radius:22px; background:#F3F8E9; color:#4B7D4D; font-size:30px;}
+.game-participant-gate small{color:var(--watermelon); font-size:9px; font-weight:900; letter-spacing:.14em;}
+.game-participant-gate h2{margin-top:5px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:24px;}
+.game-participant-gate p{max-width:410px; margin:7px auto 0; color:var(--ink-soft); font-size:12px; font-weight:700; line-height:1.55;}
+@media (max-width:640px){.game-access-card{align-items:stretch; flex-direction:column; padding:15px;}.game-access-toggle{align-self:flex-start;}.game-participant-gate{margin:14px 14px 0; padding:25px 17px;}}
+.game-progress-card{margin-top:20px; padding:20px; border:1px solid #DCE8D7; border-radius:22px; background:radial-gradient(circle at 100% 0%,rgba(237,213,122,.24),transparent 38%),linear-gradient(145deg,#fff,#F8FBF2); box-shadow:var(--shadow);}
+.game-progress-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:15px;}
+.game-progress-kicker{display:inline-flex; padding:5px 8px; border-radius:100px; background:#EEF6E8; color:#457148; font-size:8px; font-weight:900; letter-spacing:.13em;}
+.game-progress-head h3{margin-top:7px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:22px; font-weight:800;}
+.game-progress-head p{max-width:580px; margin-top:4px; color:var(--ink-soft); font-size:11px; font-weight:700; line-height:1.45;}
+.game-progress-summary{display:flex; gap:9px; margin-bottom:12px;}
+.game-progress-summary>div{display:flex; min-width:130px; align-items:center; justify-content:space-between; gap:12px; padding:9px 12px; border:1px solid #DDEBDD; border-radius:13px; background:#F3F9F1;}
+.game-progress-summary>div.absent{border-color:#F0D8D8; background:#FFF2F1;}
+.game-progress-summary small{color:#5C795C; font-size:8px; font-weight:900; letter-spacing:.08em;}
+.game-progress-summary b{color:#17613D; font-family:'Fraunces',serif; font-size:19px; line-height:1;}
+.game-progress-summary .absent b{color:#B43E4E;}
+.game-progress-map{position:relative; isolation:isolate; display:grid; min-height:194px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"start mission-one" "garden mission-two"; align-items:center; gap:18px 22px; overflow:hidden; padding:19px; border:1px solid #B9D2AE; border-radius:20px; background:radial-gradient(circle at 78% 12%,rgba(255,230,150,.36),transparent 27%),radial-gradient(circle at 16% 88%,rgba(125,170,104,.35),transparent 33%),linear-gradient(145deg,#E7F0D9,#D4E5C8 55%,#EAF0D7);}
+.game-progress-map::before{position:absolute; z-index:0; inset:0; background-image:radial-gradient(circle at 10% 12%,rgba(66,119,67,.12) 0 2px,transparent 3px),radial-gradient(circle at 93% 80%,rgba(66,119,67,.14) 0 3px,transparent 4px); background-size:34px 32px,46px 39px; content:''; pointer-events:none;}
+.game-progress-route{position:absolute; z-index:0; inset:0; width:100%; height:100%; pointer-events:none;}
+.game-progress-route path{fill:none; stroke:#F9F5D9; stroke-width:13; stroke-linecap:round; stroke-linejoin:round;}
+.game-progress-route path:last-child{stroke:#B59B56; stroke-width:2.4; stroke-dasharray:2 9; animation:gameMapTrail 22s linear infinite;}
+.game-progress-stop{position:relative; z-index:1; display:flex; min-width:0; min-height:66px; align-items:center; gap:10px; padding:10px 12px; border:1px solid rgba(151,173,124,.68); border-radius:16px; background:rgba(255,255,248,.94); box-shadow:0 6px 13px -10px rgba(32,74,43,.56); color:var(--green-dk); text-align:left; cursor:pointer; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
+.game-progress-stop:hover{transform:translateY(-2px); box-shadow:0 9px 16px -10px rgba(32,74,43,.68);}
+.game-progress-stop[aria-pressed="true"]{border:2px solid #26774C; background:#F7FFF0; box-shadow:0 0 0 3px rgba(65,132,72,.13),0 7px 14px -10px rgba(32,74,43,.6);}
+.game-progress-stop-start{grid-area:start;}
+.game-progress-stop-one{grid-area:mission-one;}
+.game-progress-stop-two{grid-area:mission-two;}
+.game-progress-stop-garden{grid-area:garden;}
+.game-progress-stop-count{display:grid; width:40px; height:40px; flex:none; place-items:center; border:2px solid #FFF; border-radius:50%; background:linear-gradient(145deg,#2D9561,#12633D); box-shadow:0 3px 7px rgba(40,85,47,.23); color:#fff; font-family:'Fraunces',serif; font-size:17px; font-weight:800;}
+.game-progress-stop-garden .game-progress-stop-count{background:linear-gradient(145deg,#E9CD76,#B88B35); color:#385A35;}
+.game-progress-stop-copy{display:grid; min-width:0; gap:2px;}
+.game-progress-stop-copy small{color:#8C7940; font-size:7px; font-weight:900; letter-spacing:.1em;}
+.game-progress-stop-copy b{overflow:hidden; color:#235A3C; font-family:'Fraunces',serif; font-size:12px; font-weight:800; text-overflow:ellipsis; white-space:nowrap;}
+.game-progress-stop-copy span{color:#71806A; font-size:8px; font-weight:800;}
+.game-progress-detail{min-height:74px; margin-top:12px; padding:14px; border:1px solid #E5EBDD; border-radius:15px; background:rgba(255,255,255,.82);}
+.game-progress-detail-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:8px;}
+.game-progress-detail-head b{color:var(--green-dk); font-size:12px; font-weight:900;}
+.game-progress-detail-head span{color:var(--ink-soft); font-size:9px; font-weight:800;}
+.game-progress-participant-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;}
+.game-progress-participant{display:grid; min-width:0; gap:3px; padding:8px 10px; border-radius:10px; background:#F5F8F1;}
+.game-progress-participant b{overflow:hidden; color:#365F3D; font-size:10px; font-weight:900; text-overflow:ellipsis; white-space:nowrap;}
+.game-progress-participant span{overflow:hidden; color:#7D866F; font-size:9px; font-weight:700; text-overflow:ellipsis; white-space:nowrap;}
+.game-progress-empty{padding:10px 4px; color:var(--ink-soft); font-size:11px; font-weight:700; text-align:center;}
 .game-admin-save-row{max-width:none; padding:12px; border:1px solid #E7EADC; border-radius:18px; background:#fff; box-shadow:var(--shadow);}
 .game-admin-save-row .btn-mini{min-height:44px; padding:11px 16px; border-radius:13px;}
 .game-admin-save-row .add-btn{min-height:44px; border-radius:13px;}
@@ -932,6 +1037,16 @@ tr:hover td{background:#FBFCF4;}
   .game-admin-save-row button{flex:1;}
   .game-reset-card{align-items:stretch; flex-direction:column;}
   .game-reset-card button{width:100%;}
+  .game-progress-card{padding:14px;}
+  .game-progress-head{align-items:stretch; flex-direction:column;}
+  .game-progress-head button{align-self:flex-start;}
+  .game-progress-summary>div{min-width:0; flex:1;}
+  .game-progress-map{min-height:184px; gap:14px 10px; padding:12px;}
+  .game-progress-stop{min-height:60px; gap:7px; padding:8px;}
+  .game-progress-stop-count{width:34px; height:34px; font-size:15px;}
+  .game-progress-stop-copy b{font-size:10px;}
+  .game-progress-stop-copy span{font-size:7px;}
+  .game-progress-participant-list{grid-template-columns:1fr;}
 }
 
 /* manajemen kelompok */
@@ -1356,33 +1471,52 @@ tr:hover td{background:#FBFCF4;}
 .c-event-day .event-day-copy small{display:inline-flex; margin-bottom:7px; padding:5px 9px; border:1px solid rgba(255,255,255,.34); border-radius:100px; background:rgba(0,0,0,.14); color:#fff4c2; font-size:9px; font-weight:900; letter-spacing:.1em;}
 .c-event-day .event-day-copy b{display:block; font-size:19px; font-weight:900; line-height:1.15;}
 .c-event-day .event-day-copy em{display:block; margin-top:5px; color:rgba(255,255,255,.82); font-size:12px; font-style:normal; font-weight:700; line-height:1.4;}
-.consumption-stat-row{margin-bottom:20px;}
-.consumption-stat-total{--stat-accent:#007A3F; --stat-tint:#E4F3E9; --stat-border:#D2EADB;}
-.consumption-stat-picked{--stat-accent:#789600; --stat-tint:#F2F7DB; --stat-border:#DFE9B3;}
-.consumption-stat-left{--stat-accent:#E34F67; --stat-tint:#FFF0F2; --stat-border:#F4D5DA;}
+.consumption-stat-row{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:20px;}
+.consumption-menu-card{min-height:0; padding:18px 20px; --stat-accent:#16794B; --stat-tint:#E7F5E9; --stat-border:#D2EADB;}
+.consumption-menu-card.drinks{--stat-accent:#3E82A7; --stat-tint:#E8F4F8; --stat-border:#D2E7EF;}
+.consumption-menu-card.drinks::before{background:var(--stat-accent);}
+.consumption-menu-title{position:relative; z-index:1; margin:13px 0 12px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:19px; font-weight:800;}
+.consumption-menu-table{position:relative; z-index:1; width:100%; min-width:0; table-layout:fixed; border-collapse:collapse;}
+.consumption-menu-card .consumption-menu-table th{padding:8px 4px; border-bottom:1px solid var(--stat-border); background:transparent; color:var(--ink-soft); font-size:8px; font-weight:900; letter-spacing:.06em; text-align:center; white-space:normal;}
+.consumption-menu-card .consumption-menu-table th:first-child{text-align:left;}
+.consumption-menu-card .consumption-menu-table td{padding:11px 4px; border-bottom:1px solid #EAF0E7; background:transparent; color:var(--green-dk); font-size:11px; font-weight:800;}
+.consumption-menu-card .consumption-menu-table tbody tr:last-child td{border-bottom:0;}
+.consumption-menu-card .consumption-menu-table td:first-child{width:37%; color:var(--ink); font-size:11px; font-weight:800; overflow-wrap:anywhere;}
+.consumption-menu-card .consumption-menu-table td:not(:first-child){color:var(--stat-accent); font-family:'Fraunces',serif; font-size:16px; text-align:center;}
+.consumption-menu-card .consumption-menu-table td:last-child{color:#D04D5A;}
+.consumption-menu-card .consumption-menu-table th:first-child{width:37%;}
 .consumption-toolbar input{flex:1; min-width:220px; padding:12px 14px; border:2px solid var(--line); border-radius:13px; background:#fff; font-size:14px;}
-.consumption-table{min-width:690px;}
+.consumption-table{min-width:840px;}
 .consumption-table td{padding:14px;}
+.consumption-person-title{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
 .consumption-person b,.consumption-person small{display:block;}
 .consumption-person b{color:var(--green-dk); font-size:13.5px; font-weight:900;}
 .consumption-person small{margin-top:3px; color:var(--ink-soft); font-size:11px; font-weight:700;}
+.consumption-attendance-badge{display:inline-flex; align-items:center; padding:4px 8px; border-radius:100px; font-size:9px; font-weight:900; white-space:nowrap;}
+.consumption-attendance-badge.present{background:#E0F2E5; color:#216B3D;}
+.consumption-attendance-badge.absent{background:#FCE1E3; color:#A32F42;}
 .consumption-order{font-weight:800; line-height:1.4; overflow-wrap:anywhere;}
 .consumption-order.empty{color:#98A49B; font-weight:700;}
 .consumption-row.is-picked td{background:#EAF6EE; color:var(--green-dk);}
 .consumption-row.is-picked td:first-child{box-shadow:inset 4px 0 var(--green);}
+.consumption-row.is-present td{background:#EAF6EE; color:var(--green-dk);}
+.consumption-row.is-present td:first-child{box-shadow:inset 4px 0 #278450;}
+.consumption-row.is-not-present td{background:#FFF0F1; color:#963C4A;}
+.consumption-row.is-not-present td:first-child{box-shadow:inset 4px 0 #D7545F;}
 .consumption-check{display:inline-flex; align-items:center; gap:9px; color:var(--ink-soft); font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer;}
 .consumption-check input{width:20px; height:20px; margin:0; accent-color:var(--green); cursor:pointer;}
 .consumption-check input:disabled{cursor:wait;}
 .consumption-row.is-picked .consumption-check{color:var(--green-dk);}
-.consumption-no-food{color:var(--ink-soft); font-size:11px; font-weight:700;}
-@media (max-width:880px){
-  .consumption-stat-row{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .consumption-stat-row .consumption-stat-left{grid-column:1/-1;}
-}
+.consumption-menu-edit{padding:8px 11px; border:1px solid #D4E7D7; border-radius:10px; background:#EFF7EF; color:#226642; font-size:10px; font-weight:900; white-space:nowrap; transition:transform .16s ease,background .16s ease;}
+.consumption-menu-edit:hover{transform:translateY(-1px); background:#E2F1E3;}
+.consumption-menu-edit:disabled{opacity:.55; cursor:wait;}
+.consumption-no-order{display:inline-flex; padding:5px 8px; border:1px dashed #D8E1D4; border-radius:8px; background:#F8FAF6; color:var(--ink-soft); font-size:10px; font-weight:800;}
 @media (max-width:560px){
-  .consumption-stat-row .consumption-stat-card{min-height:150px; padding:14px;}
-  .consumption-stat-row .consumption-stat-card .n{font-size:34px;}
-  .consumption-stat-row .consumption-stat-card .l{font-size:12px;}
+  .consumption-stat-row{grid-template-columns:1fr; gap:12px;}
+  .consumption-menu-card{padding:14px;}
+  .consumption-menu-card .consumption-menu-table th{font-size:7px;}
+  .consumption-menu-card .consumption-menu-table td{padding:10px 3px;}
+  .consumption-menu-card .consumption-menu-table td:not(:first-child){font-size:15px;}
   .consumption-toolbar input{min-width:100%;}
 }
 #committee-app .empty-state::before{content:''; display:block; width:46px; height:46px; margin:0 auto 10px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23F4808D'%3E%3Cellipse cx='50' cy='27' rx='14' ry='24'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(72 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(144 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(216 50 50)'/%3E%3Cellipse cx='50' cy='27' rx='14' ry='24' transform='rotate(288 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='11' fill='%23FADE73'/%3E%3C/svg%3E") center/contain no-repeat;}
@@ -2075,6 +2209,72 @@ body.game-treasure-modal-active{overflow:hidden;}
 .game-answer-progress>b{flex:none; color:#718071; font-size:8px; font-weight:900;}
 .game-challenge-submit{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px;}
 .game-challenge-submit p{max-width:210px; color:#788578; font-size:8px; font-weight:700; line-height:1.4;}
+.game-flower-intro{margin:0 0 12px;}
+.game-flower-intro small{color:#A1793D; font-size:8px; font-weight:900; letter-spacing:.14em;}
+.game-flower-intro h5{margin-top:4px; color:#28583A; font-family:'Fraunces',serif; font-size:21px; font-weight:800;}
+.game-flower-intro p{margin-top:4px; color:#70806F; font-size:10px; font-weight:700; line-height:1.5;}
+.game-flower-progress{display:flex; align-items:center; gap:12px; margin-bottom:11px; padding:10px 12px; border:1px solid #E5EBDD; border-radius:14px; background:#fff;}
+.game-flower-progress-copy{flex:none; color:#607361; font-size:9px; font-weight:900;}
+.game-flower-progress-copy b{color:#237447;}
+.game-flower-progress-track{height:7px; flex:1; overflow:hidden; border-radius:100px; background:#EAF0E6;}
+.game-flower-progress-track span{display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#72B876,#E7C65C); transition:width .45s ease;}
+.game-flower-field{position:relative; isolation:isolate; overflow:hidden; padding:14px 12px 17px; border:1px solid #C9D9B6; border-radius:19px; background:radial-gradient(ellipse at 82% 18%,rgba(255,244,183,.8),transparent 25%),linear-gradient(180deg,#EFF5DF 0%,#E5F0D8 48%,#D9E8C8 100%); box-shadow:inset 0 0 0 4px rgba(255,255,255,.38);}
+.game-flower-field::before{position:absolute; z-index:-1; right:-8%; bottom:-22%; left:-8%; height:52%; border-radius:50% 50% 0 0; background:linear-gradient(180deg,#A7C78A,#7EA66D); content:'';}
+.game-flower-field::after{position:absolute; z-index:-1; right:0; bottom:0; left:0; height:28%; background:repeating-linear-gradient(78deg,transparent 0 12px,rgba(71,119,70,.16) 13px 15px,transparent 16px 27px); content:''; opacity:.65;}
+.game-flower-field-spark{position:absolute; z-index:0; color:#D6B95E; font-size:12px; animation:gameSparkle 2.8s ease-in-out infinite; pointer-events:none;}
+.game-flower-field-spark.spark-a{top:18px; right:18%;}
+.game-flower-field-spark.spark-b{top:48%; left:5%; animation-delay:-1.3s;}
+.game-flower-grid{position:relative; z-index:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:7px;}
+.game-flower-button{display:flex; min-width:0; min-height:112px; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; padding:7px 4px 8px; border:1px solid rgba(255,255,255,.72); border-radius:15px; background:rgba(255,255,248,.58); color:#476845; box-shadow:0 5px 12px -10px rgba(39,81,44,.48); transition:transform .2s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;}
+.game-flower-button:not(:disabled){cursor:pointer;}
+.game-flower-button:not(:disabled):hover{transform:translateY(-3px); border-color:#F0D27A; background:rgba(255,255,255,.88); box-shadow:0 9px 16px -10px rgba(39,81,44,.5);}
+.game-flower-button:focus-visible{outline:3px solid #D3AD48; outline-offset:2px;}
+.game-flower-button:disabled{cursor:default;}
+.game-flower-art{display:grid; width:52px; height:65px; place-items:center; transform-origin:center bottom;}
+.game-flower-art svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 3px 2px rgba(59,89,49,.15));}
+.game-field-stem,.game-field-leaf{fill:none; stroke:#4F8B50; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round;}
+.game-field-flower-bud{fill:#EE9AA0; stroke:#FFF7DE; stroke-width:1.2; transform-box:fill-box; transform-origin:center bottom; transition:opacity .3s ease,transform .4s ease;}
+.game-field-bud-sepal{fill:#6D9A5B; stroke:#F5F7D8; stroke-width:1;}
+.game-flower-open-head{opacity:0; transform:scale(.18) rotate(-22deg); transform-box:fill-box; transform-origin:center; transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1);}
+.game-flower-open-head ellipse{fill:#F17989; stroke:#FFF4D9; stroke-width:1.3;}
+.game-flower-open-head ellipse:nth-child(even){fill:#F6A0A2;}
+.game-flower-open-head circle{fill:#F5D46F; stroke:#FFF9DA; stroke-width:1.5;}
+.game-flower-button.bloomed{border-color:#D7E9C9; background:rgba(250,255,243,.84); color:#2D7145;}
+.game-flower-button.bloomed .game-field-flower-bud{opacity:0; transform:scale(.45);}
+.game-flower-button.bloomed .game-flower-open-head{opacity:1; transform:scale(1) rotate(0);}
+.game-flower-button.is-blooming .game-flower-open-head{animation:gameMissionFlowerBloom .72s cubic-bezier(.2,.8,.2,1) both;}
+.game-flower-number{font-family:'Fraunces',serif; font-size:11px; font-weight:800; line-height:1;}
+.game-flower-status{color:#8B987E; font-size:7px; font-weight:900; letter-spacing:.11em;}
+.game-flower-button.bloomed .game-flower-status{color:#317746;}
+.game-flower-modal{position:fixed; z-index:600; inset:0; display:grid; place-items:center; overflow-y:auto; padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px)); background:rgba(12,40,25,.72); backdrop-filter:blur(8px); animation:gameFlowerModalIn .25s ease both;}
+.game-flower-modal[hidden],.game-flower-complete[hidden]{display:none !important;}
+body.game-flower-modal-active{overflow:hidden;}
+.game-flower-dialog{position:relative; width:min(440px,100%); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); overflow-y:auto; padding:23px 20px 19px; border:1px solid #E3D59F; border-radius:25px; background:radial-gradient(circle at 100% 0%,rgba(250,222,115,.24),transparent 38%),linear-gradient(145deg,#FFFDF5,#F5F8EA); box-shadow:0 24px 60px rgba(0,28,16,.3),inset 0 0 0 4px rgba(255,255,255,.55); animation:gameFlowerDialogIn .42s cubic-bezier(.2,.8,.2,1) both;}
+.game-flower-dialog::before{position:absolute; inset:8px; border:1px solid rgba(171,145,73,.18); border-radius:18px; content:''; pointer-events:none;}
+.game-flower-close{position:absolute; z-index:2; top:12px; right:12px; display:grid; width:34px; height:34px; place-items:center; border:1px solid #E5E7D7; border-radius:50%; background:#fff; color:#587052; font-size:22px; line-height:1;}
+.game-flower-dialog-head{position:relative; z-index:1; padding-right:34px;}
+.game-flower-dialog-head small{color:#A1793D; font-size:8px; font-weight:900; letter-spacing:.14em;}
+.game-flower-dialog-head h3{margin-top:5px; color:#28583A; font-family:'Fraunces',serif; font-size:25px; font-weight:800; line-height:1.1;}
+.game-flower-dialog-head p{margin-top:5px; color:#72806D; font-size:10px; font-weight:700; line-height:1.45;}
+.game-flower-form{position:relative; z-index:1; display:grid; gap:11px; margin-top:17px;}
+.game-flower-form label{display:block; color:#647363; font-size:9px; font-weight:900; letter-spacing:.04em;}
+.game-flower-form input{display:block; width:100%; min-width:0; margin-top:5px; padding:12px 13px; border:1px solid #DCE5D7; border-radius:12px; background:rgba(255,255,255,.9); color:var(--ink); font-size:12px; font-weight:700;}
+.game-flower-form input:focus{outline:none; border-color:#72A978; box-shadow:0 0 0 3px rgba(87,153,87,.13);}
+.game-flower-submit,.game-flower-complete-button{display:flex; width:100%; align-items:center; justify-content:center; gap:9px; margin-top:4px; padding:12px 15px; border:1px solid #0B6A3F; border-radius:13px; background:linear-gradient(135deg,#13804B,#075A38); color:#fff; font-size:11px; font-weight:900; box-shadow:0 9px 16px -11px rgba(0,70,35,.75); transition:transform .2s ease,box-shadow .2s ease;}
+.game-flower-submit:hover:not(:disabled),.game-flower-complete-button:hover{transform:translateY(-2px); box-shadow:0 12px 18px -10px rgba(0,70,35,.8);}
+.game-flower-submit:disabled{opacity:.55; cursor:wait;}
+.game-flower-feedback{position:relative; z-index:1; padding:10px 12px; border:1px solid #F0DDAF; border-radius:12px; background:#FFF5DE; color:#785412; font-size:10px; font-weight:800; line-height:1.45;}
+.game-flower-complete{position:relative; z-index:1; padding:11px 1px 0; text-align:center;}
+.game-flower-complete-art{display:grid; width:78px; height:78px; margin:0 auto 10px; place-items:center; border:1px solid #E9D68A; border-radius:27px; background:radial-gradient(circle,#FFF8D6,#F5E9B8); color:#D77E87; animation:gameMissionFlowerBloom .8s cubic-bezier(.2,.8,.2,1) both;}
+.game-flower-complete-art svg{width:59px; height:59px; fill:#F17989; stroke:#FFF4D9; stroke-width:1.3; filter:drop-shadow(0 5px 4px rgba(77,88,49,.15));}
+.game-flower-complete-art circle{fill:#F5D46F; stroke:#FFF9DA; stroke-width:2;}
+.game-flower-complete small{color:#A1793D; font-size:9px; font-weight:1000; letter-spacing:.18em;}
+.game-flower-complete h3{margin-top:5px; color:#21643E; font-family:'Fraunces',serif; font-size:31px; font-weight:900; line-height:1;}
+.game-flower-complete p{max-width:300px; margin:9px auto 15px; color:#6B7968; font-size:10px; font-weight:700; line-height:1.5;}
+.game-flower-complete-button span{font-size:15px;}
+@keyframes gameMissionFlowerBloom{0%{opacity:.2; transform:scale(.18) rotate(-28deg)}68%{opacity:1; transform:scale(1.2) rotate(7deg)}100%{opacity:1; transform:scale(1) rotate(0)}}
+@keyframes gameFlowerModalIn{from{opacity:0}to{opacity:1}}
+@keyframes gameFlowerDialogIn{0%{opacity:0; transform:translateY(18px) scale(.94)}100%{opacity:1; transform:none}}
 .game-adventure-mission .game-action-button{display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-top:0; padding:10px 13px; border:1px solid #0B6A3F; border-radius:11px; background:linear-gradient(135deg,#13804B,#075A38); font-size:9px; box-shadow:0 8px 15px -10px rgba(0,70,35,.75); transition:transform .18s ease, box-shadow .18s ease;}
 .game-adventure-mission .game-action-button:hover{transform:translateY(-2px); box-shadow:0 10px 17px -9px rgba(0,70,35,.8);}
 .game-adventure-mission .game-action-button:disabled{transform:none;}
@@ -2092,11 +2292,13 @@ body.game-treasure-modal-active{overflow:hidden;}
 .game-lock-icon svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
 .game-locked-state b{color:#657264; font-size:10px; font-weight:900;}
 .game-locked-state p{margin-top:3px; color:#859084; font-size:9px; font-weight:700; line-height:1.4;}
-.game-companion-feature{position:relative; display:flex; align-items:center; gap:11px; overflow:hidden; margin:0 0 10px; padding:11px 13px; border:1px solid #F1DCE0; border-radius:15px; background:radial-gradient(circle at 100% 0%,rgba(247,120,139,.17),transparent 38%),linear-gradient(120deg,#FFF5F4,#FCFBF1);}
-.game-companion-feature small{color:#A24C5B; font-size:7px; font-weight:900; letter-spacing:.1em;}
-.game-companion-feature b{margin-top:3px; color:#4A4038; font-family:'Fraunces',serif; font-size:15px;}
-.game-companion-feature>div>span{display:block; margin-top:2px; color:#8B7B6F; font-size:8px; font-weight:800;}
-.game-companion-orbit{display:grid; width:39px; height:39px; flex:none; place-items:center; border-radius:14px; background:#F5CCD0; color:#B25260; animation:gameFloat 3s ease-in-out infinite;}
+.game-companion-feature{position:relative; display:flex; align-items:center; gap:13px; overflow:hidden; margin:0 0 10px; padding:14px 15px; border:1px solid #F0D8D5; border-radius:19px; background:radial-gradient(circle at 96% 0%,rgba(247,120,139,.2),transparent 34%),linear-gradient(120deg,#FFF4F1,#FFFDF4); box-shadow:0 9px 18px -16px rgba(125,68,55,.55);}
+.game-companion-feature::after{position:absolute; right:40px; bottom:-35px; width:95px; height:95px; border:1px solid rgba(204,139,112,.14); border-radius:50%; box-shadow:0 0 0 10px rgba(204,139,112,.04),0 0 0 20px rgba(204,139,112,.03); content:''; pointer-events:none;}
+.game-companion-feature>div{position:relative; z-index:1; min-width:0; flex:1;}
+.game-companion-feature small{color:#A24C5B; font-size:8px; font-weight:900; letter-spacing:.12em;}
+.game-companion-feature b{display:block; margin-top:4px; overflow-wrap:anywhere; color:#4A4038; font-family:'Fraunces',serif; font-size:17px; line-height:1.15;}
+.game-companion-feature>div>span{display:block; margin-top:4px; color:#8B7B6F; font-size:9px; font-weight:800;}
+.game-companion-orbit{position:relative; z-index:1; display:grid; width:48px; height:48px; flex:none; place-items:center; border:1px solid rgba(255,255,255,.8); border-radius:17px; background:linear-gradient(145deg,#F9D8D9,#F2BFC6); color:#A84F5D; box-shadow:0 7px 13px -9px rgba(145,69,82,.6); animation:gameFloat 3s ease-in-out infinite;}
 .game-companion-orbit svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
 .game-companion-spark{margin-left:auto; color:#D39849; font-size:19px; animation:gameSparkle 2s ease-in-out infinite;}
 .game-request-status{display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:10px 12px; border:1px solid #E8E8D5; border-radius:12px; background:#FFFBEF;}
@@ -2105,20 +2307,49 @@ body.game-treasure-modal-active{overflow:hidden;}
 .game-status-pulse::after{position:absolute; inset:-4px; border:1px solid #D5A837; border-radius:50%; content:''; animation:gamePing 1.6s ease-out infinite;}
 .game-request-status b{color:#665322; font-size:9px; font-weight:900;}
 .game-request-status p{margin-top:2px; color:#807650; font-size:8px; font-weight:700; line-height:1.4;}
-.game-proof-adventure{grid-template-columns:1fr 1fr; gap:10px; align-items:start;}
-.game-proof-adventure .game-proof-field{min-width:0;}
-.game-pin-control{display:flex; align-items:center; gap:5px;}
-.game-pin-control input{min-width:0;}
-.game-pin-control button{padding:8px 9px; border:1px solid #E0E8DC; border-radius:9px; background:#F8FAF5; color:#5A735B; font-size:8px; font-weight:900;}
-.game-proof-adventure .game-selfie-field input[type=file]{padding:7px; font-size:8px;}
-.game-selfie-preview{display:flex; min-height:54px; align-items:center; gap:8px; margin-top:6px; padding:6px 8px; border:1px dashed #D7E3D3; border-radius:11px; background:#F9FBF7; color:#7A8879; font-size:8px; font-weight:700; overflow-wrap:anywhere;}
-.game-selfie-placeholder{display:grid; width:30px; height:30px; flex:none; place-items:center; border-radius:9px; background:#EAF2E6; color:#6B936D;}
+.game-proof-note{display:flex; align-items:center; gap:10px; margin:0 0 10px; padding:10px 12px; border:1px dashed #E5D6A9; border-radius:14px; background:linear-gradient(110deg,#FFFBEA,#F8F8EC);}
+.game-proof-note-icon{display:grid; width:33px; height:33px; flex:none; place-items:center; border:1px solid #F0DDAF; border-radius:11px; background:#FFF5D6; color:#A1793D; font-size:16px; animation:gameFloat 3.2s ease-in-out infinite;}
+.game-proof-note p{flex:1; color:#68745F; font-size:9px; font-weight:800; line-height:1.45;}
+.game-proof-note small{flex:none; color:#A1793D; font-size:7px; font-weight:900; letter-spacing:.08em;}
+.game-proof-adventure{grid-template-columns:minmax(0,1fr); gap:9px; align-items:stretch;}
+.game-proof-adventure .game-proof-field{min-width:0; padding:11px; border:1px solid #E6EBDD; border-radius:15px; background:linear-gradient(145deg,#FCFDF9,#F6F9F1);}
+.game-proof-adventure .game-proof-field-title{display:flex; align-items:center; gap:8px; margin:0 0 9px; color:#657462; font-size:10px; font-weight:900;}
+.game-proof-step{display:grid; width:25px; height:25px; flex:none; place-items:center; border-radius:9px; background:#EAF3E6; color:#397B49; font-family:'Fraunces',serif; font-size:10px; font-weight:900;}
+.game-selfie-field .game-proof-step{background:#FFF1D1; color:#9A7127;}
+.game-proof-field-title span:last-child{display:grid; gap:2px;}
+.game-proof-field-title b{color:#4E654E; font-size:10px; font-weight:900;}
+.game-proof-field-title small{color:#869184; font-size:8px; font-weight:700;}
+.game-pin-control{display:flex; align-items:center; gap:7px;}
+.game-pin-control input{min-width:0; min-height:40px; padding:10px 12px !important; border:1px solid #DDE7D8 !important; border-radius:12px !important; background:#fff !important; font-size:11px !important;}
+.game-pin-control button{display:grid; width:40px; height:40px; flex:none; place-items:center; padding:7px; border:1px solid #DBE6D6; border-radius:11px; background:#fff; color:#4C7650; transition:background .2s ease,transform .2s ease;}
+.game-pin-control button svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.game-pin-control button.is-visible .game-pin-eye-slash{display:none;}
+.game-pin-control button:hover{transform:translateY(-1px); background:#F0F7ED;}
+.game-proof-adventure .game-selfie-field .game-selfie-picker{position:relative; display:flex; min-height:58px; align-items:center; gap:10px; margin:0; overflow:hidden; padding:9px 11px; border:1px dashed #D7C78F; border-radius:13px; background:linear-gradient(110deg,#FFF9E8,#FFFDF6); color:#78633B; cursor:pointer; transition:border-color .2s ease,background .2s ease,transform .2s ease;}
+.game-selfie-picker:hover{transform:translateY(-1px); border-color:#B99A50; background:#FFF7DE;}
+.game-selfie-picker:focus-within{outline:3px solid rgba(211,173,72,.25); outline-offset:2px;}
+.game-selfie-picker-icon{display:grid; width:36px; height:36px; flex:none; place-items:center; border-radius:12px; background:#F7E9BD; color:#95722B;}
+.game-selfie-picker-icon svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.game-selfie-picker-copy{display:grid; min-width:0; flex:1; gap:3px;}
+.game-selfie-picker-copy b{color:#5C583F; font-size:10px; font-weight:900;}
+.game-selfie-picker-copy small{color:#8D8264; font-size:8px; font-weight:700;}
+.game-selfie-picker-action{flex:none; padding:6px 8px; border:1px solid #E9D9A9; border-radius:9px; background:rgba(255,255,255,.75); color:#8A6A28; font-size:8px; font-weight:900;}
+.game-selfie-picker input[type=file]{position:absolute; inset:0; width:100%; height:100%; min-width:0; padding:0; border:0; opacity:0; cursor:pointer;}
+.game-selfie-preview{display:flex; min-height:58px; align-items:center; gap:9px; margin-top:8px; padding:8px 10px; border:1px solid #E4EBDD; border-radius:12px; background:rgba(255,255,255,.8); color:#7A8879; font-size:9px; font-weight:700; overflow-wrap:anywhere; transition:background .2s ease,border-color .2s ease;}
+.game-selfie-placeholder{display:grid; width:34px; height:34px; flex:none; place-items:center; border-radius:11px; background:#EAF2E6; color:#6B936D;}
 .game-selfie-placeholder svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
-.game-selfie-preview img{width:36px; height:36px; flex:none; object-fit:cover; border-radius:8px;}
-.game-selfie-preview.has-image{border-style:solid; border-color:#BED7B8; background:#F1F8ED; color:#426B45;}
+.game-selfie-preview img{width:42px; height:42px; flex:none; object-fit:cover; border:2px solid #fff; border-radius:12px; background:#EEF3E8; box-shadow:0 2px 8px rgba(40,77,43,.13);}
+.game-selfie-preview img[hidden]{display:none !important;}
+.game-selfie-preview [data-selfie-name]{min-width:0; overflow-wrap:anywhere;}
+.game-selfie-preview.has-image{border-color:#BED7B8; background:#F1F8ED; color:#426B45;}
+.game-selfie-preview.has-image .game-selfie-placeholder{display:none;}
 .game-proof-submit{grid-column:1/-1; width:100%; justify-content:space-between !important;}
+.game-proof-submit:hover{transform:translateY(-2px); box-shadow:0 13px 19px -12px rgba(0,70,35,.68);}
 .game-request-status+.game-proof-adventure,.game-companion-feature+.game-proof-adventure{margin-top:10px;}
 .game-adventure-mission .game-proof-form .game-action-button{margin-top:0;}
+@media (min-width:620px){
+  .game-proof-adventure{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);}
+}
 .game-inbox-section{padding:15px; border:1px solid #E6EADD; border-radius:20px; background:linear-gradient(145deg,#fff,#FAFBF7);}
 .game-inbox-heading{display:flex; align-items:center; gap:10px; margin-bottom:11px;}
 .game-inbox-icon{position:relative; display:grid; width:38px; height:38px; flex:none; place-items:center; border-radius:13px; background:#EAF3E6; color:#377B48;}
@@ -2186,6 +2417,14 @@ body.game-treasure-modal-active{overflow:hidden;}
   .game-mission-heading h4{font-size:15px;}
   .game-mission-heading p{font-size:9px;}
   .game-mission-state{padding:5px 6px; font-size:6px;}
+  .game-flower-intro h5{font-size:19px;}
+  .game-flower-field{padding:11px 8px 13px;}
+  .game-flower-grid{grid-template-columns:repeat(auto-fit,minmax(67px,1fr)); gap:5px;}
+  .game-flower-button{min-height:101px; padding:6px 3px;}
+  .game-flower-art{width:46px; height:58px;}
+  .game-flower-dialog{padding:21px 16px 16px;}
+  .game-flower-dialog-head h3{font-size:23px;}
+  .game-flower-complete h3{font-size:28px;}
   .game-answer-fields{grid-template-columns:1fr; gap:8px;}
   .game-answer-field:first-child{grid-column:auto;}
   .game-challenge-submit{align-items:stretch; flex-direction:column;}
@@ -2203,6 +2442,10 @@ body.game-treasure-modal-active{overflow:hidden;}
   .game-adventure *,
   .game-adventure *::before,
   .game-adventure *::after,
+  .game-flower-modal,
+  .game-flower-modal *,
+  .game-flower-modal *::before,
+  .game-flower-modal *::after,
   .game-garden-reveal *,
   .game-garden-reveal *::before,
   .game-garden-reveal *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important;}
@@ -2298,6 +2541,94 @@ body.game-treasure-modal-active{overflow:hidden;}
   .game-invite-copy p{font-size:10px;}
   .game-invite-divider{margin:15px auto 12px;}
 }
+.game-garden-reveal{position:relative; display:block; min-height:0; overflow:hidden; padding:10px; border:1px solid #D9B653; border-radius:30px; background:radial-gradient(ellipse at 50% 0%,rgba(255,222,128,.34),transparent 40%),radial-gradient(ellipse at 0% 100%,rgba(52,135,81,.28),transparent 38%),linear-gradient(145deg,#145B3B,#063D2B 70%,#082D21); box-shadow:0 28px 65px -24px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.12); text-align:left;}
+.game-garden-reveal::before{inset:6px; width:auto; height:auto; border:1px solid rgba(255,231,154,.35); border-radius:24px; box-shadow:inset 0 0 0 5px rgba(255,255,255,.025); transform:none;}
+.game-garden-reveal::after{inset:auto 10% 12px; height:24px; border:0; background:radial-gradient(ellipse,rgba(0,24,16,.34),transparent 72%);}
+.game-invite-paper{position:relative; isolation:isolate; display:flex; min-height:0; flex-direction:column; justify-content:flex-start; overflow:hidden; padding:25px 20px 19px; border:1px solid rgba(225,198,122,.94); border-radius:23px; background:radial-gradient(ellipse at 37% 40%,rgba(255,255,255,.98),rgba(255,250,231,.94) 47%,transparent 76%),linear-gradient(155deg,#FFFDF5,#F0E8CF); box-shadow:inset 0 0 0 4px rgba(255,255,255,.68),0 14px 28px -17px rgba(0,0,0,.55); animation:gameInviteOpen .7s cubic-bezier(.2,.8,.2,1) both;}
+.game-invite-paper::before{position:absolute; z-index:0; inset:10px; border:1px solid rgba(169,135,55,.38); border-radius:16px; background:repeating-linear-gradient(135deg,transparent 0 29px,rgba(92,133,76,.035) 30px 31px,transparent 32px 60px); content:''; pointer-events:none;}
+.game-invite-paper::after{position:absolute; z-index:0; right:-74px; top:-88px; width:220px; height:220px; border:1px solid rgba(185,156,78,.22); border-radius:50%; box-shadow:0 0 0 13px rgba(185,156,78,.055),0 0 0 28px rgba(185,156,78,.04),0 0 0 44px rgba(185,156,78,.025); content:''; pointer-events:none;}
+.game-invite-paper>*{position:relative; z-index:1;}
+.game-invite-topline{display:flex; width:100%; align-items:center; justify-content:flex-start; gap:9px; padding:1px 42px 12px 0; border:0; border-bottom:1px solid rgba(170,147,79,.32); border-radius:0; background:none; color:#456944; box-shadow:none; text-align:left;}
+.game-invite-brand-mark{display:grid; width:34px; height:34px; flex:none; place-items:center; border:1px solid rgba(115,150,97,.36); border-radius:12px 12px 12px 3px; background:linear-gradient(145deg,#F1F7E5,#DDEBD0); color:#4F8554; transform:rotate(-5deg);}
+.game-invite-brand-mark svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-brand-copy{display:grid; min-width:0; gap:2px;}
+.game-invite-brand-copy b{color:#31583A; font-family:'Fraunces',serif; font-size:12px; font-weight:800; letter-spacing:.06em;}
+.game-invite-brand-copy small{color:#8D815A; font-size:6px; font-weight:900; letter-spacing:.13em;}
+.game-invite-index{display:grid; width:35px; height:35px; flex:none; align-content:center; justify-items:center; margin-left:auto; margin-right:37px; border:1px solid rgba(169,135,55,.4); border-radius:50%; background:rgba(255,250,229,.86); color:#8A702E; line-height:1;}
+.game-invite-index small{font-size:5px; font-weight:900; letter-spacing:.12em;}
+.game-invite-index b{margin-top:2px; font-family:'Fraunces',serif; font-size:13px;}
+.game-invite-main{display:grid; width:100%; grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr); align-items:center; gap:9px; margin:0 auto; padding:22px 0 16px;}
+.game-invite-specimen{position:relative; display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; padding:8px 0 0;}
+.game-invite-spark{position:absolute; z-index:2; color:#D5AA42; font-size:17px; animation:gameInviteSpark 2.8s ease-in-out infinite;}
+.game-invite-spark.spark-one{top:12%; right:6%;}
+.game-invite-spark.spark-two{bottom:22%; left:4%; color:#C86F79; font-size:12px; animation-delay:-1.3s;}
+.game-invite-flower{position:relative; display:grid; width:min(100%,178px); height:224px; flex:none; margin:0; place-items:center;}
+.game-invite-flower::before{position:absolute; inset:15px 3px 14px; border:1px solid rgba(190,157,72,.54); border-radius:49% 51% 47% 53% / 43% 46% 54% 57%; background:radial-gradient(ellipse at 42% 34%,rgba(255,255,255,.98),rgba(250,237,192,.94) 59%,rgba(224,199,128,.74)); box-shadow:0 13px 28px -16px rgba(94,71,20,.62),inset 0 0 0 5px rgba(255,255,255,.58); content:'';}
+.game-invite-flower::after{position:absolute; inset:5px 0 5px; border:1px dashed rgba(160,131,56,.52); border-radius:50%; content:''; animation:gameInviteOrbit 28s linear infinite;}
+.game-invite-flower svg{position:relative; z-index:1; width:100%; height:100%; overflow:visible; animation:gameInviteBloom 4.8s ease-in-out infinite; filter:drop-shadow(0 8px 7px rgba(67,66,33,.2));}
+.game-invite-flower-shadow{fill:rgba(61,93,55,.16);}
+.game-invite-flower path.game-invite-stem,.game-invite-flower path.game-invite-vein{fill:none; stroke:#4C8855; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-flower path.game-invite-stem{stroke-width:5;}
+.game-invite-flower path.game-invite-vein{stroke:rgba(237,244,197,.8); stroke-width:2;}
+.game-invite-flower path.game-invite-leaf{fill:url(#game-invite-leaf-gradient); stroke:#ECF2C9; stroke-width:1.3; stroke-linejoin:round;}
+.game-invite-petal-outer ellipse{fill:#EE6A8A; stroke:#FFF8E8; stroke-width:2; stroke-linejoin:round;}
+.game-invite-petal-outer ellipse:nth-child(even){fill:#D94B73;}
+.game-invite-petal-inner ellipse{fill:#FDBB65; stroke:#FFF9E5; stroke-width:1.5; stroke-linejoin:round;}
+.game-invite-petal-inner ellipse:nth-child(even){fill:#F28888;}
+.game-invite-flower .game-invite-flower-center{fill:url(#game-invite-center-gradient); stroke:#FFF1B2; stroke-width:2.4;}
+.game-invite-flower .game-invite-seed{fill:#FFF2BE; stroke:#B98136; stroke-width:.8;}
+.game-invite-specimen-caption{display:flex; align-items:center; justify-content:center; gap:5px; color:#8A7742; font-size:6px; font-weight:900; letter-spacing:.13em; white-space:nowrap;}
+.game-invite-specimen-caption i{width:12px; height:1px; background:#C6AA5B;}
+.game-invite-copy{min-width:0; max-width:100%; text-align:left;}
+.game-invite-copy>small{display:block; color:#A37C32; font-family:'Nunito',sans-serif; font-size:7px; font-weight:900; letter-spacing:.16em; line-height:1.4; text-transform:uppercase;}
+.game-invite-handline{display:block; margin-top:11px; color:#A65E65; font-family:'Fraunces',serif; font-size:15px; font-style:italic; font-weight:600; line-height:1.1;}
+.game-invite-copy h3{max-width:100%; margin:5px 0 0; color:#124D35; font-family:'Fraunces',serif; font-size:clamp(20px,5.8vw,30px); font-weight:800; line-height:.98; letter-spacing:-.035em; overflow-wrap:anywhere; text-shadow:0 2px 0 rgba(220,192,113,.25); animation:gameRevealText .65s .15s both;}
+.game-invite-category{display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 9px; border:1px solid rgba(169,135,55,.48); border-radius:100px; background:linear-gradient(120deg,#FFF9E2,#F2E3B6); box-shadow:0 5px 12px -9px rgba(112,81,18,.45); color:#806522; font-size:6px; font-weight:900; letter-spacing:.15em;}
+.game-invite-category::before,.game-invite-category::after{width:3px; height:3px; border-radius:50%; background:#D6B453; content:'';}
+.game-invite-copy p{max-width:220px; margin:11px 0 0; color:#687658; font-size:9px; font-weight:700; line-height:1.55;}
+.game-invite-divider{display:flex; width:100%; align-items:center; justify-content:center; gap:9px; margin:0 auto 12px; color:#B59845; font-size:11px;}
+.game-invite-divider::before,.game-invite-divider::after{height:1px; flex:1; background:linear-gradient(90deg,transparent,#C8B16C);}
+.game-invite-divider::after{transform:rotate(180deg);}
+.game-invite-divider span{display:grid; width:22px; height:22px; place-items:center; border:1px solid rgba(193,162,82,.35); border-radius:50%; background:#FFF8DF;}
+.game-invite-footer{display:grid; width:100%; grid-template-columns:minmax(0,1fr) 42px auto; align-items:center; gap:8px; max-width:none; margin:0; padding-top:11px; border-top:1px solid rgba(169,135,55,.28); text-align:left;}
+.game-invite-route{display:grid; min-width:0; gap:4px;}
+.game-invite-route small{color:#9A8448; font-size:6px; font-weight:900; letter-spacing:.13em;}
+.game-invite-route b{color:#31583A; font-size:8px; font-weight:900; letter-spacing:.05em;}
+.game-invite-route-track{display:flex; gap:3px;}
+.game-invite-route-track i{width:27px; height:3px; border-radius:9px; background:linear-gradient(90deg,#78AA65,#E8C968);}
+.game-invite-seal{position:relative; display:grid; width:42px; height:42px; place-items:center; color:#39764A; animation:gameStamp .7s .3s cubic-bezier(.2,1.5,.4,1) both;}
+.game-invite-seal svg{grid-area:1/1; width:42px; height:42px; fill:rgba(225,243,216,.65); stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-seal span{grid-area:1/1; margin-top:2px; color:#39764A; font-size:5px; font-weight:900; letter-spacing:.07em;}
+.game-invite-signature{display:grid; gap:2px; color:#6D815B; font-family:'Fraunces',serif; font-size:8px; font-weight:700; letter-spacing:.1em; line-height:1.2; text-align:right;}
+.game-invite-signature small{color:#9A8448; font-family:'Nunito',sans-serif; font-size:5px; font-weight:900; letter-spacing:.1em;}
+.game-invite-signature b{color:#1C6641; font-size:10px; letter-spacing:.08em;}
+.game-garden-reveal:hover .game-invite-paper{box-shadow:inset 0 0 0 4px rgba(255,255,255,.68),0 17px 30px -14px rgba(0,0,0,.44);}
+@keyframes gameInviteSpark{0%,100%{opacity:.55; transform:translateY(0) scale(.86) rotate(0)}50%{opacity:1; transform:translateY(-5px) scale(1.14) rotate(18deg)}}
+@media (max-width:480px){
+  .game-garden-reveal{padding:7px; border-radius:24px;}
+  .game-invite-paper{padding:23px 14px 16px; border-radius:18px;}
+  .game-invite-topline{gap:7px; padding-right:40px;}
+  .game-invite-brand-mark{width:30px; height:30px;}
+  .game-invite-brand-copy b{font-size:10px;}
+  .game-invite-brand-copy small{font-size:5px; letter-spacing:.09em;}
+  .game-invite-index{width:31px; height:31px; margin-right:30px;}
+  .game-invite-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:5px; padding:17px 0 13px;}
+  .game-invite-flower{height:202px;}
+  .game-invite-copy>small{font-size:6px; letter-spacing:.11em;}
+  .game-invite-handline{font-size:13px;}
+  .game-invite-copy h3{font-size:clamp(19px,5.8vw,25px);}
+  .game-invite-copy p{font-size:8px; line-height:1.5;}
+  .game-invite-footer{grid-template-columns:minmax(0,1fr) 38px auto; gap:6px;}
+  .game-invite-seal,.game-invite-seal svg{width:38px; height:38px;}
+}
+@media (max-width:350px){
+  .game-invite-paper{padding-right:11px; padding-left:11px;}
+  .game-invite-main{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:3px;}
+  .game-invite-flower{height:184px;}
+  .game-invite-specimen-caption{font-size:5px; letter-spacing:.08em;}
+  .game-invite-footer{grid-template-columns:minmax(0,1fr) 34px auto; gap:4px;}
+  .game-invite-seal,.game-invite-seal svg{width:34px; height:34px;}
+}
 @media (prefers-reduced-motion:reduce){
   .game-treasure-reward,.game-treasure-reward *,.game-treasure-reward::before,.game-treasure-reward::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
 }
@@ -2315,6 +2646,8 @@ body.game-treasure-modal-active{overflow:hidden;}
 .game-roster-head input{flex:1; min-width:200px; padding:11px 13px; border:2px solid var(--line); border-radius:12px; font-size:13px;}
 .game-roster-table{min-width:1380px;}
 .game-roster-table td{padding:10px;}
+.game-roster-table tr.game-roster-absent td{background:#FFF0F0; color:#91414A;}
+.game-roster-table tr.game-roster-absent td:first-child{box-shadow:inset 4px 0 #D7545F;}
 .game-roster-table input,.game-roster-table select{width:100%; min-width:110px; padding:8px 9px; border:1px solid #DCE5D8; border-radius:9px; background:#fff; color:var(--ink); font-size:11px; font-weight:700;}
 .game-roster-table input[type=date]{min-width:138px;}
 .game-roster-table .game-roster-name{min-width:150px;}
@@ -2323,6 +2656,12 @@ body.game-treasure-modal-active{overflow:hidden;}
 .game-roster-table .game-roster-name small{margin-top:3px; color:var(--ink-soft); font-size:10px; font-weight:700;}
 .game-roster-table .game-roster-save{min-width:92px; padding:8px 10px; border-radius:9px; background:var(--green); color:#fff; font-size:10px; font-weight:900;}
 .game-roster-table .game-roster-save:disabled{opacity:.55; cursor:wait;}
+.game-roster-attendance{display:grid; min-width:132px; justify-items:start; gap:6px;}
+.game-roster-attendance-badge{padding:4px 7px; border-radius:100px; background:#EAF5EC; color:#267048; font-size:8px; font-weight:900; letter-spacing:.04em; white-space:nowrap;}
+.game-roster-absent .game-roster-attendance-badge{background:#FADCDD; color:#A53042;}
+.game-roster-attendance-toggle{padding:7px 9px; border:1px solid #E7C5C6; border-radius:8px; background:#FFF8F7; color:#A33E49; font-size:9px; font-weight:900; white-space:nowrap;}
+.game-roster-attendance-toggle.is-absent{border-color:#B9D7BB; background:#F3FAF0; color:#2E6D43;}
+.game-roster-attendance-toggle:disabled{opacity:.55; cursor:wait;}
 .game-roster-zone{display:block; min-width:100px; color:#876311; font-size:10px; font-weight:900; line-height:1.4;}
 .game-admin-status{padding:13px 15px; border-radius:14px; background:var(--green-soft); color:var(--green-dk); font-size:11px; font-weight:800; line-height:1.45;}
 @media (max-width:640px){
@@ -2563,30 +2902,6 @@ body.game-treasure-modal-active{overflow:hidden;}
         <div class="p-group-chip">KELOMPOK&nbsp;:&nbsp;<b id="p-group">—</b></div>
         <button class="p-garden-link" onclick="goTo('garden')">🗺️ Layout Lokasi ›</button>
       </div>
-      <div class="p-banner-orders" aria-label="Pesanan konsumsi">
-        <div class="p-banner-orders-heading">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c1.4 0 2.1 2.2 2.8 3.2 1 .7 3.2 1.4 3.2 2.8s-2.2 2.1-3.2 2.8c-.7 1-1.4 3.2-2.8 3.2s-2.1-2.2-2.8-3.2C8.2 10.9 6 10.2 6 8.8S8.2 6.7 9.2 6C9.9 5 10.6 2.8 12 2.8Z"/><circle cx="12" cy="8.8" r="1.5" fill="#005A2E"/></svg>
-          Pesanan konsumsi
-        </div>
-        <div class="p-banner-order food">
-          <span class="p-banner-order-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M3.5 3.5v5a2 2 0 0 0 4 0v-5M5.5 3.5v17M20 3.5c-2.4 2-3.5 4.5-3.5 7H20M20 10.5v10"/></svg>
-          </span>
-          <div class="p-banner-order-copy">
-            <small>MENU</small>
-            <b id="p-food-order">Belum diisi</b>
-          </div>
-        </div>
-        <div class="p-banner-order drink">
-          <span class="p-banner-order-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M6 5h12l-1.2 15H7.2L6 5ZM9 5V2h5l2 3M9 10h6"/></svg>
-          </span>
-          <div class="p-banner-order-copy">
-            <small>MINUMAN</small>
-            <b id="p-drink-order">Belum diisi</b>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="sop-alert" role="button" tabindex="0" onclick="goTo('sop')">
@@ -2621,7 +2936,7 @@ body.game-treasure-modal-active{overflow:hidden;}
         <div class="menu-icon">
           <svg viewBox="0 0 24 24"><path d="M4 8.5h3L8.6 6h6.8L17 8.5h3V19H4z"/><circle cx="12" cy="13.3" r="3.4"/><path d="M17.3 11.2h.01"/></svg>
         </div>
-        <span>Antrean PHOTOBOOTH</span>
+        <span>Antrean Photobooth</span>
       </button>
       <button class="menu-card mc-orange" onclick="openSurvey()">
         <div class="menu-icon">
@@ -2866,6 +3181,7 @@ body.game-treasure-modal-active{overflow:hidden;}
         <div class="tk-label">NOMOR ANTREANMU</div>
         <div class="tk-num" id="tk-number">#000</div>
         <div class="tk-ahead">Orang di depanmu: <span id="tk-ahead">0</span></div>
+        <div class="ticket-skip-note hidden" id="queue-skip-note" role="status" aria-live="polite"></div>
         <div class="tk-used-stamp hidden" id="tk-used-stamp">FOTO SELESAI</div>
         <div class="tk-corner">
           <button class="tk-ic" onclick="refreshQueue()" aria-label="Perbarui status" title="Perbarui"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
@@ -2969,6 +3285,10 @@ body.game-treasure-modal-active{overflow:hidden;}
       <div class="pf-tile wide t-orange">
         <span class="pf-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span>
         <div><small>EMAIL</small><b id="pf-email">—</b></div>
+      </div>
+      <div class="pf-tile wide t-green">
+        <span class="pf-ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg></span>
+        <div><small>PIN PESERTA</small><b id="pf-pin" aria-live="polite">Memuat...</b></div>
       </div>
     </div>
     <div class="pf-status no" id="pf-status"></div>
@@ -3106,6 +3426,10 @@ body.game-treasure-modal-active{overflow:hidden;}
             <div class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><path d="M8 3.8 6.5 5M16 3.8 17.5 5"/></svg></div>
             <span>Time Keeper</span>
           </button>
+          <button class="menu-card mc-pink" onclick="cGoTo('bloomstalk')">
+            <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 20.5v-8"/><path d="M12 13c-5.2 0-7.5-2.6-7.5-6.5C9.2 6.5 12 8.3 12 13Z"/><path d="M12 11c0-4.1 2.5-6.4 7.5-6.4 0 4.1-2.3 6.4-7.5 6.4Z"/><path d="M8.5 20.5h7"/></svg></div>
+            <span>Script BLOOMS Talk</span>
+          </button>
         </div>
       </div>
 
@@ -3182,31 +3506,35 @@ body.game-treasure-modal-active{overflow:hidden;}
     <div class="c-page" data-cpage="consumption">
       <div class="c-head">
         <h2>Distribusi Konsumsi</h2>
-        <p>Rekap paket makanan peserta dan tandai saat sudah diambil. Minuman ditampilkan bersama pesanan peserta.</p>
+        <p>Semua peserta dan panitia tetap tercantum meski menunya belum diinput. Presensi peserta merah berarti belum hadir dan hijau berarti hadir.</p>
       </div>
       <div class="stat-row consumption-stat-row">
-        <div class="stat-box checkin-stat-card consumption-stat-card consumption-stat-total">
-          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><path d="m4 8 8-4.5L20 8l-8 4.5L4 8Z"/><path d="M4 8v8l8 4.5 8-4.5V8M12 12.5v8"/></svg></span><span class="checkin-stat-chip">REKAP PESANAN</span></div>
-          <div class="n" id="consumption-total">0</div><div class="l">Total Paket Makanan</div><small class="checkin-stat-note">Satu paket per peserta dengan menu terisi</small>
-        </div>
-        <div class="stat-box checkin-stat-card consumption-stat-card consumption-stat-picked">
-          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span class="checkin-stat-chip">SELESAI</span></div>
-          <div class="n" id="consumption-picked">0</div><div class="l">Sudah Diambil</div><small class="checkin-stat-note">Paket makanan yang telah diserahkan</small>
-        </div>
-        <div class="stat-box checkin-stat-card consumption-stat-card consumption-stat-left">
-          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="checkin-stat-chip">TERSISA</span></div>
-          <div class="n" id="consumption-left">0</div><div class="l">Belum Diambil</div><small class="checkin-stat-note">Paket makanan yang masih perlu dibagikan</small>
-        </div>
+        <section class="stat-box checkin-stat-card consumption-menu-card">
+          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><path d="m4 8 8-4.5L20 8l-8 4.5L4 8Z"/><path d="M4 8v8l8 4.5 8-4.5V8M12 12.5v8"/></svg></span><span class="checkin-stat-chip">PER JENIS MENU</span></div>
+          <h3 class="consumption-menu-title">TOTAL MAKANAN</h3>
+          <table class="consumption-menu-table" aria-label="Statistik pesanan makanan">
+            <thead><tr><th scope="col">MENU</th><th scope="col">ORDER</th><th scope="col">DIAMBIL</th><th scope="col">SISA</th></tr></thead>
+            <tbody id="consumption-food-stats"></tbody>
+          </table>
+        </section>
+        <section class="stat-box checkin-stat-card consumption-menu-card drinks">
+          <div class="checkin-stat-top"><span class="checkin-stat-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 18H8L7 3Z"/><path d="M8 9h8M9 13h6"/></svg></span><span class="checkin-stat-chip">PER JENIS MINUMAN</span></div>
+          <h3 class="consumption-menu-title">TOTAL MINUMAN</h3>
+          <table class="consumption-menu-table" aria-label="Statistik pesanan minuman">
+            <thead><tr><th scope="col">MENU</th><th scope="col">ORDER</th><th scope="col">DIAMBIL</th><th scope="col">SISA</th></tr></thead>
+            <tbody id="consumption-drink-stats"></tbody>
+          </table>
+        </section>
       </div>
       <div class="toolbar consumption-toolbar">
-        <input type="search" id="consumption-search" placeholder="Cari nama atau NIM peserta..." oninput="drawConsumptionTable()" aria-label="Cari peserta atau NIM">
+        <input type="search" id="consumption-search" placeholder="Cari nama atau NIM peserta/panitia..." oninput="drawConsumptionTable()" aria-label="Cari peserta, panitia, atau NIM">
       </div>
       <div class="table-wrap">
         <table class="consumption-table">
-          <thead><tr><th>NAMA PESERTA</th><th>MENU MAKANAN</th><th>MINUMAN</th><th>PENGAMBILAN</th></tr></thead>
+          <thead><tr><th>NAMA</th><th>MENU MAKANAN</th><th>MINUMAN</th><th>PENGAMBILAN</th><th>AKSI</th></tr></thead>
           <tbody id="consumption-tbody"></tbody>
         </table>
-        <div id="consumption-empty" class="empty-state hidden">Belum ada peserta dengan pesanan konsumsi.</div>
+        <div id="consumption-empty" class="empty-state hidden">Belum ada data peserta atau panitia.</div>
       </div>
     </div>
 
@@ -3222,8 +3550,8 @@ body.game-treasure-modal-active{overflow:hidden;}
           <div class="name" id="pb-now-name">Belum ada sesi aktif. Menunggu peserta bergabung ke antrean.</div>
           <div class="serving-actions pb-serving-actions">
             <button class="btn-white" onclick="completeAndNext()">Selesaikan &amp; Panggil Berikutnya</button>
-            <button class="btn-outline-w" onclick="skipCurrent()">Lewati</button>
-            <button class="btn-outline-w" onclick="pingTurn()">Ingatkan Giliran</button>
+            <button class="btn-outline-w" id="pb-skip-btn" onclick="skipCurrent()">Lewati</button>
+            <button class="btn-outline-w" id="pb-remind-btn" onclick="pingTurn()">Ingatkan Giliran</button>
           </div>
         </div>
         <div class="toggle-card pb-queue-card">
@@ -3408,34 +3736,33 @@ body.game-treasure-modal-active{overflow:hidden;}
           <button class="tab-btn active" onclick="cGoTo('games')">Kelola Game</button>
           <button class="tab-btn" onclick="cGoTo('game-roster')">Data Peserta &amp; Garden Zone</button>
         </div>
-        <h2>Kelola Game</h2><p>Atur game tambahan untuk peserta. Misi BLOOMS selalu tersedia terpisah di menu Game.</p>
+        <h2>Kelola Game</h2><p>Atur kapan peserta dapat mengakses game dan pantau perjalanan mereka dalam dua misi BLOOMS.</p>
       </div>
-      <div class="game-admin-hero">
-        <div class="game-admin-copy">
-          <span class="game-admin-kicker">✦ GAME CONTROL ROOM</span>
-          <h3>Ruang main BLOOMS</h3>
-          <p>Atur koleksi permainan, susun urutannya, dan pilih Game yang siap dibuka untuk peserta.</p>
+      <section class="game-access-card is-off" id="game-access-card" aria-labelledby="game-access-title">
+        <div class="game-access-copy">
+          <span class="game-access-icon" aria-hidden="true">✿</span>
+          <div><h3 id="game-access-title">Akses Game Peserta</h3><p id="game-access-description">Memeriksa status akses game...</p></div>
         </div>
-        <div class="game-admin-art" aria-hidden="true">🎮</div>
-      </div>
-      <div class="game-admin-stats">
-        <div class="game-admin-stat"><span class="game-admin-stat-icon">🎲</span><div><b id="game-admin-total">0</b><span>Total Game</span></div></div>
-        <div class="game-admin-stat"><span class="game-admin-stat-icon">🌟</span><div><b id="game-admin-active">0</b><span>Siap Ditampilkan</span></div></div>
-        <div class="game-admin-stat"><span class="game-admin-stat-icon">🌙</span><div><b id="game-admin-hidden">0</b><span>Disembunyikan</span></div></div>
-        <div class="game-admin-stat"><span class="game-admin-stat-icon">🛠️</span><div><b id="game-admin-incomplete">0</b><span>Perlu Dilengkapi</span></div></div>
-      </div>
-      <div class="game-admin-list-head">
-        <div><h3>Koleksi Game</h3><p>Lengkapi judul dan tautan, lalu atur ikon, urutan, serta akses peserta.</p></div>
-        <span>PRATINJAU LANGSUNG</span>
-      </div>
-      <div class="sopedit-list game-admin-list" id="game-editor"></div>
-      <div class="sopedit-actions game-admin-save-row">
-        <button class="btn-mini blue" onclick="addGame()">+ Tambah Game</button>
-        <button class="add-btn" id="game-save-btn" onclick="saveGames()" style="margin-left:auto;">Simpan Perubahan</button>
-      </div>
-      <div class="game-admin-footer"><span>💡</span><p><b>Tips:</b> gunakan tombol panah untuk mengatur urutan kartu Game yang dilihat peserta. Game berstatus nonaktif tetap tersimpan dan bisa diaktifkan lagi kapan saja.</p></div>
+        <button type="button" class="game-access-toggle is-off" id="game-access-toggle" aria-pressed="false" onclick="toggleGameAccess(this)" disabled>
+          <span class="game-access-track" aria-hidden="true"><span class="game-access-knob"></span></span>
+          <span id="game-access-toggle-label">OFF</span>
+        </button>
+      </section>
+      <p class="game-access-status" id="game-access-status" role="status" aria-live="polite"></p>
+      <section class="game-progress-card" aria-labelledby="game-progress-title">
+        <div class="game-progress-head">
+          <div><span class="game-progress-kicker">PANTAU PERJALANAN</span><h3 id="game-progress-title">Progres Permainan</h3><p>Ketuk pos pada peta untuk melihat peserta yang masih berada di sana. Peserta yang ditandai tidak hadir tidak dihitung.</p></div>
+          <button class="btn-mini blue" id="game-progress-refresh" type="button" onclick="renderGameProgress(this)">↻ Perbarui</button>
+        </div>
+        <div class="game-progress-summary">
+          <div><small>PESERTA AKTIF</small><b id="game-progress-active">—</b></div>
+          <div class="absent"><small>TIDAK HADIR</small><b id="game-progress-absent">—</b></div>
+        </div>
+        <div class="game-progress-map" id="game-progress-map" role="group" aria-label="Peta progres permainan"><div class="live-empty">Memuat peta progres...</div></div>
+        <div class="game-progress-detail" id="game-progress-detail" aria-live="polite">Pilih pos untuk melihat daftar peserta.</div>
+      </section>
       <section class="game-reset-card">
-        <div><h3>Reset progres misi</h3><p>Progres Misi 1 dan 2 serta permintaan companion akan direset untuk semua peserta. Data peserta, PIN, companion, divisi, dan pemetaan bunga tetap tersimpan.</p></div>
+        <div><h3>Reset progres misi</h3><p>Progres Misi 1 dan 2 serta permintaan companion akan direset untuk semua peserta. Data peserta, PIN, Companion, status kehadiran game, divisi, dan pemetaan bunga tetap tersimpan.</p></div>
         <button class="btn-mini watermelon" id="game-reset-progress-btn" onclick="resetGameProgress()">Reset Progres Misi</button>
       </section>
     </div>
@@ -3449,7 +3776,7 @@ body.game-treasure-modal-active{overflow:hidden;}
         <h2>Data Game Peserta</h2>
         <p>Lengkapi data pribadi game, pasangan lintas kelompok, PIN, divisi, dan bunga Garden Zone setiap peserta.</p>
       </div>
-      <div class="game-roster-warning">Tanggal lahir dan PIN disimpan di tabel privat dan hanya dikelola melalui panel panitia. Ekspor CSV memuat data sensitif—simpan dan bagikan dengan hati-hati. Swafoto misi memakai bucket <code>selfies</code> yang bersifat publik seperti swafoto presensi.</div>
+      <div class="game-roster-warning">Status tidak hadir di sini khusus untuk permainan dan tidak mengubah presensi umum. Peserta yang ditandai tidak hadir akan dikecualikan dari Companion. Tanggal lahir dan PIN dikelola melalui panel panitia; simpan ekspor CSV dengan hati-hati. Swafoto companion disimpan di bucket publik <code>selfies</code>.</div>
       <div class="game-admin-status hidden" id="game-roster-status" role="status"></div>
       <section class="game-zones-card">
         <div class="game-zones-head">
@@ -3467,7 +3794,7 @@ body.game-treasure-modal-active{overflow:hidden;}
       <datalist id="game-companion-options"></datalist>
       <div class="table-wrap">
         <table class="game-roster-table">
-          <thead><tr><th>PESERTA</th><th>KELOMPOK</th><th>TEMPAT LAHIR</th><th>TANGGAL LAHIR</th><th>COMPANION (NIM)</th><th>PIN PESERTA</th><th>DIVISI</th><th>GARDEN ZONE</th><th>AKSI</th></tr></thead>
+          <thead><tr><th>PESERTA</th><th>KELOMPOK</th><th>TEMPAT LAHIR</th><th>TANGGAL LAHIR</th><th>COMPANION (NIM)</th><th>PIN PESERTA</th><th>DIVISI</th><th>GARDEN ZONE</th><th>KEHADIRAN</th><th>AKSI</th></tr></thead>
           <tbody id="game-roster-tbody"></tbody>
         </table>
         <div class="empty-state hidden" id="game-roster-empty">Tidak ada peserta yang cocok.</div>
@@ -3573,6 +3900,31 @@ body.game-treasure-modal-active{overflow:hidden;}
         <div id="rundown-empty" class="empty-state hidden">Rundown belum tersedia.</div>
       </div>
     </div>
+    <div class="c-page" data-cpage="bloomstalk">
+      <div class="c-head"><h2>Script BLOOMS Talk</h2><p>Siapkan tema dan susun panduan moderator. Setiap bagian akan tampil sebagai kartu tersendiri di layar moderator.</p></div>
+      <section class="blooms-talk-editor-card">
+        <div class="blooms-talk-editor-heading">
+          <span class="blooms-talk-editor-icon" aria-hidden="true">✿</span>
+          <div><h3>Persiapan Moderator</h3><p>Tulis tema sesi dan urutkan pertanyaan atau poin panduan yang akan dibawakan.</p></div>
+        </div>
+        <div class="field blooms-talk-theme-field">
+          <label for="blooms-talk-theme-input">Tema BLOOMS Talk</label>
+          <input type="text" id="blooms-talk-theme-input" maxlength="180" placeholder="Contoh: Bertumbuh Bersama, Berani Bermimpi" autocomplete="off">
+        </div>
+        <div class="blooms-talk-script-heading">
+          <div><h3>Daftar Script &amp; Pertanyaan</h3><p>Beri judul dan isi pada setiap bagian, lalu atur urutannya sesuai alur moderator.</p></div>
+          <span id="blooms-talk-script-count">0 BAGIAN</span>
+        </div>
+        <div class="blooms-talk-script-editor" id="blooms-talk-script-editor"></div>
+        <div class="blooms-talk-editor-actions">
+          <button type="button" class="btn-mini blue" onclick="addBloomsTalkScript()">+ Tambah Bagian</button>
+          <button type="button" class="add-btn" id="blooms-talk-save-btn" onclick="saveBloomsTalkSettings(false)">Simpan Script</button>
+          <button type="button" class="btn-mini watermelon" id="blooms-talk-open-btn" onclick="saveBloomsTalkSettings(true)">Tampilan Moderator ↗</button>
+        </div>
+        <div class="blooms-talk-editor-status" id="blooms-talk-editor-status" role="status" aria-live="polite"></div>
+        <div class="blooms-talk-duration-note" id="blooms-talk-duration-note">Durasi moderator mengikuti item “Blooms Talk” pada rundown.</div>
+      </section>
+    </div>
     <div class="modal-overlay" id="rundown-editor-modal" onclick="if(event.target===this)closeRundownEditor()">
       <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="rundown-editor-title">
         <h3 id="rundown-editor-title">Tambah Kegiatan</h3>
@@ -3621,6 +3973,30 @@ body.game-treasure-modal-active{overflow:hidden;}
           </div>
         </div>
         <footer class="timekeeper-live-foot">PANAH KIRI/KANAN UNTUK BERPINDAH KEGIATAN</footer>
+      </section>
+    </div>
+    <div class="blooms-talk-live-overlay" id="blooms-talk-moderator" onclick="if(event.target===this)closeBloomsTalkModerator()" aria-hidden="true">
+      <section class="blooms-talk-live-panel" role="dialog" aria-modal="true" aria-labelledby="blooms-talk-live-heading">
+        <header class="blooms-talk-live-header">
+          <div class="blooms-talk-live-brand"><span aria-hidden="true">✿</span><div><small>BLOOMS 2027</small><b>MODERATOR GUIDE</b></div></div>
+          <div class="blooms-talk-live-theme"><small>TEMA BLOOMS TALK</small><h1 id="blooms-talk-live-heading">—</h1></div>
+          <div class="blooms-talk-live-clock">
+            <small id="blooms-talk-live-clock-label">WAKTU TERSISA</small>
+            <b id="blooms-talk-live-clock" role="timer" aria-live="off">30:00</b>
+            <span id="blooms-talk-live-state">SIAP DIMULAI</span>
+          </div>
+          <button type="button" class="timekeeper-live-close" onclick="closeBloomsTalkModerator()" aria-label="Tutup Tampilan Moderator">×</button>
+        </header>
+        <div class="blooms-talk-live-meta"><span id="blooms-talk-live-duration">DURASI 30 MENIT</span><span id="blooms-talk-live-progress">0 / 0 DIBAWAKAN</span></div>
+        <div class="blooms-talk-live-scripts" id="blooms-talk-live-scripts" aria-label="Panduan script moderator"></div>
+        <footer class="blooms-talk-live-footer">
+          <button type="button" class="timekeeper-start-button" id="blooms-talk-live-start" onclick="toggleBloomsTalkTimer()">MULAI BLOOMS TALK</button>
+          <div class="timekeeper-extra-time" aria-label="Tambah durasi moderator">
+            <button type="button" onclick="addBloomsTalkMinutes(1)">+1 Menit</button>
+            <button type="button" onclick="addBloomsTalkMinutes(5)">+5 Menit</button>
+            <button type="button" onclick="resetBloomsTalkTimer()">Reset Timer</button>
+          </div>
+        </footer>
       </section>
     </div>
 
@@ -3700,6 +4076,14 @@ body.game-treasure-modal-active{overflow:hidden;}
   </div>
 </div>
 
+<div class="modal-overlay" id="queue-reminder-modal" role="alertdialog" aria-modal="true" aria-labelledby="queue-reminder-title" aria-describedby="queue-reminder-message">
+  <section class="modal-box">
+    <h3 id="queue-reminder-title">📸 Pengingat Giliran Photobooth</h3>
+    <p class="sub" id="queue-reminder-message">Panitia mengingatkan bahwa giliran fotomu sudah tiba. Silakan menuju area PHOTOBOOTH sekarang.</p>
+    <div class="modal-actions"><button type="button" class="btn-mini watermelon" onclick="closeModal('queue-reminder-modal')">Siap, saya menuju</button></div>
+  </section>
+</div>
+
 
 <div class="modal-overlay" id="selfie-modal">
   <div class="modal-box">
@@ -3760,6 +4144,25 @@ body.game-treasure-modal-active{overflow:hidden;}
       <button class="btn-mini" style="flex:1;" onclick="closeModal('participant-modal')">Batal</button>
     </div>
   </div>
+</div>
+
+<div class="modal-overlay" id="consumption-menu-modal" onclick="if(event.target===this)closeModal('consumption-menu-modal')">
+  <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="consumption-menu-title" aria-describedby="consumption-menu-subtitle">
+    <h3 id="consumption-menu-title">Input Menu Konsumsi</h3>
+    <p class="sub" id="consumption-menu-subtitle">Nama peserta/panitia</p>
+    <div class="field">
+      <label for="consumption-menu-food">Menu makanan</label>
+      <input type="text" id="consumption-menu-food" maxlength="200" autocomplete="off" placeholder="Contoh: Teriyaki, Lada Hitam">
+    </div>
+    <div class="field">
+      <label for="consumption-menu-drink">Menu minuman</label>
+      <input type="text" id="consumption-menu-drink" maxlength="200" autocomplete="off" placeholder="Contoh: Es Teh, Air Mineral">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-mini" type="button" onclick="closeModal('consumption-menu-modal')">Batal</button>
+      <button class="add-btn" type="button" id="consumption-menu-save" onclick="saveConsumptionMenu(this)">Simpan Menu</button>
+    </div>
+  </section>
 </div>
 
 <div class="modal-overlay" id="activity-history-modal" onclick="if(event.target===this)closeActivityHistory()">
@@ -3957,6 +4360,12 @@ let ciCapturedUrl = null;
 let selfieModalNim = null;
 let editingNim = null;
 let queuePollTimer = null;
+let queueReminderPollTimer = null;
+let queueReminderPollInFlight = false;
+let lastQueueReminderKey = '';
+let participantGameAccessState = null;
+let participantGameAccessCheckInFlight = false;
+let gameAccessPollTimer = null;
 
 /* ===================== CONNECTION CHECK ===================== */
 (async function checkConnection(){
@@ -4021,8 +4430,14 @@ function enterApp(user){
 function logout(){
   closeCheckinCamera();
   stopTimekeeper();
+  stopBloomsTalkTimer();
   CURRENT = null; currentUser = null;
   clearInterval(queuePollTimer);
+  clearInterval(queueReminderPollTimer);
+  queueReminderPollTimer = null;
+  lastQueueReminderKey = '';
+  clearInterval(gameAccessPollTimer);
+  gameAccessPollTimer = null;
   sessionStorage.removeItem('blooms_group_modal_draft');
   sessionStorage.removeItem('blooms_session');
   document.getElementById('participant-app').classList.remove('active');
@@ -4064,8 +4479,6 @@ function renderParticipantDashboard(){
   if(!currentUser) return;
   document.getElementById('p-name').textContent = currentUser.name;
   document.getElementById('p-group').textContent = currentUser.group || '—';
-  document.getElementById('p-food-order').textContent = String(currentUser.food_order || '').trim() || 'Belum diisi';
-  document.getElementById('p-drink-order').textContent = String(currentUser.drink_order || '').trim() || 'Belum diisi';
   document.getElementById('mc-checkin').classList.toggle('done', !!currentUser.checked_in);
   updateCheckinAlert();
   renderAbout();
@@ -4317,6 +4730,14 @@ async function renderQueuePage(){
 
   const mine = q.find(t=>t.nim===CURRENT && (t.status==='waiting'||t.status==='serving'));
   const doneMine = q.find(t=>t.nim===CURRENT && t.status==='done');
+  const skipNote = $id('queue-skip-note');
+  const myQueueEntry = mine || doneMine;
+  if(myQueueEntry && Number(myQueueEntry.skip_count) > 0){
+    skipNote.textContent = `Giliranmu sudah dilewati ${myQueueEntry.skip_count} kali. Nomor antreanmu telah diperbarui.`;
+    skipNote.classList.remove('hidden');
+  }else{
+    skipNote.classList.add('hidden');
+  }
   $id('tk-used-stamp').classList.toggle('hidden', !!mine || !doneMine);
 
   if(mine){
@@ -4374,6 +4795,37 @@ async function joinQueue(){
   finally{ btn.disabled=false; btn.textContent='Ambil Nomor Antrean'; }
 }
 function refreshQueue(){ renderQueuePage(); }
+async function checkQueueReminder(){
+  if(!CURRENT || !currentUser || currentUser.role !== 'participant' || queueReminderPollInFlight) return;
+  const participantNim = CURRENT;
+  queueReminderPollInFlight = true;
+  try{
+    const { data: mine, error } = await sb.from('queue')
+      .select('id,reminder_at')
+      .eq('nim', participantNim)
+      .in('status', ['waiting','serving'])
+      .maybeSingle();
+    if(error) throw error;
+    if(CURRENT !== participantNim || !currentUser || currentUser.role !== 'participant') return;
+    if(!mine || !mine.reminder_at) return;
+    const reminderKey = `${participantNim}:${mine.id}:${mine.reminder_at}`;
+    let alreadySeen = reminderKey === lastQueueReminderKey;
+    try{
+      alreadySeen = alreadySeen || sessionStorage.getItem('blooms_queue_reminder_seen') === reminderKey;
+    }catch(storageError){
+      console.error('Status pop-up pengingat tidak dapat diperiksa:', storageError);
+    }
+    if(alreadySeen) return;
+    lastQueueReminderKey = reminderKey;
+    try{ sessionStorage.setItem('blooms_queue_reminder_seen', reminderKey); }
+    catch(storageError){ console.error('Status pop-up pengingat tidak dapat disimpan:', storageError); }
+    openModal('queue-reminder-modal');
+  }catch(error){
+    console.error('Pengingat antrean photobooth tidak dapat diperiksa:', error);
+  }finally{
+    queueReminderPollInFlight = false;
+  }
+}
 async function leaveQueue(){
   window.__served = false;
   await sb.from('queue').delete().eq('nim', CURRENT).in('status', ['waiting','serving']);
@@ -4854,14 +5306,53 @@ async function completeAndNext(){
   renderPhotobooth(); renderDashboardStats();
 }
 async function skipCurrent(){
-  const { data: q } = await sb.from('queue').select('*').order('ticket', {ascending:true});
-  const serving = (q||[]).find(t=>t.status==='serving');
-  if(serving){ await sb.from('queue').update({ status:'waiting' }).eq('id', serving.id); }
-  const { data: waitingRows } = await sb.from('queue').select('*').eq('status','waiting').order('ticket').limit(1);
-  if(waitingRows && waitingRows.length) await sb.from('queue').update({status:'serving'}).eq('id', waitingRows[0].id);
-  renderPhotobooth();
+  const button = $id('pb-skip-btn');
+  button.disabled = true;
+  try{
+    const { data, error } = await sb.rpc('skip_photobooth_current');
+    if(error) throw error;
+    const result = Array.isArray(data) ? data[0] : data;
+    if(!result || !result.ok){
+      toast(result && result.reason === 'no_next'
+        ? 'Belum ada peserta berikutnya untuk dipanggil.'
+        : 'Belum ada peserta yang sedang dilayani.', 'info');
+      return;
+    }
+    toast(`${result.skipped_name} dilewati. ${result.called_name} sekarang dipanggil.`, 'good');
+    await renderPhotobooth();
+    renderDashboardStats();
+  }catch(error){
+    console.error('Antrean photobooth tidak dapat melewati peserta:', error);
+    toast('Tidak dapat melewati peserta. Pastikan migrasi antrean photobooth sudah dijalankan.', 'warn');
+  }finally{
+    button.disabled = false;
+  }
 }
-function pingTurn(){ alert('Pengingat giliran telah dikirim kepada peserta yang sedang dilayani.'); }
+async function pingTurn(){
+  const button = $id('pb-remind-btn');
+  button.disabled = true;
+  try{
+    const { data: serving, error: selectError } = await sb.from('queue')
+      .select('id,name')
+      .eq('status','serving')
+      .maybeSingle();
+    if(selectError) throw selectError;
+    if(!serving){
+      toast('Belum ada peserta yang sedang dilayani.', 'info');
+      return;
+    }
+    const { error } = await sb.from('queue')
+      .update({ reminder_at:new Date().toISOString() })
+      .eq('id', serving.id);
+    if(error) throw error;
+    toast(`Pengingat giliran dikirim ke ${serving.name}. Pop-up akan muncul di aplikasinya.`, 'good');
+  }catch(error){
+    console.error('Pengingat giliran photobooth tidak dapat dikirim:', error);
+    toast('Pengingat tidak dapat dikirim. Pastikan migrasi antrean photobooth sudah dijalankan.', 'warn');
+  }finally{
+    button.disabled = false;
+  }
+}
 async function toggleQueueStatus(){
   const { data: row } = await sb.from('settings').select('value').eq('key','queue_status').maybeSingle();
   const newStatus = (row && row.value==='open') ? 'paused' : 'open';
@@ -5288,6 +5779,374 @@ async function saveSop(){
   }catch(e){ console.error(e); toast('SOP tidak dapat disimpan. Silakan coba lagi.', 'warn'); }
   finally{ btn.disabled = false; btn.textContent = 'Simpan Bagian'; }
 }
+
+/* ----- BLOOMS Talk moderator script ----- */
+const BLOOMS_TALK_SETTING_KEY = 'blooms_talk_script';
+const BLOOMS_TALK_CHECKLIST_KEY = 'blooms_talk_checklist';
+let bloomsTalkDraft = { theme:'', scripts:[''], titles:['Script 01'] };
+let bloomsTalkConfig = { theme:'', scripts:[], titles:[] };
+let bloomsTalkChecked = [];
+let bloomsTalkDurationMs = 30 * 60000;
+let bloomsTalkTimerInitialized = false;
+let bloomsTalkTimerRunning = false;
+let bloomsTalkTimerStarted = false;
+let bloomsTalkTimerRemainingMs = 30 * 60000;
+let bloomsTalkTimerDeadline = null;
+let bloomsTalkTimerInterval = null;
+let bloomsTalkPreviousBodyOverflow = null;
+
+function defaultBloomsTalkScriptTitle(index){
+  return `Script ${String(index+1).padStart(2,'0')}`;
+}
+
+function setBloomsTalkEditorStatus(message, isError){
+  const status = $id('blooms-talk-editor-status');
+  if(!status) return;
+  status.textContent = message;
+  status.classList.toggle('error', Boolean(isError));
+}
+
+async function getBloomsTalkRundown(){
+  if(!rundownRows.length) await loadRundown();
+  const row = rundownRows.find(item=>String(item.activity_name || '').trim().toLowerCase() === 'blooms talk');
+  if(!row) throw new Error('Item “Blooms Talk” belum tersedia di pengaturan rundown.');
+  const durationMs = getTimekeeperDurationMs(row);
+  if(!Number.isFinite(durationMs) || durationMs <= 0){
+    throw new Error('Durasi “Blooms Talk” pada rundown belum diatur.');
+  }
+  return { row, durationMs };
+}
+
+async function loadBloomsTalkSettings(){
+  editorLoaded = true;
+  setBloomsTalkEditorStatus('Memuat script moderator...', false);
+  try{
+    const { data, error } = await sb.from('settings').select('value').eq('key', BLOOMS_TALK_SETTING_KEY).maybeSingle();
+    if(error) throw error;
+    if(data && data.value){
+      const saved = JSON.parse(data.value);
+      if(!saved || typeof saved.theme !== 'string' || !Array.isArray(saved.scripts)){
+        throw new Error('Format data Script BLOOMS Talk tidak valid.');
+      }
+      bloomsTalkDraft = {
+        theme:saved.theme,
+        scripts:saved.scripts.map(item=>String(item || '')),
+        titles:saved.scripts.map((_,index)=>{
+          const title = Array.isArray(saved.titles) ? String(saved.titles[index] || '').trim() : '';
+          return title || defaultBloomsTalkScriptTitle(index);
+        })
+      };
+      const activeIndexes = bloomsTalkDraft.scripts
+        .map((script,index)=>script.trim() ? index : -1)
+        .filter(index=>index >= 0);
+      bloomsTalkConfig = {
+        theme:bloomsTalkDraft.theme,
+        scripts:activeIndexes.map(index=>bloomsTalkDraft.scripts[index]),
+        titles:activeIndexes.map(index=>bloomsTalkDraft.titles[index])
+      };
+    }else{
+      bloomsTalkDraft = { theme:'', scripts:[''], titles:['Script 01'] };
+      bloomsTalkConfig = { theme:'', scripts:[], titles:[] };
+    }
+    if(!bloomsTalkDraft.scripts.length){
+      bloomsTalkDraft.scripts = [''];
+      bloomsTalkDraft.titles = ['Script 01'];
+    }
+    $id('blooms-talk-theme-input').value = bloomsTalkDraft.theme;
+    renderBloomsTalkScriptEditor();
+    setBloomsTalkEditorStatus('Script moderator siap diedit.', false);
+  }catch(error){
+    console.error('Script BLOOMS Talk tidak dapat dimuat:', error);
+    bloomsTalkDraft = { theme:'', scripts:[''], titles:['Script 01'] };
+    bloomsTalkConfig = { theme:'', scripts:[], titles:[] };
+    $id('blooms-talk-theme-input').value = '';
+    renderBloomsTalkScriptEditor();
+    setBloomsTalkEditorStatus(`Script tidak dapat dimuat: ${error.message || 'Periksa koneksi dan izin tabel settings.'}`, true);
+  }
+  refreshBloomsTalkDurationNote();
+}
+
+async function refreshBloomsTalkDurationNote(){
+  const note = $id('blooms-talk-duration-note');
+  if(!note) return;
+  try{
+    const { row, durationMs } = await getBloomsTalkRundown();
+    const minutes = durationMs / 60000;
+    note.textContent = `Durasi moderator mengikuti rundown “${row.activity_name}”: ${minutes} menit.`;
+    note.classList.remove('error');
+  }catch(error){
+    note.textContent = error.message || 'Durasi Blooms Talk belum dapat dibaca dari rundown.';
+    note.classList.add('error');
+  }
+}
+
+function renderBloomsTalkScriptEditor(){
+  const editor = $id('blooms-talk-script-editor');
+  if(!editor) return;
+  $id('blooms-talk-script-count').textContent = `${bloomsTalkDraft.scripts.length} BAGIAN`;
+  editor.innerHTML = bloomsTalkDraft.scripts.map((script,index)=>`
+    <article class="blooms-talk-edit-row">
+      <div class="blooms-talk-edit-row-top">
+        <span class="blooms-talk-edit-number">${String(index+1).padStart(2,'0')}</span>
+        <input type="text" class="blooms-talk-edit-title" maxlength="100" aria-label="Judul bagian ${index+1}" placeholder="${defaultBloomsTalkScriptTitle(index)}" value="${escHTML(bloomsTalkDraft.titles[index] || '')}" oninput="bloomsTalkDraft.titles[${index}]=this.value">
+        <div class="blooms-talk-edit-actions">
+          <button type="button" class="btn-mini" onclick="moveBloomsTalkScript(${index},-1)" aria-label="Pindah script ${index+1} ke atas" ${index===0?'disabled':''}>↑</button>
+          <button type="button" class="btn-mini" onclick="moveBloomsTalkScript(${index},1)" aria-label="Pindah script ${index+1} ke bawah" ${index===bloomsTalkDraft.scripts.length-1?'disabled':''}>↓</button>
+          <button type="button" class="btn-mini watermelon" onclick="removeBloomsTalkScript(${index})" aria-label="Hapus script ${index+1}">×</button>
+        </div>
+      </div>
+      <textarea rows="3" maxlength="3000" aria-label="Isi script ${index+1}" placeholder="Tulis panduan atau pertanyaan untuk moderator..." oninput="bloomsTalkDraft.scripts[${index}]=this.value">${escHTML(script)}</textarea>
+    </article>`).join('');
+}
+
+function addBloomsTalkScript(){
+  bloomsTalkDraft.scripts.push('');
+  bloomsTalkDraft.titles.push(defaultBloomsTalkScriptTitle(bloomsTalkDraft.scripts.length-1));
+  renderBloomsTalkScriptEditor();
+  const fields = document.querySelectorAll('#blooms-talk-script-editor .blooms-talk-edit-title');
+  if(fields.length) fields[fields.length-1].focus();
+}
+
+function moveBloomsTalkScript(index, direction){
+  const destination = index + direction;
+  if(destination < 0 || destination >= bloomsTalkDraft.scripts.length) return;
+  [bloomsTalkDraft.scripts[index], bloomsTalkDraft.scripts[destination]] =
+    [bloomsTalkDraft.scripts[destination], bloomsTalkDraft.scripts[index]];
+  [bloomsTalkDraft.titles[index], bloomsTalkDraft.titles[destination]] =
+    [bloomsTalkDraft.titles[destination], bloomsTalkDraft.titles[index]];
+  renderBloomsTalkScriptEditor();
+}
+
+function removeBloomsTalkScript(index){
+  if(bloomsTalkDraft.scripts.length === 1){
+    bloomsTalkDraft.scripts[0] = '';
+    bloomsTalkDraft.titles[0] = defaultBloomsTalkScriptTitle(0);
+  }else{
+    bloomsTalkDraft.scripts.splice(index,1);
+    bloomsTalkDraft.titles.splice(index,1);
+  }
+  renderBloomsTalkScriptEditor();
+}
+
+async function saveBloomsTalkSettings(openModerator){
+  const theme = $id('blooms-talk-theme-input').value.trim();
+  const entries = bloomsTalkDraft.scripts
+    .map((script,index)=>({
+      script:String(script || '').trim(),
+      title:String(bloomsTalkDraft.titles[index] || '').trim() || defaultBloomsTalkScriptTitle(index)
+    }))
+    .filter(item=>item.script);
+  const scripts = entries.map(item=>item.script);
+  const titles = entries.map(item=>item.title);
+  if(!theme){
+    setBloomsTalkEditorStatus('Tema BLOOMS Talk wajib diisi.', true);
+    $id('blooms-talk-theme-input').focus();
+    return false;
+  }
+  if(!scripts.length){
+    setBloomsTalkEditorStatus('Tambahkan setidaknya satu script atau pertanyaan.', true);
+    return false;
+  }
+  const config = { theme, scripts, titles };
+  const saveButton = $id('blooms-talk-save-btn');
+  const openButton = $id('blooms-talk-open-btn');
+  saveButton.disabled = true;
+  openButton.disabled = true;
+  setBloomsTalkEditorStatus('Menyimpan script moderator...', false);
+  try{
+    await setSetting(BLOOMS_TALK_SETTING_KEY, JSON.stringify(config));
+    bloomsTalkConfig = config;
+    bloomsTalkDraft = { theme, scripts:scripts.slice(), titles:titles.slice() };
+    try{ sessionStorage.removeItem(BLOOMS_TALK_CHECKLIST_KEY); }
+    catch(storageError){ console.error('Checklist BLOOMS Talk lama tidak dapat dibersihkan:', storageError); }
+    renderBloomsTalkScriptEditor();
+    setBloomsTalkEditorStatus('Script dan tema berhasil disimpan.', false);
+    if(openModerator) await openBloomsTalkModerator();
+    else toast('Script BLOOMS Talk berhasil disimpan.', 'good');
+    return true;
+  }catch(error){
+    console.error('Script BLOOMS Talk tidak dapat disimpan atau dibuka:', error);
+    setBloomsTalkEditorStatus(error.message || 'Script tidak dapat disimpan. Periksa koneksi dan izin tabel settings.', true);
+    toast('Script BLOOMS Talk tidak dapat disimpan.', 'warn');
+    return false;
+  }finally{
+    saveButton.disabled = false;
+    openButton.disabled = false;
+  }
+}
+
+function getBloomsTalkChecklistSignature(){
+  return JSON.stringify(bloomsTalkConfig);
+}
+
+function loadBloomsTalkChecklist(){
+  try{
+    const saved = JSON.parse(sessionStorage.getItem(BLOOMS_TALK_CHECKLIST_KEY) || 'null');
+    bloomsTalkChecked = saved && saved.signature === getBloomsTalkChecklistSignature() && Array.isArray(saved.checked)
+      ? bloomsTalkConfig.scripts.map((_,index)=>saved.checked[index] === true)
+      : bloomsTalkConfig.scripts.map(()=>false);
+  }catch(error){
+    console.error('Checklist BLOOMS Talk tidak dapat dibaca:', error);
+    bloomsTalkChecked = bloomsTalkConfig.scripts.map(()=>false);
+  }
+}
+
+function saveBloomsTalkChecklist(){
+  try{
+    sessionStorage.setItem(BLOOMS_TALK_CHECKLIST_KEY, JSON.stringify({
+      signature:getBloomsTalkChecklistSignature(),
+      checked:bloomsTalkChecked
+    }));
+  }catch(error){
+    console.error('Checklist BLOOMS Talk tidak dapat disimpan di sesi browser:', error);
+  }
+}
+
+function renderBloomsTalkModeratorScripts(){
+  const list = $id('blooms-talk-live-scripts');
+  if(!list) return;
+  list.innerHTML = bloomsTalkConfig.scripts.map((script,index)=>`
+    <article class="blooms-talk-live-script${bloomsTalkChecked[index]?' is-done':''}" id="blooms-talk-live-item-${index}">
+      <input type="checkbox" id="blooms-talk-live-check-${index}" ${bloomsTalkChecked[index]?'checked':''} onchange="setBloomsTalkScriptChecked(${index},this.checked)">
+      <div class="blooms-talk-live-script-content">
+        <h3>${escHTML(bloomsTalkConfig.titles[index] || defaultBloomsTalkScriptTitle(index))}</h3>
+        <label for="blooms-talk-live-check-${index}">${escHTML(script)}</label>
+      </div>
+    </article>`).join('');
+  updateBloomsTalkModeratorProgress();
+}
+
+function setBloomsTalkScriptChecked(index, checked){
+  if(index < 0 || index >= bloomsTalkConfig.scripts.length) return;
+  bloomsTalkChecked[index] = checked === true;
+  const item = $id(`blooms-talk-live-item-${index}`);
+  if(item) item.classList.toggle('is-done', bloomsTalkChecked[index]);
+  saveBloomsTalkChecklist();
+  updateBloomsTalkModeratorProgress();
+}
+
+function updateBloomsTalkModeratorProgress(){
+  const progress = $id('blooms-talk-live-progress');
+  if(!progress) return;
+  const completed = bloomsTalkChecked.filter(Boolean).length;
+  progress.textContent = `${completed} / ${bloomsTalkConfig.scripts.length} DIBAWAKAN`;
+}
+
+function getBloomsTalkRemainingMs(){
+  return bloomsTalkTimerRunning ? bloomsTalkTimerDeadline - Date.now() : bloomsTalkTimerRemainingMs;
+}
+
+function renderBloomsTalkTimer(){
+  if(!bloomsTalkTimerInitialized) return;
+  const remaining = getBloomsTalkRemainingMs();
+  const overtime = remaining <= 0;
+  const screen = $id('blooms-talk-moderator');
+  const clock = $id('blooms-talk-live-clock');
+  const label = $id('blooms-talk-live-clock-label');
+  const state = $id('blooms-talk-live-state');
+  const start = $id('blooms-talk-live-start');
+  if(!screen || !clock || !label || !state || !start) return;
+  clock.textContent = formatTimekeeperClock(remaining);
+  clock.classList.toggle('is-overtime', overtime);
+  screen.classList.toggle('is-overtime', overtime);
+  label.textContent = overtime ? 'WAKTU LEBIH' : 'WAKTU TERSISA';
+  state.textContent = overtime
+    ? `OVERTIME • +${formatTimekeeperClock(remaining).replace('-','')}`
+    : bloomsTalkTimerRunning ? 'WAKTU BERJALAN' : bloomsTalkTimerStarted ? 'DIJEDA' : 'SIAP DIMULAI';
+  start.textContent = bloomsTalkTimerRunning ? 'JEDA' : bloomsTalkTimerStarted ? 'LANJUTKAN' : 'MULAI BLOOMS TALK';
+  start.classList.toggle('pause', bloomsTalkTimerRunning);
+}
+
+async function openBloomsTalkModerator(){
+  let rundown;
+  try{
+    rundown = await getBloomsTalkRundown();
+  }catch(error){
+    setBloomsTalkEditorStatus(error.message || 'Durasi Blooms Talk tidak dapat dimuat dari rundown.', true);
+    toast(error.message || 'Durasi Blooms Talk belum tersedia di rundown.', 'warn');
+    return;
+  }
+  bloomsTalkDurationMs = rundown.durationMs;
+  if(!bloomsTalkTimerInitialized || (!bloomsTalkTimerRunning && !bloomsTalkTimerStarted)){
+    bloomsTalkTimerRemainingMs = bloomsTalkDurationMs;
+    bloomsTalkTimerInitialized = true;
+    bloomsTalkTimerStarted = false;
+  }
+  $id('blooms-talk-live-heading').textContent = bloomsTalkConfig.theme;
+  $id('blooms-talk-live-duration').textContent = `DURASI ${rundown.durationMs/60000} MENIT • MENGIKUTI RUNDOWN`;
+  loadBloomsTalkChecklist();
+  renderBloomsTalkModeratorScripts();
+  const screen = $id('blooms-talk-moderator');
+  if(!screen.classList.contains('show')){
+    bloomsTalkPreviousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  screen.classList.add('show');
+  screen.setAttribute('aria-hidden','false');
+  renderBloomsTalkTimer();
+  $id('blooms-talk-live-start').focus();
+}
+
+function closeBloomsTalkModerator(){
+  const screen = $id('blooms-talk-moderator');
+  screen.classList.remove('show');
+  screen.setAttribute('aria-hidden','true');
+  if(bloomsTalkPreviousBodyOverflow !== null){
+    document.body.style.overflow = bloomsTalkPreviousBodyOverflow;
+    bloomsTalkPreviousBodyOverflow = null;
+  }
+  $id('blooms-talk-open-btn').focus();
+}
+
+function toggleBloomsTalkTimer(){
+  if(!bloomsTalkTimerInitialized) return;
+  if(bloomsTalkTimerRunning){
+    bloomsTalkTimerRemainingMs = getBloomsTalkRemainingMs();
+    bloomsTalkTimerRunning = false;
+    bloomsTalkTimerDeadline = null;
+    clearInterval(bloomsTalkTimerInterval);
+    bloomsTalkTimerInterval = null;
+  }else{
+    if(!bloomsTalkTimerStarted && bloomsTalkDurationMs <= 0) return;
+    bloomsTalkTimerDeadline = Date.now() + bloomsTalkTimerRemainingMs;
+    bloomsTalkTimerRunning = true;
+    bloomsTalkTimerStarted = true;
+    clearInterval(bloomsTalkTimerInterval);
+    bloomsTalkTimerInterval = setInterval(renderBloomsTalkTimer, 200);
+  }
+  renderBloomsTalkTimer();
+}
+
+function addBloomsTalkMinutes(minutes){
+  const addedMs = minutes * 60000;
+  if(bloomsTalkTimerRunning) bloomsTalkTimerDeadline += addedMs;
+  else bloomsTalkTimerRemainingMs += addedMs;
+  renderBloomsTalkTimer();
+}
+
+function resetBloomsTalkTimer(){
+  clearInterval(bloomsTalkTimerInterval);
+  bloomsTalkTimerInterval = null;
+  bloomsTalkTimerRunning = false;
+  bloomsTalkTimerStarted = false;
+  bloomsTalkTimerDeadline = null;
+  bloomsTalkTimerRemainingMs = bloomsTalkDurationMs;
+  renderBloomsTalkTimer();
+}
+
+function stopBloomsTalkTimer(){
+  if(bloomsTalkTimerRunning) bloomsTalkTimerRemainingMs = getBloomsTalkRemainingMs();
+  bloomsTalkTimerRunning = false;
+  bloomsTalkTimerDeadline = null;
+  clearInterval(bloomsTalkTimerInterval);
+  bloomsTalkTimerInterval = null;
+  closeBloomsTalkModerator();
+}
+
+document.addEventListener('keydown', event=>{
+  if(!$id('blooms-talk-moderator').classList.contains('show')) return;
+  if(event.key === 'Escape') closeBloomsTalkModerator();
+});
 
 /* ----- Manajemen kelompok (panitia) ----- */
 let gmData = [], gmCards = [], gmNames = [], gmOpen = new Set(), gmMode = 'new', gmTarget = null;
@@ -5749,6 +6608,19 @@ async function renderProfilePage(){
   $id('pf-group').textContent = u.group || '—';
   $id('pf-jurusan').textContent = u.jurusan || '—';
   $id('pf-email').textContent = u.email || '—';
+  const pinField = $id('pf-pin');
+  pinField.textContent = 'Memuat...';
+  try{
+    const { data, error } = await sb.rpc('game_get_own_pin', {
+      p_nim:String(u.nim),
+      p_password:String(u.password)
+    });
+    if(error) throw error;
+    pinField.textContent = String(data && data.participant_pin || '').trim() || 'Belum diatur panitia';
+  }catch(error){
+    console.error('PIN peserta tidak dapat dimuat:', error);
+    pinField.textContent = 'Tidak dapat dimuat';
+  }
   const st = $id('pf-status');
   st.onclick = ()=>goTo('checkin');
   if(u.checked_in){
@@ -6720,6 +7592,14 @@ function goTo(page){
   const navKey = page==='garden' ? 'dashboard' : page;
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===navKey));
   clearInterval(queuePollTimer);
+  clearInterval(queueReminderPollTimer);
+  queueReminderPollTimer = null;
+  clearInterval(gameAccessPollTimer);
+  gameAccessPollTimer = null;
+  if(currentUser && currentUser.role === 'participant'){
+    checkQueueReminder();
+    queueReminderPollTimer = setInterval(checkQueueReminder, 5000);
+  }
   if(page==='dashboard') renderParticipantDashboard();
   if(page==='checkin') renderCheckinPage();
   if(page==='queue'){ renderQueuePage(); queuePollTimer = setInterval(renderQueuePage, 5000); }
@@ -6728,7 +7608,13 @@ function goTo(page){
   if(page==='sop') renderSopPage();
   if(page==='garden') loadGardenLayout();
   if(page==='dump') renderDumpPageP();
-  if(page==='games') renderGamesPage();
+  if(page==='games'){
+    renderGamesPage(true);
+    gameAccessPollTimer = setInterval(()=>{
+      const activePage = document.querySelector('#participant-app .p-page.active');
+      if(activePage && activePage.dataset.page === 'games') renderGamesPage(false);
+    }, 10000);
+  }
   window.scrollTo(0,0);
 }
 
@@ -7094,21 +7980,58 @@ function renderCommitteePage(page){
   if(page==='garden' && !editorLoaded) loadGardenAdmin();
   if(page==='about' && !editorLoaded) loadAboutEditor();
   if(page==='event' && !editorLoaded) loadEventSettings();
-  if(page==='games' && !editorLoaded) loadGameEditor();
+  if(page==='games'){
+    renderGameAccessControl();
+    renderGameProgress();
+  }
   if(page==='dump') renderDumpPageC();
   if(page==='timekeeper') loadRundown();
+  if(page==='bloomstalk' && !editorLoaded) loadBloomsTalkSettings();
   if(page==='profile' && !editorLoaded) loadCommitteeProfile();
 }
 
 let consumptionData = [];
+const CONSUMPTION_MENU_TYPES = {
+  food:[
+    {label:'Teriyaki', aliases:['teriyaki']},
+    {label:'Lada Hitam', aliases:['lada hitam']},
+    {label:'Sambal Matah', aliases:['sambal matah','sambel matah']}
+  ],
+  drink:[
+    {label:'Es Teh', aliases:['es teh']},
+    {label:'Air Mineral', aliases:['air mineral']}
+  ]
+};
+
+function normalizeConsumptionOrder(value){
+  return ` ${String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+}
+
+function consumptionOrderHasMenu(order, menu){
+  const normalizedOrder = normalizeConsumptionOrder(order);
+  return menu.aliases.some(alias=>normalizedOrder.includes(normalizeConsumptionOrder(alias)));
+}
+
+function drawConsumptionStats(){
+  for(const [category, field] of [['food','food_order'],['drink','drink_order']]){
+    const body = $id(category === 'food' ? 'consumption-food-stats' : 'consumption-drink-stats');
+    if(!body) continue;
+    body.innerHTML = CONSUMPTION_MENU_TYPES[category].map(menu=>{
+      const orders = consumptionData.filter(person=>consumptionOrderHasMenu(person[field], menu));
+      const collected = orders.filter(person=>person.consumption_collected === true).length;
+      return `<tr><td>${escHTML(menu.label)}</td><td>${orders.length}</td><td>${collected}</td><td>${orders.length-collected}</td></tr>`;
+    }).join('');
+  }
+}
+
 async function renderConsumptionPage(){
   $id('consumption-tbody').innerHTML = '';
   const empty = $id('consumption-empty');
   empty.textContent = 'Memuat daftar pesanan…';
   empty.classList.remove('hidden');
   const { data, error } = await sb.from('participants')
-    .select('nim,name,food_order,drink_order,consumption_collected')
-    .eq('role','participant').order('name');
+    .select('nim,name,role,checked_in,food_order,drink_order,consumption_collected')
+    .order('name');
   if(error){
     console.error('Daftar distribusi konsumsi tidak dapat dimuat:', error);
     consumptionData = [];
@@ -7128,45 +8051,108 @@ function drawConsumptionTable(){
   if(!body) return;
   const hasFoodOrder = u => String(u.food_order || '').trim().length > 0;
   const hasDrinkOrder = u => String(u.drink_order || '').trim().length > 0;
-  const foodOrders = consumptionData.filter(hasFoodOrder);
-  const pickedUp = foodOrders.filter(u=>u.consumption_collected === true).length;
-  $id('consumption-total').textContent = foodOrders.length;
-  $id('consumption-picked').textContent = pickedUp;
-  $id('consumption-left').textContent = foodOrders.length - pickedUp;
+  drawConsumptionStats();
 
   const query = ($id('consumption-search').value || '').trim().toLowerCase();
-  const rows = consumptionData.filter(u=>hasFoodOrder(u) || hasDrinkOrder(u))
-    .filter(u=>(String(u.name || '') + ' ' + String(u.nim || '')).toLowerCase().includes(query));
+  const rows = consumptionData.filter(u=>
+    (String(u.name || '') + ' ' + String(u.nim || '')).toLowerCase().includes(query)
+  );
   body.innerHTML = rows.map(u=>{
     const hasFood = hasFoodOrder(u);
-    const collected = hasFood && u.consumption_collected === true;
-    return `<tr class="consumption-row ${collected?'is-picked':''}">
-      <td><div class="consumption-person"><b>${escHTML(u.name)}</b><small>NIM ${escHTML(u.nim)}</small></div></td>
+    const hasDrink = hasDrinkOrder(u);
+    const hasOrder = hasFood || hasDrink;
+    const collected = hasOrder && u.consumption_collected === true;
+    const isParticipant = u.role === 'participant';
+    const isPresent = u.checked_in === true;
+    const attendanceClass = isParticipant ? (isPresent ? 'is-present' : 'is-not-present') : '';
+    const attendanceBadge = isParticipant
+      ? `<span class="consumption-attendance-badge ${isPresent?'present':'absent'}">${isPresent?'Hadir':'Belum Hadir'}</span>`
+      : '';
+    return `<tr class="consumption-row ${collected?'is-picked':''} ${attendanceClass}">
+      <td><div class="consumption-person"><div class="consumption-person-title"><b>${escHTML(u.name || 'Tanpa nama')}</b>${attendanceBadge}</div><small>${isParticipant?'PESERTA':'PANITIA'} • NIM ${escHTML(u.nim)}</small></div></td>
       <td><div class="consumption-order ${hasFood?'':'empty'}">${hasFood?escHTML(u.food_order):'—'}</div></td>
-      <td><div class="consumption-order ${hasDrinkOrder(u)?'':'empty'}">${hasDrinkOrder(u)?escHTML(u.drink_order):'—'}</div></td>
-      <td>${hasFood
-        ? `<label class="consumption-check"><input class="consumption-check-input" type="checkbox" data-nim="${escHTML(u.nim)}" ${collected?'checked':''} aria-label="${collected?'Paket makanan sudah diambil':'Tandai paket makanan sudah diambil'} oleh ${escHTML(u.name)}" onchange="updateConsumptionCollected(this)"><span>${collected?'Sudah diambil':'Tandai diambil'}</span></label>`
-        : '<span class="consumption-no-food">Tidak ada menu makanan</span>'}</td>
+      <td><div class="consumption-order ${hasDrink?'':'empty'}">${hasDrink?escHTML(u.drink_order):'—'}</div></td>
+      <td>${hasOrder
+        ? `<label class="consumption-check"><input class="consumption-check-input" type="checkbox" data-nim="${escHTML(u.nim)}" ${collected?'checked':''} aria-label="${collected?'Pesanan konsumsi sudah diambil':'Tandai pesanan konsumsi sudah diambil'} oleh ${escHTML(u.name)}" onchange="updateConsumptionCollected(this)"><span>${collected?'Sudah diambil':'Tandai diambil'}</span></label>`
+        : '<span class="consumption-no-order">Menu belum diinput</span>'}</td>
+      <td><button class="consumption-menu-edit" type="button" onclick="openConsumptionMenuEditor('${escHTML(u.nim)}')">${hasOrder?'Edit Menu':'Input Menu'}</button></td>
     </tr>`;
   }).join('');
 
   const empty = $id('consumption-empty');
   empty.textContent = rows.length
-    ? 'Tidak ada pesanan yang cocok dengan pencarian.'
-    : (consumptionData.some(u=>hasFoodOrder(u) || hasDrinkOrder(u))
-      ? 'Tidak ada pesanan yang cocok dengan pencarian.'
-      : 'Belum ada peserta dengan pesanan konsumsi.');
+    ? 'Tidak ada peserta atau panitia yang cocok dengan pencarian.'
+    : (consumptionData.length
+      ? 'Tidak ada peserta atau panitia yang cocok dengan pencarian.'
+      : 'Belum ada data peserta atau panitia.');
   empty.classList.toggle('hidden', rows.length > 0);
+}
+
+let consumptionEditingNim = null;
+
+function openConsumptionMenuEditor(nim){
+  const person = consumptionData.find(item=>String(item.nim) === String(nim));
+  if(!person){
+    toast('Data peserta atau panitia tidak ditemukan. Muat ulang daftar konsumsi.', 'warn');
+    return;
+  }
+  consumptionEditingNim = String(person.nim);
+  const hasMenu = String(person.food_order || '').trim() || String(person.drink_order || '').trim();
+  $id('consumption-menu-title').textContent = hasMenu ? 'Edit Menu Konsumsi' : 'Input Menu Konsumsi';
+  $id('consumption-menu-subtitle').textContent = `${person.name || 'Tanpa nama'} • ${person.role === 'participant'?'Peserta':'Panitia'} • NIM ${person.nim}`;
+  $id('consumption-menu-food').value = person.food_order || '';
+  $id('consumption-menu-drink').value = person.drink_order || '';
+  const saveButton = $id('consumption-menu-save');
+  saveButton.textContent = hasMenu ? 'Simpan Perubahan' : 'Simpan Menu';
+  saveButton.disabled = false;
+  openModal('consumption-menu-modal');
+  $id('consumption-menu-food').focus();
+}
+
+async function saveConsumptionMenu(button){
+  const person = consumptionData.find(item=>String(item.nim) === consumptionEditingNim);
+  if(!person){
+    toast('Data peserta atau panitia tidak ditemukan. Muat ulang daftar konsumsi.', 'warn');
+    return;
+  }
+  const foodOrder = $id('consumption-menu-food').value.trim();
+  const drinkOrder = $id('consumption-menu-drink').value.trim();
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+  try{
+    const { data, error } = await sb.from('participants')
+      .update({
+        food_order:foodOrder || null,
+        drink_order:drinkOrder || null
+      })
+      .eq('nim', person.nim)
+      .select('nim').maybeSingle();
+    if(error) throw error;
+    if(!data) throw new Error('Data peserta atau panitia tidak ditemukan atau tidak dapat diperbarui.');
+    person.food_order = foodOrder || null;
+    person.drink_order = drinkOrder || null;
+    drawConsumptionTable();
+    closeModal('consumption-menu-modal');
+    toast(`Menu konsumsi ${person.name || 'anggota'} berhasil disimpan.`, 'good');
+  }catch(error){
+    console.error('Menu konsumsi tidak dapat disimpan:', error);
+    toast(error.message || 'Menu konsumsi tidak dapat disimpan. Periksa izin akses Supabase.', 'warn');
+  }finally{
+    button.disabled = false;
+    button.textContent = (String(person.food_order || '').trim() || String(person.drink_order || '').trim())
+      ? 'Simpan Perubahan'
+      : 'Simpan Menu';
+  }
 }
 
 async function updateConsumptionCollected(checkbox){
   const participant = consumptionData.find(u=>String(u.nim) === checkbox.dataset.nim);
-  if(!participant || !String(participant.food_order || '').trim()) return;
+  if(!participant || (!String(participant.food_order || '').trim() && !String(participant.drink_order || '').trim())) return;
   const collected = checkbox.checked;
   checkbox.disabled = true;
   const { data, error } = await sb.from('participants')
     .update({ consumption_collected: collected })
-    .eq('nim', participant.nim).eq('role','participant')
+    .eq('nim', participant.nim)
     .select('nim').maybeSingle();
   if(error || !data){
     console.error('Status pengambilan konsumsi tidak dapat disimpan:', error || 'Peserta tidak ditemukan atau tidak dapat diperbarui.');
@@ -7395,28 +8381,114 @@ function gameIconSVG(key){
   return `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GAME_ICONS[key] || GAME_ICONS.puzzle}</svg>`;
 }
 const GAME_COLOR_CLASSES = ['mc-green','mc-pink','mc-orange','mc-blue','mc-olive','mc-sky'];
-const GAME_ICON_LABELS = { puzzle:'Teka-teki', dice:'Dadu', trophy:'Piala', cards:'Kartu', joystick:'Arkade', star:'Bintang' };
-async function renderGamesPage(){
-  renderGameJourney();
-  const grid = $id('games-grid'); if(!grid) return;
-  const { data, error } = await sb.from('games').select('*').eq('status','on').order('order_index',{ascending:true});
-  if(error){
-    console.error(error);
-    $id('games-count').textContent = '1';
-    grid.innerHTML = '<div class="games-empty"><span>🌱</span><b>Game sedang beristirahat</b><p>Game belum dapat dimuat. Silakan coba lagi nanti.</p></div>';
-    return;
+const GAME_CHAIRMAN_NIM = '12030124120055';
+let gameAccessEnabled = false;
+let gameAccessControlBusy = false;
+
+function gameAccessIdentity(){
+  return {
+    p_nim:String(currentUser.nim),
+    p_password:String(currentUser.password)
+  };
+}
+
+function drawGameAccessControl(enabled){
+  gameAccessEnabled = enabled === true;
+  const card = $id('game-access-card');
+  const button = $id('game-access-toggle');
+  const description = $id('game-access-description');
+  const label = $id('game-access-toggle-label');
+  if(!card || !button || !description || !label) return;
+  card.classList.toggle('is-off', !gameAccessEnabled);
+  button.classList.toggle('is-off', !gameAccessEnabled);
+  button.setAttribute('aria-pressed', String(gameAccessEnabled));
+  label.textContent = gameAccessEnabled ? 'ON' : 'OFF';
+  description.textContent = gameAccessEnabled
+    ? 'Game terbuka untuk seluruh peserta. Matikan akses jika sesi permainan selesai.'
+    : 'Game tertutup untuk peserta. Aktifkan saat semua peserta siap bermain.';
+  button.disabled = gameAccessControlBusy;
+}
+
+async function renderGameAccessControl(){
+  const status = $id('game-access-status');
+  const button = $id('game-access-toggle');
+  if(!status || !button || !currentUser) return;
+  status.classList.remove('error');
+  status.textContent = 'Memeriksa status akses game...';
+  button.disabled = true;
+  try{
+    const { data, error } = await sb.rpc('game_get_access_status', gameAccessIdentity());
+    if(error) throw error;
+    drawGameAccessControl(Boolean(data && data.enabled));
+    status.textContent = gameAccessEnabled
+      ? 'Status saat ini: ON — peserta dapat membuka permainan.'
+      : 'Status saat ini: OFF — halaman game peserta terkunci.';
+  }catch(error){
+    console.error('Status akses game tidak dapat dimuat:', error);
+    status.classList.add('error');
+    const detail = error && error.message ? String(error.message).slice(0, 240) : 'Kesalahan tidak diketahui.';
+    status.textContent = `Status akses belum dapat dimuat: ${detail}`;
+  }finally{
+    button.disabled = gameAccessControlBusy || status.classList.contains('error');
   }
-  const rows = data || [];
-  $id('games-count').textContent = rows.length + 1;
-  grid.innerHTML = rows.length ? rows.map((g,i)=>`
-    <a class="game-launch-card ${GAME_COLOR_CLASSES[i % GAME_COLOR_CLASSES.length]}" href="${escHTML(g.link)}" target="_blank" rel="noopener noreferrer" aria-label="Mainkan ${escHTML(g.title)}">
-      <span class="game-launch-top">
-        <span class="game-launch-icon">${gameIconSVG(g.logo)}</span>
-        <span class="game-launch-arrow">↗</span>
-      </span>
-      <span class="game-launch-copy"><small>SIAP DIMAINKAN</small><b>${escHTML(g.title)}</b></span>
-      <span class="game-launch-cta">MAIN SEKARANG&nbsp; →</span>
-    </a>`).join('') : '<div class="games-empty"><span>🌱</span><b>Game baru akan segera hadir</b><p>Belum ada Game yang tersedia. Cek lagi nanti, ya!</p></div>';
+}
+
+async function toggleGameAccess(button){
+  if(gameAccessControlBusy) return;
+  gameAccessControlBusy = true;
+  button.disabled = true;
+  const status = $id('game-access-status');
+  status.classList.remove('error');
+  status.textContent = 'Menyimpan perubahan akses...';
+  try{
+    const { data, error } = await sb.rpc('game_admin_set_access', {
+      ...gameAdminIdentity(),
+      p_enabled:!gameAccessEnabled
+    });
+    if(error) throw error;
+    drawGameAccessControl(Boolean(data && data.enabled));
+    status.textContent = gameAccessEnabled
+      ? 'Akses peserta sudah dibuka. Peserta akan melihat game dalam beberapa detik.'
+      : 'Akses peserta sudah ditutup.';
+    toast(gameAccessEnabled ? 'Akses game peserta dibuka.' : 'Akses game peserta ditutup.', 'good');
+  }catch(error){
+    console.error('Status akses game tidak dapat disimpan:', error);
+    status.classList.add('error');
+    const detail = error && error.message ? String(error.message).slice(0, 240) : 'Kesalahan tidak diketahui.';
+    const code = error && error.code ? `[${error.code}] ` : '';
+    status.textContent = `Perubahan akses gagal disimpan: ${code}${detail}`;
+    toast(`Akses gagal: ${code}${detail}`, 'warn');
+  }finally{
+    gameAccessControlBusy = false;
+    button.disabled = false;
+  }
+}
+
+async function renderGamesPage(forceRefresh){
+  const root = $id('game-quest-root');
+  if(!root || !currentUser || participantGameAccessCheckInFlight) return;
+  participantGameAccessCheckInFlight = true;
+  try{
+    const { data, error } = await sb.rpc('game_get_access_status', gameAccessIdentity());
+    if(error) throw error;
+    const enabled = Boolean(data && data.enabled);
+    const previousState = participantGameAccessState;
+    participantGameAccessState = enabled;
+    if(!enabled){
+      if(forceRefresh || previousState !== false){
+        root.innerHTML = '<section class="game-participant-gate"><span class="game-participant-gate-icon" aria-hidden="true">✿</span><small>BLOOMS • GAME</small><h2>Petualangan segera dimulai</h2><p>Panitia belum membuka akses permainan. Halaman ini akan terbuka otomatis saat waktunya tiba.</p></section>';
+      }
+      return;
+    }
+    if(forceRefresh || previousState !== true) renderGameJourney();
+  }catch(error){
+    console.error('Status akses game peserta tidak dapat dimuat:', error);
+    if(forceRefresh || participantGameAccessState === null){
+      root.innerHTML = '<div class="game-quest-wrap"><div class="game-quest-card"><b>Game belum dapat dibuka.</b><p class="game-mission-message">Status akses permainan belum tersedia. Silakan coba lagi sebentar lagi.</p></div></div>';
+    }
+  }finally{
+    participantGameAccessCheckInFlight = false;
+  }
 }
 
 async function renderGameJourney(){
@@ -7445,69 +8517,103 @@ function drawGameJourney(state){
   const missionOne = state.mission_one_complete === true;
   const missionTwo = state.mission_two_complete === true;
   const groupSize = Math.max(0, Number(state.group_size) || 0);
+  const savedBloomIndices = Array.isArray(state.mission_one_bloomed)
+    ? state.mission_one_bloomed.map(Number).filter(index=>Number.isInteger(index) && index >= 1 && index <= groupSize)
+    : [];
+  const bloomedFlowers = missionOne
+    ? new Set(Array.from({length:groupSize},(_,i)=>i+1))
+    : new Set(savedBloomIndices);
+  const bloomedCount = Math.min(groupSize, bloomedFlowers.size);
   const completedMissions = Number(missionOne) + Number(missionTwo);
   const progressPercent = completedMissions * 50;
   const incoming = Array.isArray(state.incoming_requests) ? state.incoming_requests : [];
   const outgoing = state.outgoing_request || null;
   const companion = state.companion || null;
+  const isChairmanCompanion = Boolean(companion && String(companion.nim) === GAME_CHAIRMAN_NIM);
   const invitation = state.garden_invitation || '';
   const activeScreen = missionOne ? (missionTwo ? 'garden' : 'mission-two') : 'mission-one';
   const continueLabel = missionOne ? (missionTwo ? 'Lihat undangan' : 'Lanjut ke Misi 2') : 'Mulai Misi 1';
-  const answerRows = Array.from({length:groupSize}, (_,i)=>`
-    <div class="game-answer-row">
-      <div class="game-answer-card-top">
-        <span class="game-answer-flower" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4c3 0 3 5 5 7s7 1 7 4-5 3-7 5-2 8-5 8-3-6-5-8-7-2-7-5 5-2 7-4 2-7 5-7Z"/><circle cx="16" cy="15" r="3"/></svg></span>
-        <span><small>JEJAK KELOMPOK</small><b>Teman kelompok</b></span>
-        <span class="game-answer-index">${String(i+1).padStart(2,'0')}</span>
-      </div>
-      <div class="game-answer-fields">
-        <div class="game-answer-field"><label>Nama lengkap<input type="text" data-game-answer="name" aria-label="Nama lengkap teman ${i+1}" placeholder="Tulis nama temanmu" autocomplete="off" required></label></div>
-        <div class="game-answer-field"><label>Tempat lahir<input type="text" data-game-answer="birth_place" aria-label="Tempat lahir teman ${i+1}" placeholder="Contoh: Semarang" autocomplete="off" required></label></div>
-        <div class="game-answer-field"><label>Tanggal lahir<input type="date" data-game-answer="birth_date" aria-label="Tanggal lahir teman ${i+1}" required></label></div>
-      </div>
-    </div>`).join('');
+  const flowerArt = `<svg viewBox="0 0 50 68" aria-hidden="true">
+    <path class="game-field-stem" d="M25 34v29"/>
+    <path class="game-field-leaf" d="M25 50c-11-11-17-5-17-5 3 9 9 12 17 10m0-9c9-10 16-5 16-5-2 8-8 12-16 11"/>
+    <g class="game-field-flower-bud"><path class="game-field-bud-sepal" d="M25 39c-12-7-10-19 0-27 10 8 12 20 0 27Z"/><path d="M25 34c-7-7-6-14 0-21 6 7 7 14 0 21Z" fill="#F39BA0"/></g>
+    <g class="game-flower-open-head"><ellipse cx="25" cy="19" rx="5.6" ry="10"/><ellipse cx="25" cy="19" rx="5.6" ry="10" transform="rotate(60 25 27)"/><ellipse cx="25" cy="19" rx="5.6" ry="10" transform="rotate(120 25 27)"/><ellipse cx="25" cy="19" rx="5.6" ry="10" transform="rotate(180 25 27)"/><ellipse cx="25" cy="19" rx="5.6" ry="10" transform="rotate(240 25 27)"/><ellipse cx="25" cy="19" rx="5.6" ry="10" transform="rotate(300 25 27)"/><circle cx="25" cy="27" r="5.2"/></g>
+  </svg>`;
+  const flowerButtons = Array.from({length:groupSize},(_,i)=>{
+    const index = i + 1;
+    const bloomed = bloomedFlowers.has(index);
+    return `<button type="button" class="game-flower-button${bloomed?' bloomed':''}" id="game-mission-flower-${index}" data-game-flower-index="${index}" ${bloomed?'disabled':''} aria-pressed="${bloomed}" aria-label="${bloomed?`Bunga ${index} sudah mekar`:`Buka kuncup ${index} untuk berkenalan`}" onclick="openGameMissionFlower(${index})">
+      <span class="game-flower-art">${flowerArt}</span>
+      <span class="game-flower-number">${String(index).padStart(2,'0')}</span>
+      <span class="game-flower-status">${bloomed?'MEKAR':'KUNCUP'}</span>
+    </button>`;
+  }).join('');
   const missionOneContent = missionOne
       ? `<div class="game-complete-state">
           <span class="game-complete-seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m8 16 5 5L24 10"/><circle cx="16" cy="16" r="13"/></svg></span>
           <div><small>CAP MISI 01 • BERHASIL</small><b>Jejak kelompokmu sudah terbuka!</b><p>Data teman satu kelompokmu cocok. Jalan menuju companion kini terbuka.</p></div>
         </div>`
     : groupSize
-        ? `<div class="game-mission-instruction-paper" id="game-mission-one-instructions">
-            <span class="game-paper-tape" aria-hidden="true"></span>
-            <small class="game-paper-kicker">CATATAN PENJELAJAH • MISI 01</small>
-            <h5>Kenali teman satu kelompokmu</h5>
-            <p>BAK Famz, taman kelompok hanya akan mekar saat kalian saling mengenal. Isi satu kartu untuk setiap temanmu dan buka cap pertama perjalanan.</p>
-            <ul>
-              <li><b>Dirimu sendiri tidak perlu diisi.</b> Kartu yang tersedia hanya untuk anggota kelompok lainnya.</li>
-              <li><b>Tempat dan tanggal lahir harus tepat.</b> Cocokkan keduanya dengan data temanmu.</li>
-            </ul>
-            <div class="game-paper-footer"><span>Isi ${groupSize} kartu teman</span><button type="button" class="game-action-button" onclick="startGameMissionOne()">Yuk, Kenalan! <span aria-hidden="true">→</span></button></div>
+        ? `<div class="game-flower-intro">
+            <small>LADANG KELOMPOK • MISI 01</small>
+            <h5>Bantu tamanmu bersemi</h5>
+            <p>Klik satu kuncup, lalu isi nama, tempat lahir, dan tanggal lahir temanmu.</p>
           </div>
-          <form class="game-challenge-form" id="game-mission-one-challenge" onsubmit="submitGameMissionOne(event)" oninput="updateGameMissionOneProgress()" hidden>
-            <div class="game-answer-progress" aria-live="polite">
-              <div class="game-answer-progress-track"><span id="game-answer-progress-fill"></span></div>
-              <b id="game-answer-progress-label">0 / ${groupSize} kartu lengkap</b>
-            </div>
-            <div class="game-answer-list">${answerRows}</div>
-            <div class="game-challenge-submit">
-              <p>Nama cukup diisi. Tempat dan tanggal lahir menjadi kunci untuk membuka cap.</p>
-              <button class="game-action-button" type="submit">Periksa Petunjuk <span aria-hidden="true">→</span></button>
-            </div>
-            <div class="game-mission-message hidden" id="game-mission-one-feedback" role="status"></div>
-          </form>`
+          <div class="game-flower-progress" aria-live="polite">
+            <span class="game-flower-progress-copy"><b id="game-flower-progress-count">${bloomedCount}</b> / ${groupSize} bunga mekar</span>
+            <span class="game-flower-progress-track"><span id="game-flower-progress-fill" style="width:${groupSize?bloomedCount/groupSize*100:0}%"></span></span>
+          </div>
+          <section class="game-flower-field" aria-label="Ladang bunga Misi 1">
+            <span class="game-flower-field-spark spark-a" aria-hidden="true">✦</span>
+            <span class="game-flower-field-spark spark-b" aria-hidden="true">✧</span>
+            <div class="game-flower-grid" id="game-flower-grid">${flowerButtons}</div>
+          </section>
+          <div class="game-flower-modal" id="game-mission-flower-modal" hidden onclick="if(event.target===this)closeGameMissionFlower()">
+            <section class="game-flower-dialog" role="dialog" aria-modal="true" aria-labelledby="game-flower-dialog-title">
+              <button type="button" class="game-flower-close" onclick="closeGameMissionFlower()" aria-label="Tutup kartu perkenalan">×</button>
+              <div id="game-flower-form-panel">
+                <div class="game-flower-dialog-head">
+                  <small id="game-flower-dialog-kicker">KUNCUP 01 • TEMAN KELOMPOK</small>
+                  <h3 id="game-flower-dialog-title">Yuk, kenalan!</h3>
+                  <p>Isi petunjuk temanmu untuk membantu bunga ini mekar.</p>
+                </div>
+                <form class="game-flower-form" id="game-mission-flower-form" onsubmit="submitGameMissionFlower(event)">
+                  <input type="hidden" name="flower_index">
+                  <label>Nama
+                    <input type="text" name="name" maxlength="160" placeholder="Nama temanmu" autocomplete="off" required>
+                  </label>
+                  <label>Tempat lahir
+                    <input type="text" name="birth_place" maxlength="120" placeholder="Tempat lahir temanmu" autocomplete="off" required>
+                  </label>
+                  <label>Tanggal lahir
+                    <input type="date" name="birth_date" required>
+                  </label>
+                  <div class="game-flower-feedback hidden" id="game-flower-feedback" role="status"></div>
+                  <button type="submit" class="game-flower-submit">Periksa &amp; mekarkan <span aria-hidden="true">✿</span></button>
+                </form>
+              </div>
+              <div class="game-flower-complete" id="game-flower-complete" hidden>
+                <span class="game-flower-complete-art" aria-hidden="true"><svg viewBox="0 0 64 64"><g><ellipse cx="32" cy="15" rx="7" ry="13"/><ellipse cx="32" cy="15" rx="7" ry="13" transform="rotate(60 32 32)"/><ellipse cx="32" cy="15" rx="7" ry="13" transform="rotate(120 32 32)"/><ellipse cx="32" cy="15" rx="7" ry="13" transform="rotate(180 32 32)"/><ellipse cx="32" cy="15" rx="7" ry="13" transform="rotate(240 32 32)"/><ellipse cx="32" cy="15" rx="7" ry="13" transform="rotate(300 32 32)"/><circle cx="32" cy="32" r="6"/></g></svg></span>
+                <small>SEMUA BUNGA TELAH MEKAR</small>
+                <h3>MISSION COMPLETE</h3>
+                <p>Misi 1 selesai! Kembali ke peta untuk melanjutkan perjalanan ke Misi 2.</p>
+                <button type="button" class="game-flower-complete-button" onclick="finishGameMissionOne()">Kembali ke peta <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+          </div>`
       : '<div class="game-mission-message">Kamu belum terdaftar dalam kelompok atau belum memiliki teman satu kelompok. Minta panitia memeriksa pembagian kelompokmu.</div>';
   const missionTwoContent = !missionOne
       ? `<div class="game-locked-state"><span class="game-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><div><b>Jalur companion masih terkunci</b><p>Selesaikan Misi 1 untuk membuka perkenalan rahasia ini.</p></div></div>`
     : missionTwo
         ? `<div class="game-complete-state">
             <span class="game-complete-seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m8 16 5 5L24 10"/><circle cx="16" cy="16" r="13"/></svg></span>
-            <div><small>CAP MISI 02 • BERHASIL</small><b>Companion-mu sudah menyambutmu!</b><p>Persetujuan sudah diterima. Tinggal buka undangan Garden Zone-mu.</p></div>
+              <div><small>CAP MISI 02 • BERHASIL</small><b>${isChairmanCompanion?'Misi khususmu sudah selesai!':'Companion-mu sudah menyambutmu!'}</b><p>${isChairmanCompanion?'Swafoto bersama Desta berhasil terkirim. Tinggal buka undangan Garden Zone-mu.':'Persetujuan sudah diterima. Tinggal buka undangan Garden Zone-mu.'}</p></div>
           </div>`
       : !companion
         ? '<div class="game-mission-message">Companion belum ditentukan. Hubungi panitia untuk melengkapi pembagian.</div>'
         : `<div class="game-companion-card game-companion-feature">
             <span class="game-companion-orbit" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7c3.4 0 5 5.3 7.3 6.7 2.4 1.4 7.7.2 9.4 3.1 1.7 2.9-1.6 7.2-1.6 10 0 2.9 3.3 7.2 1.6 10.1-1.7 2.9-7 1.7-9.4 3.1C29 41.4 27.4 47 24 47s-5-5.6-7.3-7c-2.4-1.4-7.7-.2-9.4-3.1-1.7-2.9 1.6-7.2 1.6-10.1 0-2.8-3.3-7.1-1.6-10 1.7-2.9 7-1.7 9.4-3.1C19 12.3 20.6 7 24 7Z"/><circle cx="24" cy="27" r="6"/></svg></span>
-            <div><small>TEMAN RAHASIA • COMPANION-MU</small><b>${escHTML(companion.name || 'Peserta')}</b><span>Kelompok ${escHTML(companion.group || '—')}</span></div>
+            <div><small>TEMAN RAHASIA • COMPANION-MU</small><b>${escHTML(companion.name || 'Peserta')}</b><span>${isChairmanCompanion?'Ketua Umum • Companion khusus':`Kelompok ${escHTML(companion.group || '—')}`}</span></div>
             <span class="game-companion-spark" aria-hidden="true">✦</span>
           </div>
           ${outgoing && outgoing.status === 'pending'
@@ -7516,15 +8622,21 @@ function drawGameJourney(state){
               ? '<div class="game-request-status retry"><span aria-hidden="true">↻</span><div><b>Coba sekali lagi</b><p>Periksa PIN dan kirim swafoto baru untuk mengulang perkenalan.</p></div></div>'
               : ''}
           ${!outgoing || outgoing.status === 'rejected'
-            ? `<form class="game-proof-form game-proof-adventure" onsubmit="submitGameCompanionProof(event)">
-                <div class="game-proof-field game-pin-field"><label for="game-companion-pin">PIN RAHASIA COMPANION</label>
-                  <div class="game-pin-control"><input id="game-companion-pin" type="password" name="companion_pin" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN temanmu" required><button type="button" onclick="toggleGamePinVisibility(this)" aria-label="Tampilkan PIN">Lihat</button></div>
+            ? `<div class="game-proof-note"><span class="game-proof-note-icon" aria-hidden="true">✦</span><p>${isChairmanCompanion?'Kirim swafoto bersama Desta untuk menuntaskan Misi 2.':'Kirim salam pertamamu: masukkan PIN companion, lalu sertakan swafoto kalian.'}</p><small>${isChairmanCompanion?'1 LANGKAH':'2 LANGKAH'}</small></div>
+              <form class="game-proof-form game-proof-adventure" data-game-chairman-companion="${isChairmanCompanion}" onsubmit="submitGameCompanionProof(event)">
+                ${isChairmanCompanion?'':`<div class="game-proof-field game-pin-field"><label class="game-proof-field-title" for="game-companion-pin"><span class="game-proof-step">01</span><span><b>PIN rahasia</b><small>Masukkan PIN milik companion-mu</small></span></label>
+                  <div class="game-pin-control"><input id="game-companion-pin" type="password" name="companion_pin" inputmode="numeric" autocomplete="off" placeholder="PIN Temanmu" required><button type="button" onclick="toggleGamePinVisibility(this)" aria-label="Tampilkan PIN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/><path class="game-pin-eye-slash" d="m4 4 16 16"/></svg></button></div>
+                </div>`}
+                <div class="game-proof-field game-selfie-field"><div class="game-proof-field-title"><span class="game-proof-step">${isChairmanCompanion?'01':'02'}</span><span><b>Bukti perkenalan</b><small>Swafoto bersama companion-mu</small></span></div>
+                  <label class="game-selfie-picker" for="game-selfie-input">
+                    <span class="game-selfie-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+                    <span class="game-selfie-picker-copy"><b>Pilih Selfie</b><small>PNG, JPG, WEBP • maks. 5 MB</small></span>
+                    <span class="game-selfie-picker-action">Pilih</span>
+                    <input id="game-selfie-input" type="file" name="selfie" accept="image/png,image/jpeg,image/webp" capture="user" onchange="previewGameSelfie(this)" required>
+                  </label>
+                  <div class="game-selfie-preview" id="game-selfie-preview" aria-live="polite"><span class="game-selfie-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><img alt="Pratinjau swafoto" hidden><span data-selfie-name>Foto belum dipilih</span></div>
                 </div>
-                <div class="game-proof-field game-selfie-field"><label for="game-selfie-input">BUKTI PERKENALAN • SWAFOTO</label>
-                  <input id="game-selfie-input" type="file" name="selfie" accept="image/png,image/jpeg,image/webp" capture="user" onchange="previewGameSelfie(this)" required>
-                  <div class="game-selfie-preview" id="game-selfie-preview"><span class="game-selfie-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><img alt="Pratinjau swafoto" hidden><span data-selfie-name>Pilih foto untuk bukti perkenalan</span></div>
-                </div>
-                <button class="game-action-button game-proof-submit" type="submit"><span>Kirim pesan perkenalan</span><span aria-hidden="true">↗</span></button>
+                <button class="game-action-button game-proof-submit" type="submit"><span>${isChairmanCompanion?'Kirim swafoto':'Kirim salam perkenalan'}</span><span aria-hidden="true">↗</span></button>
               </form>`
             : ''}`;
   const incomingContent = incoming.length ? incoming.map(request=>`
@@ -7539,35 +8651,71 @@ function drawGameJourney(state){
     </article>`).join('') : '<div class="game-mission-message">Belum ada permintaan perkenalan untukmu.</div>';
   const invitationContent = missionOne && missionTwo
     ? invitation
-        ? `<section class="game-garden-invitation game-garden-reveal">
+        ? `<section class="game-garden-invitation game-garden-reveal" aria-label="Undangan Secret Garden">
             <div class="game-invite-paper">
               <div class="game-invite-topline">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9m0 5c-5-5-8-2-8-2 1 4 4 6 8 5m0-5c4-5 7-2 7-2-1 4-4 6-7 5M12 9c-4-4-1-7-1-7 3 2 4 4 3 7"/></svg>
-                <span>BLOOMS 2027</span><i></i><span>UNDANGAN GARDEN ZONE</span>
+                <span class="game-invite-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V10m0 6c-5-5-8-2-8-2 1 5 5 7 8 6m0-7c4-5 8-2 8-2-1 5-4 7-8 6M12 10C8 6 11 3 11 3c3 2 4 4 3 7"/></svg></span>
+                <span class="game-invite-brand-copy"><b>BLOOMS 2027</b><small>CATATAN BOTANI • SECRET GARDEN</small></span>
+                <span class="game-invite-index"><small>NO.</small><b>02</b></span>
               </div>
-              <div class="game-invite-flower" aria-hidden="true">
-                <svg viewBox="0 0 100 110">
-                  <g class="game-invite-petals">
-                    <ellipse cx="50" cy="22" rx="11" ry="20"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(45 50 47)"/>
-                    <ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(90 50 47)"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(135 50 47)"/>
-                    <ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(180 50 47)"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(225 50 47)"/>
-                    <ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(270 50 47)"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(315 50 47)"/>
-                  </g>
-                  <circle cx="50" cy="47" r="11"/>
-                  <path d="M50 59v42m0-19c-10-10-19-6-19-6 3 10 11 14 19 11m0-10c9-10 18-6 18-6-2 10-10 14-18 12"/>
-                </svg>
+              <div class="game-invite-main">
+                <div class="game-invite-specimen" aria-hidden="true">
+                  <span class="game-invite-spark spark-one">✦</span>
+                  <span class="game-invite-spark spark-two">✧</span>
+                  <div class="game-invite-flower">
+                    <svg viewBox="0 0 220 270">
+                      <defs>
+                        <radialGradient id="game-invite-center-gradient" cx="35%" cy="30%" r="75%"><stop stop-color="#FFF5B2"/><stop offset=".65" stop-color="#E9B84E"/><stop offset="1" stop-color="#B77B2E"/></radialGradient>
+                        <linearGradient id="game-invite-leaf-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9FC47D"/><stop offset="1" stop-color="#3D8056"/></linearGradient>
+                      </defs>
+                      <ellipse class="game-invite-flower-shadow" cx="110" cy="247" rx="55" ry="8"/>
+                      <path class="game-invite-stem" d="M110 139c-2 37 7 62 0 108"/>
+                      <path class="game-invite-leaf" d="M108 208c-28-34-52-23-61-22 13 29 34 39 61 34m3-14c25-29 48-22 59-22-9 27-29 38-59 35"/>
+                      <path class="game-invite-vein" d="m109 217-39-25m42 23 43-25"/>
+                      <g class="game-invite-petal-outer">
+                        <ellipse cx="110" cy="51" rx="17" ry="48"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(45 110 101)"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(90 110 101)"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(135 110 101)"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(180 110 101)"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(225 110 101)"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(270 110 101)"/>
+                        <ellipse cx="110" cy="51" rx="17" ry="48" transform="rotate(315 110 101)"/>
+                      </g>
+                      <g class="game-invite-petal-inner">
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(22.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(67.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(112.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(157.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(202.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(247.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(292.5 110 101)"/>
+                        <ellipse cx="110" cy="67" rx="12" ry="35" transform="rotate(337.5 110 101)"/>
+                      </g>
+                      <circle class="game-invite-flower-center" cx="110" cy="101" r="23"/>
+                      <circle class="game-invite-seed" cx="110" cy="88" r="2.2"/>
+                      <circle class="game-invite-seed" cx="121" cy="94" r="2.2"/>
+                      <circle class="game-invite-seed" cx="123" cy="107" r="2.2"/>
+                      <circle class="game-invite-seed" cx="110" cy="114" r="2.2"/>
+                      <circle class="game-invite-seed" cx="98" cy="107" r="2.2"/>
+                      <circle class="game-invite-seed" cx="99" cy="94" r="2.2"/>
+                    </svg>
+                  </div>
+                  <span class="game-invite-specimen-caption"><i></i> FLORA • NO. 02 <i></i></span>
+                </div>
+                <div class="game-invite-copy">
+                  <small>UNDANGAN KHUSUS UNTUKMU</small>
+                  <span class="game-invite-handline">tempatmu bersemi:</span>
+                  <h3>${escHTML(invitation)}</h3>
+                  <span class="game-invite-category">GARDEN ZONE</span>
+                  <p>Perjalananmu bersemi di sini. Masuki Secret Garden dan tumbuh bersama teman-teman barumu.</p>
+                </div>
               </div>
-              <div class="game-invite-copy">
-                <small>DUA MISI • SATU PETUALANGAN BARU</small>
-                <h3>${escHTML(invitation)}</h3>
-                <span class="game-invite-category">GARDEN ZONE</span>
-                <p>Perjalananmu bersemi di sini. Masuki Secret Garden dan mulailah tumbuh bersama teman-teman barumu.</p>
-              </div>
-              <div class="game-invite-divider" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+              <div class="game-invite-divider" aria-hidden="true"><span>✦</span></div>
               <div class="game-invite-footer">
-                <div><small>PERJALANANMU</small><b>2 misi terselesaikan</b></div>
-                <div class="game-invite-seal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="m12 20 5 5 11-11"/></svg><span>RESMI</span></div>
-                <div class="game-invite-signature">BLOOMS<br><b>2027</b></div>
+                <div class="game-invite-route"><small>JEJAK PERJALANAN</small><span class="game-invite-route-track"><i></i><i></i></span><b>2 / 2 MISI SELESAI</b></div>
+                <div class="game-invite-seal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 29 7l7-1 3 7 6 4-2 7 2 7-6 5-3 7-8-1-4 4-6-5-7 1-2-7-6-5 3-7-2-7 7-3 4-6 7 2z"/><path d="m15 24 6 6 12-13"/></svg><span>RESMI</span></div>
+                <div class="game-invite-signature"><small>BAK FEB UNDIP</small><b>BLOOMS<br>2027</b></div>
               </div>
             </div>
           </section>`
@@ -7753,10 +8901,10 @@ function drawGameJourney(state){
               <span id="game-detail-kicker">POS PETUALANGAN</span>
             </div>
             <div data-game-detail="mission-one" hidden>
-          <section class="game-adventure-mission ${missionOne?'complete':'current'}" id="game-mission-one">
+          <section class="game-adventure-mission ${missionOne?'complete':'current'}" id="game-mission-one" tabindex="-1">
             <div class="game-mission-header">
               <span class="game-mission-emblem">${missionOne?'<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>':'01'}</span>
-              <div class="game-mission-heading"><small>BABAK 01 • TEMAN KELOMPOK</small><h4>Yuk kenalan!</h4><p>Kenali setiap anggota kelompokmu lewat petunjuk rahasia mereka.</p></div>
+              <div class="game-mission-heading"><small>BABAK 01 • TEMAN KELOMPOK</small><h4>Kenalan, mekarkan bunga</h4><p>Satu bunga untuk setiap teman kelompokmu.</p></div>
               <span class="game-mission-state">${missionOne?'SELESAI':'MISI 1'}</span>
             </div>
             <div class="game-mission-body">${missionOneContent}</div>
@@ -7776,7 +8924,6 @@ function drawGameJourney(state){
           </section>
       </div>
     </div>`;
-  updateGameMissionOneProgress();
 }
 
 function toggleGameTreasure(button){
@@ -7864,15 +9011,84 @@ function closeGameTreasure(){
   }
 }
 
-function updateGameMissionOneProgress(){
-  const form = document.querySelector('#game-mission-one .game-challenge-form');
-  if(!form) return;
-  const rows = [...form.querySelectorAll('.game-answer-row')];
-  const complete = rows.filter(row=>[...row.querySelectorAll('input')].every(input=>input.value.trim())).length;
-  const fill = $id('game-answer-progress-fill');
-  const label = $id('game-answer-progress-label');
-  if(fill) fill.style.width = `${rows.length ? complete / rows.length * 100 : 0}%`;
-  if(label) label.textContent = `${complete} / ${rows.length} kartu lengkap`;
+let gameMissionFlowerPlaceholder = null;
+let gameMissionFlowerReturnFocus = null;
+
+function openGameMissionFlower(index){
+  const flower = $id(`game-mission-flower-${index}`);
+  const modal = $id('game-mission-flower-modal');
+  const form = $id('game-mission-flower-form');
+  if(!flower || flower.disabled || !modal || !form) return;
+  const feedback = $id('game-flower-feedback');
+  const complete = $id('game-flower-complete');
+  const closeButton = modal.querySelector('.game-flower-close');
+  form.reset();
+  form.elements.flower_index.value = String(index);
+  $id('game-flower-dialog-kicker').textContent = `KUNCUP ${String(index).padStart(2,'0')} • TEMAN KELOMPOK`;
+  if(feedback){ feedback.textContent = ''; feedback.classList.add('hidden'); }
+  if(complete) complete.hidden = true;
+  if(closeButton) closeButton.hidden = false;
+  const placeholder = document.createElement('span');
+  placeholder.hidden = true;
+  placeholder.dataset.gameMissionFlowerPlaceholder = '';
+  modal.before(placeholder);
+  gameMissionFlowerPlaceholder = placeholder;
+  gameMissionFlowerReturnFocus = flower;
+  modal.hidden = false;
+  document.body.appendChild(modal);
+  document.body.classList.add('game-flower-modal-active');
+  document.addEventListener('keydown', handleGameMissionFlowerKeydown);
+  const firstInput = form.querySelector('input:not([type="hidden"])');
+  if(firstInput) firstInput.focus({preventScroll:true});
+}
+
+function handleGameMissionFlowerKeydown(event){
+  if(event.key !== 'Escape') return;
+  const complete = $id('game-flower-complete');
+  if(!complete || complete.hidden) closeGameMissionFlower();
+}
+
+function closeGameMissionFlower(restoreFocus=true){
+  const modal = $id('game-mission-flower-modal');
+  if(!modal) return;
+  modal.hidden = true;
+  if(gameMissionFlowerPlaceholder && gameMissionFlowerPlaceholder.isConnected){
+    gameMissionFlowerPlaceholder.replaceWith(modal);
+  }
+  gameMissionFlowerPlaceholder = null;
+  document.body.classList.remove('game-flower-modal-active');
+  document.removeEventListener('keydown', handleGameMissionFlowerKeydown);
+  const returnFocus = gameMissionFlowerReturnFocus;
+  gameMissionFlowerReturnFocus = null;
+  if(restoreFocus){
+    const nextFlower = document.querySelector('#game-flower-grid .game-flower-button:not(:disabled)');
+    const focusTarget = returnFocus && returnFocus.isConnected && !returnFocus.disabled
+      ? returnFocus
+      : nextFlower || $id('game-mission-one');
+    if(focusTarget) focusTarget.focus({preventScroll:true});
+  }
+}
+
+function updateGameFlowerProgress(completedCount, totalCount){
+  const count = $id('game-flower-progress-count');
+  const fill = $id('game-flower-progress-fill');
+  if(count) count.textContent = String(completedCount);
+  if(fill) fill.style.width = `${totalCount ? completedCount / totalCount * 100 : 0}%`;
+}
+
+function markGameMissionFlowers(indices){
+  const bloomed = new Set(indices.map(Number));
+  document.querySelectorAll('#game-flower-grid .game-flower-button').forEach(button=>{
+    const isBloomed = bloomed.has(Number(button.dataset.gameFlowerIndex));
+    button.classList.toggle('bloomed', isBloomed);
+    button.disabled = isBloomed;
+    button.setAttribute('aria-pressed', String(isBloomed));
+    button.setAttribute('aria-label', isBloomed
+      ? `Bunga ${button.dataset.gameFlowerIndex} sudah mekar`
+      : `Buka kuncup ${button.dataset.gameFlowerIndex} untuk berkenalan`);
+    const status = button.querySelector('.game-flower-status');
+    if(status) status.textContent = isBloomed ? 'MEKAR' : 'KUNCUP';
+  });
 }
 
 function openGameScreen(screen){
@@ -7884,6 +9100,9 @@ function openGameScreen(screen){
   const gardenStop = $id('game-map-stop-garden');
   if(screen === 'mission-two' && missionTwoStop && missionTwoStop.disabled) return;
   if(screen === 'garden' && gardenStop && gardenStop.disabled) return;
+  if(screen === 'mission-one' || screen === 'mission-two' || screen === 'garden'){
+    markGameStation(screen);
+  }
   const isMap = screen === 'map';
   mapScreen.hidden = !isMap;
   detailScreen.hidden = isMap;
@@ -7902,14 +9121,18 @@ function openGameScreen(screen){
   window.scrollTo({top:0, behavior:reducedMotion?'auto':'smooth'});
 }
 
-function startGameMissionOne(){
-  const instructions = $id('game-mission-one-instructions');
-  const challenge = $id('game-mission-one-challenge');
-  if(!instructions || !challenge) return;
-  instructions.hidden = true;
-  challenge.hidden = false;
-  const firstInput = challenge.querySelector('input');
-  if(firstInput) firstInput.focus({preventScroll:true});
+async function markGameStation(station){
+  try{
+    const { error } = await sb.rpc('game_mark_station', {
+      p_nim:String(currentUser.nim),
+      p_password:String(currentUser.password),
+      p_station:station
+    });
+    if(error) throw error;
+  }catch(error){
+    console.error('Pos permainan tidak dapat dicatat:', error);
+    toast('Pos permainan belum dapat dicatat. Progres misi tetap aman.', 'warn');
+  }
 }
 
 let gameSelfiePreviewUrl = null;
@@ -7919,18 +9142,22 @@ function previewGameSelfie(input){
   const file = input.files && input.files[0];
   const image = preview.querySelector('img');
   const name = preview.querySelector('[data-selfie-name]');
+  const placeholder = preview.querySelector('.game-selfie-placeholder');
+  if(!image || !name) return;
   if(gameSelfiePreviewUrl) URL.revokeObjectURL(gameSelfiePreviewUrl);
   gameSelfiePreviewUrl = null;
   if(!file){
       image.hidden = true;
       image.removeAttribute('src');
-      name.textContent = 'Pilih foto untuk bukti perkenalan';
+      name.textContent = 'Foto belum dipilih';
+      if(placeholder) placeholder.hidden = false;
       preview.classList.remove('has-image');
       return;
   }
   gameSelfiePreviewUrl = URL.createObjectURL(file);
   image.src = gameSelfiePreviewUrl;
   image.hidden = false;
+  if(placeholder) placeholder.hidden = true;
   name.textContent = file.name;
   preview.classList.add('has-image');
 }
@@ -7939,67 +9166,98 @@ function toggleGamePinVisibility(button){
   const input = button.closest('.game-pin-control').querySelector('input');
   const showing = input.type === 'text';
   input.type = showing ? 'password' : 'text';
-  button.textContent = showing ? 'Lihat' : 'Tutup';
+  button.classList.toggle('is-visible', !showing);
   button.setAttribute('aria-label', showing ? 'Tampilkan PIN' : 'Sembunyikan PIN');
 }
 
-async function submitGameMissionOne(event){
+async function submitGameMissionFlower(event){
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector('button[type="submit"]');
-  const feedback = form.querySelector('#game-mission-one-feedback');
-  const answers = [...form.querySelectorAll('.game-answer-row')].map(row=>({
-    name:row.querySelector('[data-game-answer="name"]').value.trim(),
-    birth_place:row.querySelector('[data-game-answer="birth_place"]').value.trim(),
-    birth_date:row.querySelector('[data-game-answer="birth_date"]').value
-  }));
+  const feedback = $id('game-flower-feedback');
+  const flowerIndex = Number(form.elements.flower_index.value);
+  const answer = {
+    flower_index:flowerIndex,
+    name:form.elements.name.value.trim(),
+    birth_place:form.elements.birth_place.value.trim(),
+    birth_date:form.elements.birth_date.value
+  };
   button.disabled = true;
-  button.textContent = 'Memeriksa...';
-  const { data, error } = await sb.rpc('game_verify_group_mission', {
-    p_nim:String(currentUser.nim),
-    p_password:String(currentUser.password),
-    p_answers:answers
-  });
-  button.disabled = false;
-  button.textContent = 'Periksa Petunjuk';
-  if(error){
-    console.error('Jawaban Misi 1 tidak dapat diverifikasi:', error);
-    feedback.textContent = 'Verifikasi belum berhasil. Coba lagi atau hubungi panitia.';
+  button.textContent = 'Memeriksa petunjuk...';
+  try{
+    const { data, error } = await sb.rpc('game_verify_group_flower', {
+      p_nim:String(currentUser.nim),
+      p_password:String(currentUser.password),
+      p_answer:answer
+    });
+    if(error) throw error;
+    if(!data || data.correct !== true){
+      feedback.textContent = 'Belum tepat. Periksa kembali tempat dan tanggal lahir temanmu.';
+      feedback.classList.remove('hidden');
+      return;
+    }
+    const total = Math.max(0, Number(data.total_count) || document.querySelectorAll('#game-flower-grid .game-flower-button').length);
+    const indices = Array.isArray(data.bloomed_indices) ? data.bloomed_indices : [flowerIndex];
+    if(!indices.includes(flowerIndex)) indices.push(flowerIndex);
+    markGameMissionFlowers(indices);
+    updateGameFlowerProgress(Math.min(total, Number(data.completed_count) || indices.length), total);
+    feedback.classList.add('hidden');
+    if(data.complete === true){
+      const formPanel = $id('game-flower-form-panel');
+      const complete = $id('game-flower-complete');
+      const closeButton = $id('game-mission-flower-modal').querySelector('.game-flower-close');
+      if(formPanel) formPanel.hidden = true;
+      if(complete) complete.hidden = false;
+      if(closeButton) closeButton.hidden = true;
+      burstConfetti();
+    }else{
+      toast('Benar! Satu bunga di ladangmu mekar.', 'good');
+      closeGameMissionFlower();
+    }
+  }catch(error){
+    console.error('Petunjuk bunga Misi 1 tidak dapat diverifikasi:', error);
+    feedback.textContent = 'Petunjuk belum dapat diperiksa. Coba lagi atau hubungi panitia.';
     feedback.classList.remove('hidden');
-    return;
+  }finally{
+    if(button.isConnected){
+      button.disabled = false;
+      button.textContent = 'Periksa & mekarkan';
+    }
   }
-  if(!data || data.complete !== true){
-    feedback.textContent = 'Nama cukup diisi. Periksa lagi tempat lahir dan tanggal lahir temanmu.';
-    feedback.classList.remove('hidden');
-    return;
-  }
-  toast('Cap benar! Misi 1 selesai dan Misi 2 terbuka.', 'good');
-  burstConfetti();
-  renderGameJourney();
+}
+
+async function finishGameMissionOne(){
+  closeGameMissionFlower(false);
+  await renderGameJourney();
+  openGameScreen('map');
 }
 
 async function submitGameCompanionProof(event){
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector('button[type="submit"]');
-  const pin = form.elements.companion_pin.value.trim();
+  const isChairmanCompanion = form.dataset.gameChairmanCompanion === 'true';
+  const pinInput = form.elements.companion_pin;
+  const pin = pinInput ? pinInput.value.trim() : '';
   const file = form.elements.selfie.files[0];
   if(!file || !/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 5*1024*1024){
     toast('Pilih swafoto PNG, JPG, atau WEBP maksimal 5 MB.', 'warn');
     return;
   }
   button.disabled = true;
-  button.textContent = 'Memeriksa PIN...';
+  button.textContent = isChairmanCompanion ? 'Mengunggah swafoto...' : 'Memeriksa PIN...';
   let uploadedPath = null;
   try{
     const identity = { p_nim:String(currentUser.nim), p_password:String(currentUser.password) };
-    const { data: pinResult, error: pinError } = await sb.rpc('game_validate_companion_pin', {
-      ...identity, p_companion_pin:pin
-    });
-    if(pinError) throw pinError;
-    if(!pinResult || pinResult.valid !== true){
-      toast('PIN companion belum benar.', 'warn');
-      return;
+    if(!isChairmanCompanion){
+      const { data: pinResult, error: pinError } = await sb.rpc('game_validate_companion_pin', {
+        ...identity, p_companion_pin:pin
+      });
+      if(pinError) throw pinError;
+      if(!pinResult || pinResult.valid !== true){
+        toast('PIN companion belum benar.', 'warn');
+        return;
+      }
     }
 
     button.textContent = 'Mengunggah swafoto...';
@@ -8012,13 +9270,22 @@ async function submitGameCompanionProof(event){
     if(uploadError) throw uploadError;
     const selfieUrl = sb.storage.from('selfies').getPublicUrl(uploadedPath).data.publicUrl;
 
-    button.textContent = 'Mengirim permintaan...';
-    const { error: requestError } = await sb.rpc('game_submit_companion_request', {
-      ...identity, p_companion_pin:pin, p_selfie_url:selfieUrl
-    });
-    if(requestError) throw requestError;
+    if(isChairmanCompanion){
+      button.textContent = 'Menuntaskan Misi 2...';
+      const { error: submitError } = await sb.rpc('game_submit_chairman_companion_selfie', {
+        ...identity, p_selfie_url:selfieUrl
+      });
+      if(submitError) throw submitError;
+      toast('Swafoto terkirim. Misi 2 selesai dan Secret Garden terbuka.', 'good');
+    }else{
+      button.textContent = 'Mengirim permintaan...';
+      const { error: requestError } = await sb.rpc('game_submit_companion_request', {
+        ...identity, p_companion_pin:pin, p_selfie_url:selfieUrl
+      });
+      if(requestError) throw requestError;
+      toast('Permintaan terkirim. Tunggu persetujuan companion-mu.', 'good');
+    }
     uploadedPath = null;
-    toast('Permintaan terkirim. Tunggu persetujuan companion-mu.', 'good');
     renderGameJourney();
   }catch(error){
     console.error('Permintaan companion tidak dapat dikirim:', error);
@@ -8028,7 +9295,10 @@ async function submitGameCompanionProof(event){
     }
     toast('Permintaan tidak dapat dikirim. Periksa izin bucket selfie dan coba lagi.', 'warn');
   }finally{
-    if(button.isConnected){ button.disabled = false; button.textContent = 'Kirim Permintaan'; }
+    if(button.isConnected){
+      button.disabled = false;
+      button.textContent = isChairmanCompanion ? 'Kirim swafoto' : 'Kirim Permintaan';
+    }
   }
 }
 
@@ -8047,108 +9317,6 @@ async function respondGameCompanionRequest(requestId, approve){
   }
   toast(approve ? 'Permintaan perkenalan disetujui.' : 'Permintaan perkenalan ditolak.', approve?'good':'info');
   renderGameJourney();
-}
-
-let gameDraft = [];
-async function loadGameEditor(){
-  editorLoaded = true;
-  const { data } = await sb.from('games').select('*').order('order_index',{ascending:true});
-  gameDraft = (data||[]).map(g=>({ id:g.id, title:g.title, link:g.link, logo:g.logo||'puzzle', status:g.status||'on' }));
-  drawGameEditor();
-}
-const GAME_LOGO_KEYS = Object.keys(GAME_ICONS);
-function updateGameAdminSummary(){
-  $id('game-admin-total').textContent = gameDraft.length;
-  $id('game-admin-active').textContent = gameDraft.filter(g=>g.status==='on' && (g.title||'').trim() && (g.link||'').trim()).length;
-  $id('game-admin-hidden').textContent = gameDraft.filter(g=>g.status!=='on').length;
-  $id('game-admin-incomplete').textContent = gameDraft.filter(g=>!(g.title||'').trim() || !(g.link||'').trim()).length;
-}
-function updateGameTitle(i,value){
-  gameDraft[i].title = value;
-  updateGameAdminSummary();
-  const preview = $id(`game-admin-preview-title-${i}`);
-  if(preview) preview.textContent = value.trim() || 'Nama Game';
-}
-function updateGameLink(i,value){
-  gameDraft[i].link = value;
-  updateGameAdminSummary();
-  const preview = $id(`game-admin-preview-link-${i}`);
-  if(preview) preview.textContent = value.trim() || 'Tautan belum diisi';
-}
-function updateGameLogo(i,value){
-  gameDraft[i].logo = value;
-  const icon = gameIconSVG(value);
-  [`game-admin-icon-${i}`,`game-admin-preview-icon-${i}`].forEach(id=>{
-    const el = $id(id);
-    if(el) el.innerHTML = icon;
-  });
-}
-function toggleGameAccess(i){
-  gameDraft[i].status = gameDraft[i].status==='on' ? 'off' : 'on';
-  drawGameEditor();
-}
-function drawGameEditor(){
-  updateGameAdminSummary();
-  $id('game-editor').innerHTML = gameDraft.map((g,i)=>{
-    const colorClass = GAME_COLOR_CLASSES[i % GAME_COLOR_CLASSES.length];
-    const active = g.status==='on';
-    const title = escHTML(g.title);
-    const link = escHTML(g.link);
-    const icon = gameIconSVG(g.logo);
-    return `<article class="game-admin-card ${colorClass}">
-      <div class="game-admin-card-head">
-        <span class="game-admin-card-icon" id="game-admin-icon-${i}">${icon}</span>
-        <div class="game-admin-title-wrap">
-          <small class="game-admin-order">GAME ${String(i+1).padStart(2,'0')} • ${active?'AKTIF':'NONAKTIF'}</small>
-          <input class="game-admin-title-input" type="text" value="${title}" placeholder="Nama Game" aria-label="Nama Game ${i+1}" oninput="updateGameTitle(${i},this.value)">
-        </div>
-        <div class="game-admin-actions">
-          <button type="button" class="btn-mini" aria-label="Pindahkan Game ke atas" title="Pindah ke atas" ${i===0?'disabled':''} onclick="moveGame(${i},-1)">↑</button>
-          <button type="button" class="btn-mini" aria-label="Pindahkan Game ke bawah" title="Pindah ke bawah" ${i===gameDraft.length-1?'disabled':''} onclick="moveGame(${i},1)">↓</button>
-          <button type="button" class="btn-mini watermelon" aria-label="Hapus Game" title="Hapus Game" onclick="delGame(${i})">×</button>
-        </div>
-      </div>
-      <div class="game-admin-fields">
-        <div class="game-admin-field"><label for="game-link-${i}">TAUTAN GAME</label><input id="game-link-${i}" type="text" value="${link}" placeholder="https://..." oninput="updateGameLink(${i},this.value)"></div>
-        <div class="game-admin-field"><label for="game-logo-${i}">IKON KARTU</label><select id="game-logo-${i}" onchange="updateGameLogo(${i},this.value)">${GAME_LOGO_KEYS.map(k=>`<option value="${k}"${k===g.logo?' selected':''}>${GAME_ICON_LABELS[k] || k}</option>`).join('')}</select></div>
-      </div>
-      <div class="game-admin-tools">
-        <button type="button" class="game-admin-access${active?'':' off'}" aria-pressed="${active}" onclick="toggleGameAccess(${i})">${active?'Akses peserta: Aktif':'Akses peserta: Nonaktif'}</button>
-      </div>
-      <div class="game-admin-preview">
-        <span class="game-admin-preview-icon" id="game-admin-preview-icon-${i}">${icon}</span>
-        <span class="game-admin-preview-copy"><small>PRATINJAU KARTU PESERTA • ${String(i+1).padStart(2,'0')}</small><b id="game-admin-preview-title-${i}">${title || 'Nama Game'}</b><span id="game-admin-preview-link-${i}">${link || 'Tautan belum diisi'}</span></span>
-        <span class="game-admin-preview-state${active?'':' off'}">${active?'SIAP TAMPIL':'DISEMBUNYIKAN'}</span>
-      </div>
-    </article>`;
-  }).join('') || '<div class="game-admin-empty"><span>🎲</span><b>Studio Game masih kosong</b><p>Tambahkan Game pertama, pilih ikon, lalu aktifkan saat siap ditampilkan ke peserta.</p><button type="button" onclick="addGame()">+ Tambah Game Pertama</button></div>';
-}
-function addGame(){
-  gameDraft.push({ id:null, title:'', link:'', logo:'puzzle', status:'on' });
-  drawGameEditor();
-  const input = $id(`game-editor`).querySelector('.game-admin-card:last-child .game-admin-title-input');
-  if(input) input.focus();
-}
-function moveGame(i,d){ const j=i+d; if(j<0||j>=gameDraft.length) return; [gameDraft[i],gameDraft[j]]=[gameDraft[j],gameDraft[i]]; drawGameEditor(); }
-function delGame(i){
-  if(!confirm('Hapus Game ini?')) return;
-  const g = gameDraft[i];
-  if(g.id) sb.from('games').delete().eq('id', g.id).then(()=>{});
-  gameDraft.splice(i,1); drawGameEditor();
-}
-async function saveGames(){
-  const btn = $id('game-save-btn'); btn.disabled = true; btn.textContent = 'Menyimpan...';
-  try{
-    for(let i=0;i<gameDraft.length;i++){
-      const g = gameDraft[i];
-      if(!g.title.trim() || !g.link.trim()) continue;
-      const payload = { title:g.title.trim(), link:g.link.trim(), logo:g.logo, status:g.status, order_index:i };
-      if(g.id){ await sb.from('games').update(payload).eq('id', g.id); }
-      else{ const { data } = await sb.from('games').insert(payload).select().maybeSingle(); if(data) g.id = data.id; }
-    }
-    toast('Game berhasil disimpan!', 'good');
-  }catch(e){ console.error(e); toast('Game tidak dapat disimpan.', 'warn'); }
-  finally{ btn.disabled = false; btn.textContent = 'Simpan Perubahan'; }
 }
 
 /* ========== (5)+(6) KOMENTAR NEMPEL + HELLO FROM US ========== */
@@ -8567,6 +9735,93 @@ function gameAdminIdentity(){
   };
 }
 
+let gameProgressStations = [];
+let gameProgressSelectedStation = 'start';
+
+async function renderGameProgress(button){
+  const map = $id('game-progress-map');
+  const detail = $id('game-progress-detail');
+  if(!map || !detail) return;
+  button = button || $id('game-progress-refresh');
+  if(button){
+    button.disabled = true;
+    button.textContent = 'Memuat...';
+  }
+  map.innerHTML = '<div class="live-empty">Memuat peta progres...</div>';
+  try{
+    const { data, error } = await sb.rpc('game_admin_get_progress', gameAdminIdentity());
+    if(error) throw error;
+    const stations = data && Array.isArray(data.stations) ? data.stations : [];
+    if(stations.length !== 4) throw new Error('Data pos permainan tidak lengkap.');
+    gameProgressStations = stations;
+    const activeCount = Math.max(0, Number(data.active_count) || 0);
+    const absentCount = Math.max(0, Number(data.absent_count) || 0);
+    $id('game-progress-active').textContent = String(activeCount);
+    $id('game-progress-absent').textContent = String(absentCount);
+    drawGameProgressMap();
+    drawGameProgressDetail(gameProgressSelectedStation);
+  }catch(error){
+    console.error('Progres permainan peserta tidak dapat dimuat:', error);
+    map.innerHTML = '<div class="game-progress-empty">Progres permainan belum dapat dimuat. Pastikan blooms_game_migration.sql terbaru sudah dijalankan.</div>';
+    detail.textContent = 'Coba perbarui lagi setelah koneksi atau migrasi tersedia.';
+  }finally{
+    if(button){
+      button.disabled = false;
+      button.textContent = '↻ Perbarui';
+    }
+  }
+}
+
+function drawGameProgressMap(){
+  const map = $id('game-progress-map');
+  if(!map) return;
+  const styleByKey = {
+    start:{className:'start', eyebrow:'AWAL PERJALANAN', label:'START'},
+    'mission-one':{className:'one', eyebrow:'POS 01', label:'MISI 1'},
+    'mission-two':{className:'two', eyebrow:'POS 02', label:'MISI 2'},
+    garden:{className:'garden', eyebrow:'TUJUAN AKHIR', label:'SECRET GARDEN'}
+  };
+  map.innerHTML = `<svg class="game-progress-route" viewBox="0 0 700 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M175 58 C290 58 410 58 525 58 C570 58 570 182 525 182 C410 182 290 182 175 182"/>
+      <path d="M175 58 C290 58 410 58 525 58 C570 58 570 182 525 182 C410 182 290 182 175 182"/>
+    </svg>${gameProgressStations.map(station=>{
+      const style = styleByKey[station.key];
+      if(!style) return '';
+      const count = Math.max(0, Number(station.count) || 0);
+      return `<button type="button" class="game-progress-stop game-progress-stop-${style.className}" data-progress-station="${escHTML(station.key)}" aria-pressed="${station.key === gameProgressSelectedStation}" aria-controls="game-progress-detail" onclick="selectGameProgressStation('${escHTML(station.key)}')">
+        <span class="game-progress-stop-count">${count}</span>
+        <span class="game-progress-stop-copy"><small>${style.eyebrow}</small><b>${style.label}</b><span>${count} peserta masih di sini</span></span>
+      </button>`;
+    }).join('')}`;
+}
+
+function selectGameProgressStation(stationKey){
+  if(!gameProgressStations.some(item=>item.key === stationKey)) return;
+  gameProgressSelectedStation = stationKey;
+  document.querySelectorAll('#game-progress-map [data-progress-station]').forEach(button=>{
+    button.setAttribute('aria-pressed', String(button.dataset.progressStation === stationKey));
+  });
+  drawGameProgressDetail(stationKey);
+}
+
+function drawGameProgressDetail(stationKey){
+  const detail = $id('game-progress-detail');
+  if(!detail) return;
+  const station = gameProgressStations.find(item=>item.key === stationKey);
+  if(!station) return;
+  const labels = {
+    start:'START',
+    'mission-one':'MISI 1',
+    'mission-two':'MISI 2',
+    garden:'SECRET GARDEN'
+  };
+  const participants = Array.isArray(station.participants) ? station.participants : [];
+  detail.innerHTML = `<div class="game-progress-detail-head"><b>${labels[stationKey]}</b><span>${participants.length} peserta</span></div>
+    ${participants.length
+      ? `<div class="game-progress-participant-list">${participants.map(person=>`<div class="game-progress-participant"><b>${escHTML(person.name || 'Peserta')}</b><span>${escHTML(person.group || 'Tanpa kelompok')} • ${escHTML(person.nim || '')}</span></div>`).join('')}</div>`
+      : '<div class="game-progress-empty">Tidak ada peserta yang tertinggal di pos ini.</div>'}`;
+}
+
 async function renderGameRosterAdmin(){
   const status = $id('game-roster-status');
   if(!status) return;
@@ -8626,23 +9881,25 @@ function drawGameRosterTable(){
     return haystack.includes(query);
   });
   $id('game-roster-count').textContent = `${visible.length} dari ${gameRosterParticipants.length} peserta`;
-  $id('game-companion-options').innerHTML = gameRosterParticipants.map(person=>
+  $id('game-companion-options').innerHTML = gameRosterParticipants.filter(person=>person.is_absent !== true).map(person=>
     `<option value="${escHTML(person.nim)}" label="${escHTML(`${person.name || ''} • Kelompok ${person.group || '—'}`)}"></option>`
   ).join('');
   $id('game-roster-empty').classList.toggle('hidden', visible.length > 0);
   body.innerHTML = visible.map(person=>{
+    const absent = person.is_absent === true;
     const divisionOptions = gameRosterZones.map(zone=>
       `<option value="${escHTML(zone.division_name)}" ${person.division_name === zone.division_name ? 'selected' : ''}>${escHTML(zone.division_name)}</option>`
     ).join('');
-    return `<tr data-participant-nim="${escHTML(person.nim)}">
+    return `<tr data-participant-nim="${escHTML(person.nim)}" class="${absent?'game-roster-absent':''}">
       <td class="game-roster-name"><b>${escHTML(person.name || '—')}</b><small>NIM ${escHTML(person.nim)}</small></td>
       <td>${escHTML(person.group || 'Belum dikelompokkan')}</td>
       <td><input type="text" data-game-field="birth_place" value="${escHTML(person.birth_place || '')}" maxlength="120" placeholder="Tempat lahir" aria-label="Tempat lahir ${escHTML(person.name)}"></td>
       <td><input type="date" data-game-field="birth_date" value="${escHTML(person.birth_date || '')}" aria-label="Tanggal lahir ${escHTML(person.name)}"></td>
-      <td><input type="text" data-game-field="companion_nim" list="game-companion-options" value="${escHTML(person.companion_nim || '')}" placeholder="NIM companion" aria-label="NIM companion ${escHTML(person.name)}"></td>
+      <td><input type="text" data-game-field="companion_nim" list="game-companion-options" value="${escHTML(absent?'':person.companion_nim || '')}" placeholder="${absent?'Dikecualikan':'NIM companion'}" ${absent?'disabled':''} aria-label="NIM companion ${escHTML(person.name)}"></td>
       <td><input type="text" data-game-field="participant_pin" value="${escHTML(person.participant_pin || '')}" maxlength="40" autocomplete="off" placeholder="PIN peserta" aria-label="PIN peserta ${escHTML(person.name)}"></td>
       <td><select data-game-field="division_name" onchange="updateGameRosterZone(this)" aria-label="Divisi ${escHTML(person.name)}"><option value="">Pilih divisi</option>${divisionOptions}</select></td>
       <td><small class="game-roster-zone">${escHTML(person.garden_zone || 'Belum dipetakan')}</small></td>
+      <td><div class="game-roster-attendance"><span class="game-roster-attendance-badge">${absent?'TIDAK HADIR HARI H':'AKTIF'}</span><button class="game-roster-attendance-toggle${absent?' is-absent':''}" type="button" aria-pressed="${absent}" onclick="toggleGameParticipantAbsence(this)">${absent?'Aktifkan kembali':'Tandai tidak hadir'}</button></div></td>
       <td><button class="game-roster-save" type="button" onclick="saveGameRosterProfile(this)">Simpan</button></td>
     </tr>`;
   }).join('');
@@ -8674,7 +9931,9 @@ async function saveGameRosterProfile(button){
         birth_place:profile.p_birth_place,
         birth_date:profile.p_birth_date,
         companion_nim:profile.p_companion_nim,
-        companion_name:(gameRosterParticipants.find(item=>String(item.nim) === profile.p_companion_nim) || {}).name || '',
+        companion_name:profile.p_companion_nim === GAME_CHAIRMAN_NIM
+          ? 'Desta Bagaskara (Ketua Umum)'
+          : (gameRosterParticipants.find(item=>String(item.nim) === profile.p_companion_nim) || {}).name || '',
         participant_pin:profile.p_participant_pin,
         division_name:profile.p_division_name,
         garden_zone:gameFlowerForDivision(profile.p_division_name)
@@ -8693,17 +9952,81 @@ async function saveGameRosterProfile(button){
   }
 }
 
+async function toggleGameParticipantAbsence(button){
+  const row = button.closest('tr');
+  if(!row) return;
+  const participantNim = String(row.dataset.participantNim || '');
+  const person = gameRosterParticipants.find(item=>String(item.nim) === participantNim);
+  if(!person) return;
+  const isAbsent = person.is_absent !== true;
+  const label = button.textContent;
+  if(!confirm(isAbsent
+    ? `Tandai ${person.name || participantNim} tidak hadir di hari H? Companion peserta ini akan dikosongkan.`
+    : `Aktifkan kembali ${person.name || participantNim} untuk permainan? Companion baru bisa diacak setelah status ini diubah.`)) return;
+
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+  try{
+    const { error } = await sb.rpc('game_admin_set_absence', {
+      ...gameAdminIdentity(),
+      p_participant_nim:participantNim,
+      p_is_absent:isAbsent
+    });
+    if(error) throw error;
+
+    person.is_absent = isAbsent;
+    if(isAbsent){
+      person.companion_nim = '';
+      person.companion_name = '';
+      for(const other of gameRosterParticipants){
+        if(String(other.companion_nim) === participantNim){
+          other.companion_nim = '';
+          other.companion_name = '';
+          const otherRow = [...document.querySelectorAll('#game-roster-tbody tr')]
+            .find(item=>item.dataset.participantNim === String(other.nim));
+          const otherInput = otherRow && otherRow.querySelector('[data-game-field="companion_nim"]');
+          if(otherInput) otherInput.value = '';
+        }
+      }
+      const companionInput = row.querySelector('[data-game-field="companion_nim"]');
+      if(companionInput) companionInput.value = '';
+    }
+
+    const companionInput = row.querySelector('[data-game-field="companion_nim"]');
+    if(companionInput){
+      companionInput.disabled = isAbsent;
+      companionInput.placeholder = isAbsent ? 'Dikecualikan' : 'NIM companion';
+    }
+    row.classList.toggle('game-roster-absent', isAbsent);
+    const badge = row.querySelector('.game-roster-attendance-badge');
+    if(badge) badge.textContent = isAbsent ? 'TIDAK HADIR HARI H' : 'AKTIF';
+    button.classList.toggle('is-absent', isAbsent);
+    button.setAttribute('aria-pressed', String(isAbsent));
+    button.textContent = isAbsent ? 'Aktifkan kembali' : 'Tandai tidak hadir';
+    toast(isAbsent
+      ? 'Peserta ditandai tidak hadir dan dikecualikan dari Companion. Acak ulang Companion untuk membagi peserta lainnya.'
+      : 'Peserta diaktifkan kembali. Acak ulang Companion untuk membuat pasangan baru.', 'good');
+  }catch(error){
+    console.error(`Status kehadiran game peserta ${participantNim} tidak dapat diperbarui:`, error);
+    button.textContent = label;
+    toast(error.message || 'Status kehadiran tidak dapat disimpan. Coba lagi.', 'warn');
+  }finally{
+    button.disabled = false;
+  }
+}
+
 async function randomizeGameCompanions(button){
   if(!gameRosterParticipants.length){
     toast('Data peserta belum tersedia untuk diacak.', 'warn');
     return;
   }
-  if(gameRosterParticipants.length < 2 || gameRosterParticipants.length % 2 !== 0){
-    toast('Jumlah peserta harus genap dan minimal dua orang untuk membuat pasangan.', 'warn');
+  const activeParticipants = gameRosterParticipants.filter(person=>person.is_absent !== true);
+  if(!activeParticipants.length){
+    toast('Semua peserta ditandai tidak hadir. Tidak ada Companion yang perlu diacak.', 'warn');
     return;
   }
   const groupCounts = new Map();
-  for(const person of gameRosterParticipants){
+  for(const person of activeParticipants){
     const group = String(person.group || '').trim();
     if(!group){
       toast(`Kelompok peserta ${person.name || person.nim} belum diisi. Lengkapi kelompok sebelum mengacak Companion.`, 'warn');
@@ -8711,40 +10034,79 @@ async function randomizeGameCompanions(button){
     }
     groupCounts.set(group, (groupCounts.get(group) || 0) + 1);
   }
-  if(Math.max(...groupCounts.values()) > gameRosterParticipants.length / 2){
-    toast('Jumlah peserta di satu kelompok terlalu banyak untuk dipasangkan semuanya dengan kelompok berbeda.', 'warn');
+  const pairParticipantCount = activeParticipants.length - activeParticipants.length % 2;
+  const largestPairGroup = Math.max(...groupCounts.values()) - (activeParticipants.length % 2);
+  if(largestPairGroup > pairParticipantCount / 2){
+    toast('Jumlah peserta di satu kelompok terlalu banyak untuk dipasangkan dari kelompok berbeda. Periksa pembagian kelompok.', 'warn');
     return;
   }
-  if(!confirm(`Acak ulang Companion untuk semua ${gameRosterParticipants.length} peserta? Pasangan yang sudah ada akan diganti, dan setiap pasangan saling menunjuk dari kelompok berbeda. Jika Misi 2 sudah mulai diproses, reset progres game terlebih dahulu.`)) return;
+  const absentCount = gameRosterParticipants.length - activeParticipants.length;
+  const chairmanFallback = activeParticipants.length % 2
+    ? ' Satu peserta tersisa akan mendapat Companion khusus Desta Bagaskara (NIM 12030124120055) dan menyelesaikan Misi 2 dengan swafoto saja.'
+    : '';
+  if(!confirm(`Acak ulang Companion untuk ${activeParticipants.length} peserta aktif? ${absentCount} peserta tidak hadir akan dikecualikan. Pasangan dibuat timbal balik dari kelompok berbeda.${chairmanFallback} Jika permintaan Misi 2 sudah pernah diproses, reset progres game terlebih dahulu.`)) return;
 
   button.disabled = true;
   button.textContent = 'Mengacak...';
   try{
     const { data, error } = await sb.rpc('game_admin_randomize_companions', gameAdminIdentity());
     if(error) throw error;
-    if(!data || !Array.isArray(data.assignments) || data.assignments.length !== gameRosterParticipants.length){
+    if(!data || Number(data.participant_count) !== activeParticipants.length
+      || !Array.isArray(data.assignments) || data.assignments.length !== activeParticipants.length){
       throw new Error('Daftar pasangan yang diterima tidak lengkap. Muat ulang data peserta sebelum melanjutkan.');
     }
     const companionByNim = new Map(data.assignments.map(pair=>[
       String(pair.participant_nim),
       String(pair.companion_nim)
     ]));
+    if(companionByNim.size !== activeParticipants.length){
+      throw new Error('Daftar pasangan memuat peserta ganda atau tidak lengkap. Muat ulang data peserta sebelum melanjutkan.');
+    }
     const personByNim = new Map(gameRosterParticipants.map(person=>[String(person.nim), person]));
-    for(const person of gameRosterParticipants){
+    const activeNims = new Set(activeParticipants.map(person=>String(person.nim)));
+    let chairmanAssignments = 0;
+    for(const person of activeParticipants){
       const nim = String(person.nim);
       const companionNim = companionByNim.get(nim);
-      if(!companionNim || !personByNim.has(companionNim)){
+      if(!companionNim){
         throw new Error('Data pasangan yang diterima tidak valid. Muat ulang data peserta sebelum melanjutkan.');
       }
+      if(companionNim === GAME_CHAIRMAN_NIM){
+        chairmanAssignments++;
+        if(activeParticipants.length % 2 !== 1) throw new Error('Companion khusus Desta diterima tanpa peserta berjumlah ganjil.');
+        continue;
+      }
+      const partner = personByNim.get(companionNim);
+      if(!partner || !activeNims.has(companionNim) || companionByNim.get(companionNim) !== nim
+        || String(partner.group || '').trim() === String(person.group || '').trim()){
+        throw new Error('Pasangan yang diterima tidak timbal balik atau berasal dari kelompok yang sama.');
+      }
+    }
+    if(chairmanAssignments !== Number(data.unpaired_count || 0)
+      || chairmanAssignments > 1
+      || chairmanAssignments !== activeParticipants.length % 2){
+      throw new Error('Penetapan Companion khusus Desta tidak sesuai jumlah peserta tersisa.');
+    }
+    for(const person of gameRosterParticipants){
+      const nim = String(person.nim);
+      const companionNim = companionByNim.get(nim) || '';
+      if(person.is_absent === true && companionNim){
+        throw new Error('Peserta tidak hadir masih tercantum dalam hasil pengacakan.');
+      }
       person.companion_nim = companionNim;
-      person.companion_name = personByNim.get(companionNim).name || '';
+      person.companion_name = companionNim === GAME_CHAIRMAN_NIM
+        ? 'Desta Bagaskara (Ketua Umum)'
+        : (personByNim.get(companionNim) || {}).name || '';
     }
     document.querySelectorAll('#game-roster-tbody tr').forEach(row=>{
       const input = row.querySelector('[data-game-field="companion_nim"]');
-      const companionNim = companionByNim.get(String(row.dataset.participantNim));
-      if(input && companionNim) input.value = companionNim;
+      const companionNim = companionByNim.get(String(row.dataset.participantNim)) || '';
+      if(input) input.value = companionNim;
     });
-    toast(`Companion berhasil diacak dan disimpan untuk ${gameRosterParticipants.length} peserta.`, 'good');
+    const fallbackNote = chairmanAssignments
+      ? ' Satu peserta mendapat Companion khusus Desta.'
+      : '';
+    toast(`Companion berhasil diacak untuk ${activeParticipants.length} peserta aktif. ${absentCount} peserta tidak hadir dikecualikan.${fallbackNote}`, 'good');
   }catch(error){
     console.error('Companion peserta tidak dapat diacak:', error);
     toast(error.message || 'Companion tidak dapat diacak. Coba lagi.', 'warn');
