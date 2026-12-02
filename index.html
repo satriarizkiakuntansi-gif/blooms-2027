@@ -1347,10 +1347,11 @@ tr:hover td{background:#FBFCF4;}
 .c-event-day .event-day-card:hover::after{transform:translate(2px,-2px);}
 .c-event-day .event-checkin{background:radial-gradient(circle at 100% 0%,#39B978,transparent 52%),linear-gradient(145deg,#087C45,#064D32);}
 .c-event-day .event-photobooth{background:radial-gradient(circle at 100% 0%,#FF9B80,transparent 52%),linear-gradient(145deg,#D9435D,#8B2346);}
-.c-event-day .event-consumption{grid-column:1/-1; min-height:145px; flex-direction:row; align-items:center; background:radial-gradient(circle at 100% 0%,#F5D86F,transparent 52%),linear-gradient(145deg,#397347,#174B35);}
+.c-event-day .c-menu .event-consumption{grid-column:1/-1; min-height:145px; flex-direction:row; align-items:center; text-align:left; background:radial-gradient(circle at 100% 0%,#F5D86F,transparent 52%),linear-gradient(145deg,#397347,#174B35);}
 .c-event-day .event-day-card .event-day-icon{display:grid; width:62px; height:62px; flex:none; place-items:center; border:1px solid rgba(255,255,255,.42); border-radius:20px; background:rgba(255,255,255,.16); box-shadow:0 12px 20px -14px rgba(0,0,0,.5);}
 .c-event-day .event-day-icon svg{width:32px; height:32px; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
-.c-event-day .event-day-copy{position:relative; z-index:1; display:block; min-height:0; max-width:100%; padding-right:22px; color:#fff; text-align:left;}
+.c-event-day .event-day-copy{position:relative; z-index:1; display:block; width:100%; min-height:0; max-width:100%; padding-right:22px; color:#fff; text-align:left;}
+.c-event-day .c-menu .event-consumption .event-day-copy{width:auto; min-width:0; flex:1;}
 .c-event-day .c-menu .event-day-copy{min-height:0; text-align:left;}
 .c-event-day .event-day-copy small{display:inline-flex; margin-bottom:7px; padding:5px 9px; border:1px solid rgba(255,255,255,.34); border-radius:100px; background:rgba(0,0,0,.14); color:#fff4c2; font-size:9px; font-weight:900; letter-spacing:.1em;}
 .c-event-day .event-day-copy b{display:block; font-size:19px; font-weight:900; line-height:1.15;}
@@ -1708,6 +1709,12 @@ label.btn-mini{display:inline-block; cursor:pointer;}
 .games-count{display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:6px 11px; border:1px solid rgba(255,255,255,.24); border-radius:13px; background:rgba(255,255,255,.12);}
 .games-count b{font-family:'Fraunces',serif; font-size:22px; line-height:1;}
 .games-count span{font-size:8px; font-weight:900; line-height:1.1; letter-spacing:.08em;}
+.games-page-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 20px 11px;}
+.games-page-kicker{display:inline-flex; align-items:center; gap:7px; color:#537052; font-size:8px; font-weight:900; letter-spacing:.13em;}
+.games-page-kicker svg{width:17px; height:17px; fill:#E2B94F; stroke:#B48C2D; stroke-width:1.1; stroke-linejoin:round;}
+.games-page-bar .games-count{margin:0; padding:5px 9px; border-color:#E4E9DD; background:#fff; color:var(--green-dk); box-shadow:0 4px 12px rgba(30,65,35,.06);}
+.games-page-bar .games-count b{font-size:17px;}
+.games-page-bar .games-count span{font-size:6px;}
 .games-art{position:absolute; top:34px; right:14px; width:132px; height:136px; z-index:1;}
 .games-art-pad{position:absolute; top:16px; right:10px; width:94px; height:94px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55); border-radius:28px; background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.1)); box-shadow:0 15px 28px -14px rgba(0,0,0,.5); font-size:54px; transform:rotate(8deg);}
 .games-art-spark{position:absolute; top:0; left:8px; color:var(--yellow); font-size:27px;}
@@ -1737,6 +1744,13 @@ label.btn-mini{display:inline-block; cursor:pointer;}
 .games-note b{color:#7A5410; font-size:12px; font-weight:900;}
 .games-note p{margin-top:2px; color:#7A5410; font-size:11px; font-weight:600; line-height:1.4;}
 .game-quest-wrap{margin:18px 20px 0;}
+.game-map-screen,.game-detail-screen{display:flex; flex-direction:column; gap:13px;}
+.game-map-screen[hidden],.game-detail-screen[hidden],#game-adventure-hero[hidden],#game-mission-one-challenge[hidden],[data-game-detail][hidden]{display:none !important;}
+.game-detail-toolbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 2px 0;}
+.game-detail-back{display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid #DDE8D9; border-radius:12px; background:#fff; color:#426B48; font-size:10px; font-weight:900; box-shadow:0 4px 12px rgba(34,75,40,.06);}
+.game-detail-back span{font-size:16px; line-height:1;}
+.game-detail-toolbar>span{color:#A1793D; font-size:8px; font-weight:900; letter-spacing:.12em;}
+.game-detail-screen [data-game-detail]:not([hidden]){animation:pageIn .32s ease both;}
 .game-quest-card{position:relative; overflow:hidden; padding:19px; border:1px solid #DDE9D8; border-radius:26px; background:radial-gradient(circle at 100% 0%,rgba(250,222,115,.35),transparent 35%),linear-gradient(145deg,#fff,#F5F9EA); box-shadow:var(--shadow);}
 .game-quest-heading{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
 .game-quest-heading small{display:block; color:var(--watermelon); font-size:9px; font-weight:900; letter-spacing:.14em;}
@@ -1790,6 +1804,503 @@ label.btn-mini{display:inline-block; cursor:pointer;}
 .game-garden-invitation small{color:#8B6B19; font-size:9px; font-weight:900; letter-spacing:.15em;}
 .game-garden-invitation h3{margin-top:5px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:27px; font-weight:800;}
 .game-garden-invitation p{margin-top:5px; color:var(--ink-soft); font-size:11px; font-weight:700;}
+.game-adventure{display:flex; flex-direction:column; gap:13px;}
+.game-adventure-hero{position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) 135px; min-height:270px; overflow:hidden; padding:24px 23px 20px; border:1px solid rgba(255,255,255,.55); border-radius:27px; color:#fff; background:radial-gradient(circle at 91% 18%,rgba(247,120,139,.56),transparent 30%),radial-gradient(circle at 70% 105%,rgba(250,222,115,.24),transparent 40%),linear-gradient(135deg,#074D32,#063D2C 58%,#183A30); box-shadow:0 18px 34px -19px rgba(0,49,29,.78);}
+.game-adventure-hero::before,.game-adventure-hero::after{position:absolute; z-index:-1; border:1px solid rgba(255,255,255,.12); border-radius:50%; content:''; pointer-events:none;}
+.game-adventure-hero::before{width:280px; height:280px; right:-130px; top:-164px; box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 53px rgba(255,255,255,.025);}
+.game-adventure-hero::after{width:120px; height:120px; left:37%; bottom:-89px; background:rgba(255,255,255,.04);}
+.game-adventure-copy{position:relative; z-index:2; min-width:0;}
+.game-adventure-kicker{display:inline-flex; align-items:center; gap:7px; color:#FFE79A; font-size:8px; font-weight:900; letter-spacing:.14em;}
+.game-adventure-kicker i{width:7px; height:7px; border-radius:50%; background:#A8E8B4; box-shadow:0 0 0 4px rgba(168,232,180,.14); animation:gameGlow 1.8s ease-in-out infinite;}
+.game-adventure-copy h3{margin-top:13px; font-family:'Fraunces',serif; font-size:28px; font-weight:800; line-height:.98; letter-spacing:-.02em;}
+.game-adventure-copy h3 span{color:#F8D56E;}
+.game-adventure-copy>p{max-width:245px; margin-top:8px; color:rgba(255,255,255,.78); font-size:11px; font-weight:700; line-height:1.45;}
+.game-adventure-meta{display:flex; align-items:center; justify-content:space-between; max-width:225px; margin-top:16px; color:rgba(255,255,255,.7); font-size:8px; font-weight:900; letter-spacing:.09em;}
+.game-adventure-meta b{color:#fff; font-family:'Fraunces',serif; font-size:15px; letter-spacing:0;}
+.game-adventure-track{max-width:225px; height:6px; overflow:hidden; margin-top:6px; border-radius:100px; background:rgba(255,255,255,.19);}
+.game-adventure-track span{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#F9D56E,#F7788B); transition:width .7s cubic-bezier(.2,.8,.2,1);}
+.game-adventure-continue{display:inline-flex; align-items:center; gap:14px; margin-top:14px; padding:9px 13px; border:1px solid rgba(255,255,255,.7); border-radius:12px; background:#FFF5D1; color:#25442F; font-size:10px; font-weight:900; box-shadow:0 8px 18px -12px #001D12; transition:transform .2s ease, box-shadow .2s ease;}
+.game-adventure-continue:hover{transform:translateY(-2px); box-shadow:0 10px 20px -10px #001D12;}
+.game-adventure-continue span{font-size:15px; transition:transform .2s ease;}
+.game-adventure-continue:hover span{transform:translateX(3px);}
+.game-adventure-art{position:absolute; right:22px; top:39px; width:124px; height:155px; display:grid; place-items:center; animation:gameFloat 4s ease-in-out infinite;}
+.game-adventure-art svg{position:relative; z-index:1; width:112px; height:140px; overflow:visible; filter:drop-shadow(0 13px 10px rgba(0,0,0,.2));}
+.adventure-stem,.adventure-leaf{fill:none; stroke:#B1E4A5; stroke-width:4; stroke-linecap:round; stroke-linejoin:round;}
+.adventure-flower{fill:#F7788B; stroke:#FFD4D2; stroke-width:1.4; transform-origin:60px 60px; animation:gameBloom 5s ease-in-out infinite;}
+.game-adventure-hero.progress-1 .adventure-flower{fill:#F3D36B; stroke:#FFF0B7;}
+.game-adventure-hero.progress-2 .adventure-flower{fill:#A6D88E; stroke:#E4F6D6;}
+.adventure-center{fill:#F9D56E; stroke:#FFF4C7; stroke-width:2;}
+.adventure-spark{fill:none; stroke:#FFE79A; stroke-width:2.4; stroke-linecap:round; animation:gameSparkle 2s ease-in-out infinite;}
+.game-adventure-orbit{position:absolute; border:1px solid rgba(255,255,255,.22); border-radius:50%; animation:gameOrbit 15s linear infinite;}
+.game-adventure-orbit.orbit-one{inset:5px 0; transform:rotate(22deg) scaleX(.55);}
+.game-adventure-orbit.orbit-two{inset:16px -6px; transform:rotate(-30deg) scaleX(.6); animation-direction:reverse;}
+.game-adventure-orbit-label{position:absolute; right:18px; bottom:17px; color:rgba(255,255,255,.52); font-size:7px; font-weight:900; letter-spacing:.17em; line-height:1.5; text-align:right;}
+.game-map-section{padding:16px; border:1px solid #E5EBDD; border-radius:21px; background:linear-gradient(145deg,#fff,#FCFDF9); box-shadow:0 9px 22px -18px rgba(0,62,34,.5);}
+.game-map-heading{display:flex; align-items:center; justify-content:space-between; margin-bottom:13px;}
+.game-map-heading small,.game-inbox-heading small{color:#A86B2D; font-size:8px; font-weight:900; letter-spacing:.13em;}
+.game-map-heading h4,.game-inbox-heading h4{margin-top:2px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:18px; font-weight:800;}
+.game-refresh-button{width:32px; height:32px; border:1px solid #E3EADD; border-radius:11px; background:#F9FBF4; color:var(--green); font-size:20px; line-height:1; transition:transform .35s ease, background .2s ease;}
+.game-refresh-button:hover{transform:rotate(90deg); background:#EAF4E7;}
+.game-adventure-map{display:grid; grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr); align-items:center;}
+.game-map-node{position:relative; z-index:1; display:flex; min-width:0; align-items:center; gap:9px; padding:10px 8px; border:1px solid #E5EBDD; border-radius:15px; background:#fff; text-align:left; transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;}
+.game-map-node:not(:disabled){cursor:pointer;}
+.game-map-node:not(:disabled):hover{transform:translateY(-2px); border-color:#AFCDAF; box-shadow:0 8px 15px -12px rgba(0,75,37,.55);}
+.game-map-node.active{border-color:#E7C971; background:#FFF9E8;}
+.game-map-node.done{border-color:#CBE2CC; background:#F1F8F0;}
+.game-map-node.locked{background:#F6F7F2; opacity:.72;}
+.game-map-marker{display:grid; width:34px; height:34px; flex:none; place-items:center; border-radius:12px; background:#E8F1E5; color:var(--green); font-size:11px; font-weight:900;}
+.game-map-node.active .game-map-marker{background:#F2D575; color:#684D0E; box-shadow:0 0 0 4px rgba(242,213,117,.2); animation:gameMarkerPulse 2.2s ease-in-out infinite;}
+.game-map-node.done .game-map-marker{background:#137246; color:white;}
+.game-map-marker svg,.game-mission-emblem svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+.game-map-node-copy{display:block; min-width:0;}
+.game-map-node-copy small,.game-map-node-copy b,.game-map-node-copy em{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.game-map-node-copy small{color:#899588; font-size:8px; font-weight:900; letter-spacing:.08em;}
+.game-map-node-copy b{margin-top:2px; color:var(--green-dk); font-size:10px; font-weight:900;}
+.game-map-node-copy em{margin-top:2px; color:#7E8C7F; font-size:9px; font-style:normal; font-weight:800;}
+.game-map-bridge{position:relative; height:2px; background:#DDE5D9;}
+.game-map-bridge i{position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,#82BF7B,#E8C75C); transition:width .6s ease;}
+.game-map-bridge.open i{width:100%;}
+.game-map-caption{display:flex; align-items:center; gap:7px; margin-top:11px; color:#728072; font-size:10px; font-weight:700;}
+.game-map-caption-dot{width:6px; height:6px; flex:none; border-radius:50%; background:#E1A855; box-shadow:0 0 0 3px #FFF3D5;}
+.game-map-section{overflow:hidden;}
+.game-map-heading h4{font-size:19px;}
+.game-map-compass{display:grid; width:34px; height:34px; flex:none; place-content:center; border:1px solid #DCE4D4; border-radius:50%; background:#fff; color:#78906D; font-size:7px; font-weight:900; text-align:center;}
+.game-map-compass b{color:#C17B60; font-size:13px; line-height:.9;}
+.game-world-map{position:relative; isolation:isolate; height:355px; overflow:hidden; border:1px solid #C9D8BD; border-radius:19px; background:radial-gradient(ellipse at 88% 87%,rgba(245,224,145,.7),transparent 27%),radial-gradient(ellipse at 18% 15%,rgba(247,249,221,.82),transparent 33%),linear-gradient(145deg,#DFE8C9,#D5E2C7 48%,#E9E9CC); box-shadow:inset 0 0 0 4px rgba(255,255,255,.38);}
+.game-world-map::before{position:absolute; z-index:0; inset:-30px; border-radius:30%; background:repeating-radial-gradient(ellipse at 35% 38%,transparent 0 20px,rgba(114,143,99,.09) 21px 22px,transparent 23px 34px); content:''; pointer-events:none; transform:rotate(-12deg);}
+.game-world-map::after{position:absolute; z-index:0; inset:0; background-image:radial-gradient(rgba(107,137,88,.23) .7px,transparent .8px); background-size:13px 13px; content:''; opacity:.2; pointer-events:none;}
+.game-map-landmark{position:absolute; z-index:1; display:block; pointer-events:none;}
+.game-map-scenery{position:absolute; z-index:1; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none;}
+.forest-ground{fill:#879D6940;}
+.forest-tree .tree-shadow{fill:#46644624;}
+.forest-tree .tree-trunk{fill:#896B46;}
+.forest-tree .tree-canopy-deep{fill:#4D7549;}
+.forest-tree .tree-canopy-mid{fill:#65894F;}
+.forest-tree .tree-canopy-light{fill:#83A365;}
+.forest-tree .tree-leaf{fill:#A8BC76;}
+.forest-tree .tree-sway{transform-box:fill-box; transform-origin:50% 88%; animation:gameForestSway 5.2s ease-in-out infinite;}
+.forest-tree.tree-b .tree-sway,.forest-tree.tree-d .tree-sway{animation-delay:-2.3s; animation-duration:6.4s;}
+.forest-tree.tree-c .tree-sway,.forest-tree.tree-e .tree-sway{animation-delay:-1.1s; animation-duration:5.8s;}
+.map-secret-clearing .clearing-glow{fill:#FFF2B45C; transform-box:fill-box; transform-origin:center; animation:gameGardenGlow 4.5s ease-in-out infinite;}
+.map-secret-clearing .clearing-ring{fill:none; stroke:#F5E59D; stroke-width:2; stroke-dasharray:2 5; opacity:.86;}
+.map-secret-clearing .garden-arch{fill:#65884B; stroke:#F7F1CE; stroke-width:2;}
+.map-secret-clearing .garden-arch-inset{fill:#E5EBC7; stroke:#66884D; stroke-width:1.5;}
+.map-secret-clearing .garden-flower-stem{fill:none; stroke:#527C49; stroke-width:1.8; stroke-linecap:round;}
+.map-secret-clearing .garden-flower-leaf{fill:#719653;}
+.map-secret-clearing .garden-petal{fill:#F58B91; stroke:#FFF5DB; stroke-width:1;}
+.map-secret-clearing .garden-flower.gold .garden-petal{fill:#F3D36B;}
+.map-secret-clearing .garden-flower.lilac .garden-petal{fill:#B99AD7;}
+.map-secret-clearing .garden-flower-center{fill:#F6D86F; stroke:#FFF7D6; stroke-width:1;}
+.map-secret-clearing .garden-flower-head{transform-box:fill-box; transform-origin:center bottom; animation:gameGardenFlowerSway 3.8s ease-in-out infinite;}
+.map-secret-clearing .garden-flower.flower-b .garden-flower-head,.map-secret-clearing .garden-flower.flower-d .garden-flower-head{animation-delay:-1.7s; animation-duration:4.7s;}
+.map-secret-clearing .map-garden-daisy{color:#F17888; filter:drop-shadow(0 1px 1px rgba(67,83,44,.16));}
+.map-secret-clearing .map-garden-daisy.gold{color:#E9BD4D;}
+.map-secret-clearing .map-garden-daisy.lilac{color:#A985C6;}
+.map-secret-clearing .map-garden-daisy.ivory{color:#FFF3C5;}
+.map-firefly{fill:#FFF4A8; filter:drop-shadow(0 0 3px rgba(255,229,127,.9)); transform-box:fill-box; transform-origin:center; animation:gameFirefly 3.5s ease-in-out infinite;}
+.map-firefly.firefly-b{animation-delay:-1.4s; animation-duration:4.2s;}
+.map-firefly.firefly-c{animation-delay:-2.2s; animation-duration:3.9s;}
+.map-landmark-pond{right:11%; top:43%; width:78px; height:38px; border:2px solid rgba(93,143,132,.57); border-radius:50%; background:linear-gradient(145deg,rgba(171,215,196,.96),rgba(132,187,172,.84)); box-shadow:inset 0 0 0 4px rgba(255,255,255,.42),0 4px 10px rgba(55,98,74,.12);}
+.map-landmark-pond::after{position:absolute; left:23%; top:45%; width:52%; height:1px; background:rgba(255,255,255,.9); content:''; transform:rotate(-12deg); animation:gamePondShimmer 3.4s ease-in-out infinite;}
+.game-map-route{position:absolute; z-index:2; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none;}
+.game-route-outline,.game-route-dashes,.game-route-progress{fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.game-route-outline{stroke:rgba(255,255,247,.94); stroke-width:16;}
+.game-route-dashes{stroke:#BA9C5C; stroke-width:2.5; stroke-dasharray:1 9; animation:gameMapTrail 22s linear infinite;}
+.game-route-progress{stroke:#39894E; stroke-width:5; stroke-dashoffset:0; filter:drop-shadow(0 1px 1px rgba(255,255,255,.7)); transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1);}
+.game-map-stop{position:absolute; z-index:3; width:44px; height:44px; overflow:visible; padding:0; border:0; background:transparent; color:var(--green-dk); transform:translate(-50%,-50%); cursor:pointer; transition:filter .2s ease, transform .2s ease;}
+.game-map-stop:hover:not(:disabled){filter:brightness(1.04); transform:translate(-50%,-50%) scale(1.08);}
+.game-map-stop:disabled{cursor:default;}
+.game-map-stop-one .game-map-stop-copy,.game-map-stop-garden .game-map-stop-copy{right:calc(100% + 7px); left:auto; text-align:right;}
+.game-map-stop-gate{left:14%; top:12%;}
+.game-map-stop-one{left:73%; top:23%;}
+.game-map-stop-two{left:23%; top:55%;}
+.game-map-stop-garden{left:87%; top:90%;}
+.game-map-token{position:absolute; inset:0; display:grid; width:44px; height:44px; place-items:center; border:3px solid rgba(255,255,255,.96); border-radius:50%; background:linear-gradient(145deg,#FFF9E5,#F3D36B); color:#705716; box-shadow:0 5px 0 rgba(87,91,56,.14),0 7px 13px rgba(51,72,43,.2); font-family:'Fraunces',serif; font-size:13px; font-weight:900; transition:background .25s ease, box-shadow .25s ease;}
+.game-map-token svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.game-map-stop-gate .game-map-token{background:#FFF9E5; color:#557C4D;}
+.game-map-stop.active .game-map-token{animation:gameMarkerPulse 2.2s ease-in-out infinite;}
+.game-map-stop.done .game-map-token{background:linear-gradient(145deg,#2D9561,#12633D); color:#fff;}
+.game-map-stop.locked .game-map-token{border-color:rgba(255,255,255,.82); background:#D7DCD1; color:#778276; box-shadow:0 3px 8px rgba(65,77,57,.12);}
+.game-map-stop-garden .game-map-token{background:linear-gradient(145deg,#FFF3BC,#E4C45F); color:#2C6440;}
+.game-map-stop-garden.done .game-map-token{background:#155D3C; color:#FFE58F; box-shadow:0 0 0 5px rgba(255,239,180,.43),0 4px 12px rgba(47,76,43,.2);}
+.game-map-stop-copy{position:absolute; top:50%; left:calc(100% + 8px); display:block; padding:7px 10px; border:1px solid #D8C27B; border-radius:11px; background:linear-gradient(180deg,#FFFDF1,#F5EAC2); box-shadow:0 3px 0 #D0B96E,0 6px 11px rgba(43,69,42,.16); color:#47623B; font-family:'Fraunces',serif; font-size:10px; font-weight:900; letter-spacing:.09em; line-height:1; white-space:nowrap; transform:translateY(-50%); transition:filter .2s ease, transform .2s ease;}
+.game-map-stop:hover:not(:disabled) .game-map-stop-copy{filter:brightness(1.04); transform:translateY(-50%) scale(1.04);}
+.game-map-stop.active .game-map-stop-copy{border-color:#E2C35C; background:linear-gradient(180deg,#FFFBE8,#F6E4A1); color:#6E561B; box-shadow:0 3px 0 #D1B65B,0 7px 12px rgba(83,68,31,.18);}
+.game-map-stop.done .game-map-stop-copy{border-color:#9AC59B; background:linear-gradient(180deg,#F5FFF1,#DBEFD5); color:#24613D; box-shadow:0 3px 0 #A7CC9A,0 6px 11px rgba(43,69,42,.14);}
+.game-map-stop.locked .game-map-stop-copy{border-color:#D2D8CC; background:linear-gradient(180deg,#F9FAF6,#E7EAE1); color:#738072; box-shadow:0 3px 0 #CCD2C5,0 5px 9px rgba(65,77,57,.1);}
+.game-map-stop-garden .game-map-stop-copy{border-color:#CFB052; background:linear-gradient(180deg,#FFFBE1,#F4E4A8); color:#5A6030;}
+.game-map-stop-garden.done .game-map-stop-copy{border-color:#CFB052; background:linear-gradient(180deg,#FFFBE1,#F4E4A8); color:#305A3A;}
+.game-map-caption{align-items:flex-start; line-height:1.45;}
+.game-map-caption-dot{margin-top:3px;}
+.game-treasure{position:relative; isolation:isolate; overflow:hidden; padding:15px; border:1px solid #D6C481; border-radius:23px; background:radial-gradient(circle at 50% 5%,rgba(255,230,145,.47),transparent 42%),linear-gradient(145deg,#FFFBE8,#F0F5E7 62%,#E5EEDC); box-shadow:0 12px 25px -20px rgba(89,77,34,.5),inset 0 0 0 4px rgba(255,255,255,.55);}
+.game-treasure::before{position:absolute; z-index:-1; inset:9px; border:1px solid rgba(176,149,69,.19); border-radius:17px; content:''; pointer-events:none;}
+.game-treasure-heading{display:flex; align-items:center; gap:11px; margin:0 2px 12px;}
+.game-treasure-heading-icon{display:grid; width:39px; height:39px; flex:none; place-items:center; border:1px solid #E8D696; border-radius:14px; background:linear-gradient(145deg,#FFF9DC,#F2DE9B); color:#8A6D27; box-shadow:0 5px 11px -8px rgba(111,83,22,.55);}
+.game-treasure-heading-icon svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.game-treasure-heading small{display:block; color:#A1793D; font-size:8px; font-weight:900; letter-spacing:.14em;}
+.game-treasure-heading h4{margin-top:2px; color:#31583A; font-family:'Fraunces',serif; font-size:20px; font-weight:800;}
+.game-treasure-trigger{position:relative; display:flex; width:100%; min-height:302px; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; padding:13px 15px 15px; border:1px solid rgba(197,171,91,.58); border-radius:19px; background:radial-gradient(ellipse at 50% 74%,rgba(255,239,178,.64),transparent 45%),linear-gradient(180deg,#E7F0DA,#F6F0D8 76%,#EEE4C4); color:#35593B; text-align:center; cursor:pointer; transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;}
+.game-treasure-trigger:not(:disabled):hover{transform:translateY(-2px); border-color:#B6923B; box-shadow:0 10px 20px -14px rgba(104,79,22,.55);}
+.game-treasure-trigger:focus-visible{outline:3px solid #D8B64D; outline-offset:3px;}
+.game-treasure-trigger:disabled{opacity:1; cursor:not-allowed;}
+.game-treasure-scene{position:relative; display:grid; width:100%; max-width:440px; place-items:center;}
+.game-treasure-scene::before{position:absolute; top:22%; left:50%; width:205px; height:155px; border-radius:50%; background:rgba(255,246,194,.58); filter:blur(16px); content:''; transform:translateX(-50%); animation:gameTreasureHalo 3.2s ease-in-out infinite;}
+.game-treasure-scene::after{position:absolute; z-index:2; top:24%; right:19%; color:#D5AA42; content:'✦'; font-size:17px; animation:gameTreasureSpark 2.4s ease-in-out infinite;}
+.game-treasure-scene svg{position:relative; z-index:1; display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 11px 9px rgba(53,66,34,.14));}
+.game-treasure-trigger.locked .game-treasure-scene svg,.game-treasure-trigger.ready .game-treasure-scene svg{animation:gameTreasureIdle 4.2s ease-in-out infinite;}
+.game-treasure-trigger.locked .game-treasure-chain{animation:gameTreasureChain 2.8s linear infinite;}
+.game-treasure-open .game-treasure-scene svg{animation:gameTreasureUnseal .75s cubic-bezier(.2,.8,.2,1) both;}
+.game-treasure-status{position:absolute; z-index:2; top:4px; left:50%; padding:7px 11px; border:1px solid rgba(190,165,89,.38); border-radius:100px; background:rgba(255,253,237,.88); color:#806522; font-size:8px; font-weight:900; letter-spacing:.11em; white-space:nowrap; transform:translateX(-50%);}
+.game-treasure-cta{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:-1px; padding:10px 15px; border:1px solid #D8C27B; border-radius:100px; background:linear-gradient(180deg,#FFFDF2,#F5E7B8); box-shadow:0 4px 0 #D4C078,0 8px 13px rgba(74,76,45,.13); color:#4F613A; font-size:10px; font-weight:900; transition:transform .2s ease, box-shadow .2s ease;}
+.game-treasure-cta>span:last-child{font-size:15px; line-height:.8; transition:transform .2s ease;}
+.game-treasure-trigger:not(:disabled):hover .game-treasure-cta{transform:translateY(-2px); box-shadow:0 6px 0 #D4C078,0 11px 15px rgba(74,76,45,.16);}
+.game-treasure-trigger:not(:disabled):hover .game-treasure-cta>span:last-child{transform:translateY(2px);}
+.game-treasure-lid{transform-box:view-box; transform-origin:210px 159px; transition:transform .85s cubic-bezier(.2,.8,.2,1);}
+.game-treasure-open .game-treasure-lid{transform:translateY(-62px);}
+.game-treasure-body{fill:url(#game-treasure-wood);}
+.game-treasure-wood-light{fill:url(#game-treasure-wood-light);}
+.game-treasure-lid-top{fill:url(#game-treasure-lid-wood);}
+.game-treasure-wood-line{fill:none; stroke:#8F4D22; stroke-width:2; opacity:.52;}
+.game-treasure-gold{fill:url(#game-treasure-gold);}
+.game-treasure-gold-line{fill:none; stroke:#FFE89B; stroke-width:2; opacity:.82;}
+.game-treasure-rivet{fill:#FFE9A1; stroke:#A96E29; stroke-width:2;}
+.game-treasure-lock{fill:url(#game-treasure-gold); transform-box:fill-box; transform-origin:center; transition:opacity .3s ease, transform .35s ease;}
+.game-treasure-lock-cut{fill:#634521;}
+.game-treasure-chain{fill:none; stroke:#F5D579; stroke-width:6; stroke-linecap:round; stroke-dasharray:2 6; filter:drop-shadow(0 2px 1px rgba(89,55,18,.5)); transition:opacity .35s ease, transform .5s ease;}
+.game-treasure-chains{transform-box:fill-box; transform-origin:center; transition:opacity .35s ease, transform .5s ease;}
+.game-treasure-glow,.game-treasure-bloom{opacity:0; transform:translateY(24px) scale(.72); transform-box:fill-box; transform-origin:center; transition:opacity .5s ease .18s, transform .7s cubic-bezier(.2,.8,.2,1) .12s;}
+.game-treasure-glow{fill:#FFF2A5; filter:drop-shadow(0 0 16px rgba(255,224,112,.95));}
+.game-treasure-bloom-petal{fill:#F7788B; stroke:#FFF4D8; stroke-width:2;}
+.game-treasure-bloom-center{fill:#F6D86F; stroke:#FFF9D8; stroke-width:2;}
+.game-treasure-bloom-stem{fill:none; stroke:#4A9255; stroke-width:5; stroke-linecap:round; stroke-linejoin:round;}
+.game-treasure-open .game-treasure-chains{opacity:0; transform:translateY(8px) scale(.8);}
+.game-treasure-open .game-treasure-lock{opacity:0; transform:translateY(12px) scale(.8);}
+.game-treasure-open .game-treasure-glow,.game-treasure-open .game-treasure-bloom{opacity:1; transform:translateY(-42px) scale(1.04);}
+.game-treasure-open .game-treasure-scene::before{background:rgba(255,233,142,.82); animation-duration:1.8s;}
+.game-treasure-reward{position:fixed; z-index:500; inset:0; display:grid; place-items:center; overflow-y:auto; overscroll-behavior:contain; padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px)); background:rgba(5,30,19,.78); backdrop-filter:blur(9px); animation:gameTreasureOverlayIn .3s ease both;}
+body.game-treasure-modal-active{overflow:hidden;}
+.game-treasure-reward[hidden]{display:none !important;}
+.game-treasure-modal-card{position:relative; width:min(440px,100%); max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); margin:auto; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#B99A50 transparent; animation:gameTreasureCardPop .7s cubic-bezier(.2,.85,.25,1.18) both;}
+.game-treasure-reward-returning{animation:gameTreasureOverlayOut .58s ease both;}
+.game-treasure-reward-returning .game-treasure-modal-card{animation:gameTreasureCardReturn .58s cubic-bezier(.55,.05,.8,.3) both;}
+.game-invite-close{position:absolute; z-index:5; top:12px; right:12px; display:grid; width:38px; height:38px; place-items:center; border:1px solid rgba(255,230,157,.72); border-radius:50%; background:rgba(8,67,43,.86); box-shadow:0 5px 14px rgba(0,22,14,.32),inset 0 0 0 3px rgba(255,255,255,.1); color:#FFF4D1; font-family:Arial,sans-serif; font-size:24px; font-weight:400; line-height:1; transition:transform .2s ease,background .2s ease;}
+.game-invite-close:hover{transform:rotate(90deg) scale(1.07); background:#0C7A4B;}
+.game-invite-close:focus-visible{outline:3px solid #F3D877; outline-offset:3px;}
+@keyframes gameTreasureHalo{0%,100%{opacity:.55; transform:translateX(-50%) scale(.94)}50%{opacity:1; transform:translateX(-50%) scale(1.08)}}
+@keyframes gameTreasureSpark{0%,100%{opacity:.3; transform:translateY(2px) rotate(0) scale(.78)}50%{opacity:1; transform:translateY(-5px) rotate(35deg) scale(1.18)}}
+@keyframes gameTreasureIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes gameTreasureChain{to{stroke-dashoffset:-16}}
+@keyframes gameTreasureUnseal{0%{transform:translateY(5px) scale(.96)}65%{transform:translateY(-3px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+@keyframes gameTreasureOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes gameTreasureOverlayOut{to{opacity:0}}
+@keyframes gameTreasureCardPop{0%{opacity:0; transform:translateY(34px) scale(.72) rotateX(10deg)}75%{opacity:1; transform:translateY(-5px) scale(1.015) rotateX(0)}100%{opacity:1; transform:none}}
+@keyframes gameTreasureCardReturn{to{opacity:0; transform:translate(var(--treasure-return-x,0px),var(--treasure-return-y,120px)) scale(.055) rotate(-8deg)}}
+@media (max-width:480px){
+  .game-world-map{height:335px;}
+  .game-map-stop,.game-map-token{width:36px; height:36px;}
+  .game-map-stop-copy{padding:6px 8px; font-size:9px; letter-spacing:.08em;}
+  .map-landmark-pond{right:10%; width:62px; height:31px;}
+  .game-treasure{padding:11px;}
+  .game-treasure-trigger{min-height:248px; padding:10px 8px 13px;}
+  .game-treasure-scene{max-width:360px;}
+  .game-treasure-scene::before{width:160px; height:120px;}
+  .game-treasure-status{top:0; padding:6px 9px; font-size:7px;}
+  .game-treasure-cta{padding:9px 13px; font-size:9px;}
+}
+.game-adventure-guide{overflow:hidden; border:1px solid #E5EBDD; border-radius:16px; background:#fff;}
+.game-adventure-guide summary{display:flex; align-items:center; gap:10px; padding:11px 13px; cursor:pointer; list-style:none;}
+.game-adventure-guide summary::-webkit-details-marker{display:none;}
+.guide-icon{display:grid; width:28px; height:28px; flex:none; place-items:center; border-radius:10px; background:#FFF2D6; color:#8B6921; font-family:'Fraunces',serif; font-size:15px; font-weight:800;}
+.game-adventure-guide summary b,.game-adventure-guide summary small{display:block;}
+.game-adventure-guide summary b{color:var(--green-dk); font-size:10px; font-weight:900;}
+.game-adventure-guide summary small{margin-top:2px; color:#829082; font-size:8px; font-weight:700;}
+.guide-chevron{margin-left:auto; color:#758475; font-size:17px; transition:transform .2s ease;}
+.game-adventure-guide[open] .guide-chevron{transform:rotate(180deg);}
+.game-guide-steps{display:grid; gap:6px; padding:0 13px 12px 51px; animation:pageIn .25s ease both;}
+.game-guide-steps p{color:#617263; font-size:9px; font-weight:700; line-height:1.4;}
+.game-guide-steps b{display:inline-grid; width:19px; height:19px; margin-right:4px; place-items:center; border-radius:7px; background:#EDF5E9; color:var(--green); font-size:8px;}
+.game-adventure-mission{position:relative; overflow:hidden; border:1px solid #E3E9DF; border-radius:22px; background:#fff; box-shadow:0 10px 24px -20px rgba(0,61,34,.65); transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;}
+.game-adventure-mission.current{border-color:#E6CE83; box-shadow:0 12px 26px -19px rgba(130,92,16,.55);}
+.game-adventure-mission.complete{border-color:#CBE3CC;}
+.game-adventure-mission.locked{background:linear-gradient(145deg,#F8F9F5,#F1F3EE);}
+.game-adventure-mission.current::before,.game-adventure-mission.complete::before{position:absolute; inset:0 0 auto; height:4px; background:linear-gradient(90deg,#6FAE65,#E9CC64,#F7788B); content:'';}
+.game-adventure-mission.complete::before{background:linear-gradient(90deg,#75B87B,#B2D895);}
+.game-mission-focus{animation:gameFocusPulse 1.5s ease both;}
+.game-mission-header{display:flex; align-items:center; gap:11px; padding:15px 16px 13px;}
+.game-mission-emblem{display:grid; width:42px; height:42px; flex:none; place-items:center; border:1px solid #E1EADB; border-radius:15px; background:#F2F7EE; color:var(--green); font-family:'Fraunces',serif; font-size:17px; font-weight:800;}
+.game-adventure-mission.current .game-mission-emblem{border-color:#F0D88E; background:#FFF5D6; color:#775B16;}
+.game-adventure-mission.complete .game-mission-emblem{border-color:#B8DAB8; background:#E6F3E4; color:#18713D;}
+.game-mission-heading{min-width:0; flex:1;}
+.game-mission-heading>small{display:block; color:#8F9B8B; font-size:8px; font-weight:900; letter-spacing:.1em;}
+.game-mission-heading h4{margin-top:2px; color:var(--green-dk); font-family:'Fraunces',serif; font-size:17px; font-weight:800;}
+.game-mission-heading p{margin-top:2px; color:#7C897B; font-size:10px; font-weight:700; line-height:1.4;}
+.game-mission-state{flex:none; padding:6px 8px; border-radius:100px; background:#F3F4EF; color:#768174; font-size:7px; font-weight:900; letter-spacing:.06em;}
+.game-adventure-mission.current .game-mission-state{background:#FFF2CF; color:#8B6815;}
+.game-adventure-mission.complete .game-mission-state{background:#EAF5E8; color:#277446;}
+.game-adventure-mission.locked .game-mission-heading h4{color:#68756A;}
+.game-mission-body{padding:0 16px 16px;}
+.game-adventure-mission .game-answer-list{gap:9px;}
+.game-adventure-mission .game-answer-row{display:block; padding:0; border:1px solid #E1E9D9; border-radius:17px; background:linear-gradient(135deg,#FCFDF9,#F8FAF4); box-shadow:0 7px 14px -12px rgba(49,85,49,.55);}
+.game-answer-card-top{display:flex; align-items:center; gap:9px; padding:10px 12px; border-bottom:1px solid #EAF0E5; background:linear-gradient(100deg,#F0F7E9,#FBF9E9);}
+.game-answer-flower{display:grid; width:34px; height:34px; flex:none; place-items:center; border-radius:12px; background:#fff; color:#7CA85C; box-shadow:0 3px 8px rgba(59,95,52,.1); animation:gameFloat 3.8s ease-in-out infinite;}
+.game-answer-flower svg{width:24px; height:24px; fill:#E8929B; stroke:#fff; stroke-width:1.2;}
+.game-answer-card-top>span:nth-child(2){min-width:0; flex:1;}
+.game-answer-card-top small,.game-answer-card-top b{display:block;}
+.game-answer-card-top small{color:#8D9B7C; font-size:7px; font-weight:900; letter-spacing:.12em;}
+.game-answer-card-top b{margin-top:2px; color:#31583A; font-family:'Fraunces',serif; font-size:12px; font-weight:800;}
+.game-answer-index{display:grid; width:28px; height:28px; flex:none; place-items:center; border:1px dashed #D3C27D; border-radius:50%; background:#FFF9E3; color:#9A7930; font-family:'Fraunces',serif; font-size:10px; font-weight:800;}
+.game-answer-fields{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:11px 12px 12px;}
+.game-answer-field:first-child{grid-column:1/-1;}
+.game-answer-field label{display:block;}
+.game-answer-field input{display:block; margin-top:5px;}
+.game-adventure-mission .game-answer-field label,.game-proof-adventure .game-proof-field label{margin-bottom:5px; color:#738173; font-size:9px; letter-spacing:.04em;}
+.game-adventure-mission .game-answer-field input,.game-proof-adventure .game-proof-field input{padding:10px; border:1px solid #E0E8DC; border-radius:10px; font-size:11px; transition:border-color .2s ease, box-shadow .2s ease;}
+.game-adventure-mission .game-answer-field input:focus,.game-proof-adventure input:focus{border-color:#77AF79; box-shadow:0 0 0 3px rgba(87,153,87,.12);}
+.game-mission-instruction-paper{position:relative; overflow:hidden; padding:22px 18px 17px; border:1px solid #E5D6A9; border-radius:15px; background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(161,179,128,.13) 32px 33px),linear-gradient(135deg,#FFFDF5,#FFF8E6); box-shadow:0 10px 20px -17px rgba(106,84,38,.55),inset 0 0 0 4px rgba(255,255,255,.55);}
+.game-mission-instruction-paper::after{position:absolute; right:-34px; bottom:-46px; width:118px; height:118px; border:1px solid rgba(167,142,72,.17); border-radius:50%; box-shadow:0 0 0 12px rgba(167,142,72,.035),0 0 0 25px rgba(167,142,72,.03); content:''; pointer-events:none;}
+.game-paper-tape{position:absolute; top:-1px; left:50%; width:73px; height:16px; border:1px solid rgba(214,192,128,.28); background:rgba(241,222,167,.62); transform:translateX(-50%) rotate(-2deg);}
+.game-paper-kicker{display:block; color:#A1793D; font-size:8px; font-weight:900; letter-spacing:.15em;}
+.game-mission-instruction-paper h5{margin-top:8px; color:#28583A; font-family:'Fraunces',serif; font-size:21px; font-weight:800; line-height:1.1;}
+.game-mission-instruction-paper>p{margin-top:8px; color:#64735E; font-size:10px; font-weight:700; line-height:1.55;}
+.game-mission-instruction-paper ul{display:grid; gap:7px; margin:13px 0 14px; padding:0; list-style:none;}
+.game-mission-instruction-paper li{position:relative; z-index:1; padding-left:19px; color:#68745F; font-size:9px; font-weight:700; line-height:1.45;}
+.game-mission-instruction-paper li::before{position:absolute; top:0; left:0; color:#6C9A59; content:'✿'; font-size:11px;}
+.game-mission-instruction-paper li b{color:#355C3B; font-weight:900;}
+.game-paper-footer{position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:11px; border-top:1px dashed #D8C99F;}
+.game-paper-footer>span{color:#917A42; font-size:8px; font-weight:900; letter-spacing:.06em;}
+.game-paper-footer .game-action-button{flex:none; margin:0; padding:10px 12px;}
+.game-answer-progress{display:flex; align-items:center; gap:10px; margin-bottom:11px;}
+.game-answer-progress-track{height:6px; flex:1; overflow:hidden; border-radius:100px; background:#EAF0E6;}
+.game-answer-progress-track span{display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#72B876,#E7C65C); transition:width .3s ease;}
+.game-answer-progress>b{flex:none; color:#718071; font-size:8px; font-weight:900;}
+.game-challenge-submit{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px;}
+.game-challenge-submit p{max-width:210px; color:#788578; font-size:8px; font-weight:700; line-height:1.4;}
+.game-adventure-mission .game-action-button{display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-top:0; padding:10px 13px; border:1px solid #0B6A3F; border-radius:11px; background:linear-gradient(135deg,#13804B,#075A38); font-size:9px; box-shadow:0 8px 15px -10px rgba(0,70,35,.75); transition:transform .18s ease, box-shadow .18s ease;}
+.game-adventure-mission .game-action-button:hover{transform:translateY(-2px); box-shadow:0 10px 17px -9px rgba(0,70,35,.8);}
+.game-adventure-mission .game-action-button:disabled{transform:none;}
+.game-adventure-mission .game-action-button span:last-child{font-size:14px;}
+.game-adventure-mission .game-mission-message{margin-top:10px; border:1px solid #F0DDAF; border-radius:11px; font-size:9px;}
+.game-complete-state{display:flex; align-items:center; gap:12px; padding:12px; border:1px solid #D6E9D1; border-radius:15px; background:linear-gradient(120deg,#F2F9EE,#FBFDF8);}
+.game-complete-seal{display:grid; width:39px; height:39px; flex:none; place-items:center; border:2px solid #7FB782; border-radius:50%; background:#E5F4E3; color:#207547; animation:gameStamp .5s cubic-bezier(.2,1.5,.4,1) both;}
+.game-complete-seal svg{width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.game-complete-state small,.game-complete-state b{display:block;}
+.game-complete-state small{color:#548458; font-size:7px; font-weight:900; letter-spacing:.1em;}
+.game-complete-state b{margin-top:3px; color:#24583A; font-family:'Fraunces',serif; font-size:13px; font-weight:800;}
+.game-complete-state p{margin-top:3px; color:#718071; font-size:9px; font-weight:700; line-height:1.4;}
+.game-locked-state{display:flex; align-items:center; gap:11px; padding:11px; border:1px dashed #D6DCD3; border-radius:14px; background:rgba(255,255,255,.65);}
+.game-lock-icon{display:grid; width:38px; height:38px; flex:none; place-items:center; border-radius:13px; background:#ECEFE9; color:#818B80;}
+.game-lock-icon svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.game-locked-state b{color:#657264; font-size:10px; font-weight:900;}
+.game-locked-state p{margin-top:3px; color:#859084; font-size:9px; font-weight:700; line-height:1.4;}
+.game-companion-feature{position:relative; display:flex; align-items:center; gap:11px; overflow:hidden; margin:0 0 10px; padding:11px 13px; border:1px solid #F1DCE0; border-radius:15px; background:radial-gradient(circle at 100% 0%,rgba(247,120,139,.17),transparent 38%),linear-gradient(120deg,#FFF5F4,#FCFBF1);}
+.game-companion-feature small{color:#A24C5B; font-size:7px; font-weight:900; letter-spacing:.1em;}
+.game-companion-feature b{margin-top:3px; color:#4A4038; font-family:'Fraunces',serif; font-size:15px;}
+.game-companion-feature>div>span{display:block; margin-top:2px; color:#8B7B6F; font-size:8px; font-weight:800;}
+.game-companion-orbit{display:grid; width:39px; height:39px; flex:none; place-items:center; border-radius:14px; background:#F5CCD0; color:#B25260; animation:gameFloat 3s ease-in-out infinite;}
+.game-companion-orbit svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.game-companion-spark{margin-left:auto; color:#D39849; font-size:19px; animation:gameSparkle 2s ease-in-out infinite;}
+.game-request-status{display:flex; align-items:center; gap:9px; margin:0 0 10px; padding:10px 12px; border:1px solid #E8E8D5; border-radius:12px; background:#FFFBEF;}
+.game-request-status>span{display:grid; width:26px; height:26px; flex:none; place-items:center; border-radius:9px; background:#F7E8B7; color:#8C6D20; font-size:15px; font-weight:900;}
+.game-request-status.pending>span{position:relative; width:9px; height:9px; margin:0 8px; border-radius:50%; background:#DBA937; box-shadow:0 0 0 4px #F8E9BB;}
+.game-status-pulse::after{position:absolute; inset:-4px; border:1px solid #D5A837; border-radius:50%; content:''; animation:gamePing 1.6s ease-out infinite;}
+.game-request-status b{color:#665322; font-size:9px; font-weight:900;}
+.game-request-status p{margin-top:2px; color:#807650; font-size:8px; font-weight:700; line-height:1.4;}
+.game-proof-adventure{grid-template-columns:1fr 1fr; gap:10px; align-items:start;}
+.game-proof-adventure .game-proof-field{min-width:0;}
+.game-pin-control{display:flex; align-items:center; gap:5px;}
+.game-pin-control input{min-width:0;}
+.game-pin-control button{padding:8px 9px; border:1px solid #E0E8DC; border-radius:9px; background:#F8FAF5; color:#5A735B; font-size:8px; font-weight:900;}
+.game-proof-adventure .game-selfie-field input[type=file]{padding:7px; font-size:8px;}
+.game-selfie-preview{display:flex; min-height:54px; align-items:center; gap:8px; margin-top:6px; padding:6px 8px; border:1px dashed #D7E3D3; border-radius:11px; background:#F9FBF7; color:#7A8879; font-size:8px; font-weight:700; overflow-wrap:anywhere;}
+.game-selfie-placeholder{display:grid; width:30px; height:30px; flex:none; place-items:center; border-radius:9px; background:#EAF2E6; color:#6B936D;}
+.game-selfie-placeholder svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+.game-selfie-preview img{width:36px; height:36px; flex:none; object-fit:cover; border-radius:8px;}
+.game-selfie-preview.has-image{border-style:solid; border-color:#BED7B8; background:#F1F8ED; color:#426B45;}
+.game-proof-submit{grid-column:1/-1; width:100%; justify-content:space-between !important;}
+.game-request-status+.game-proof-adventure,.game-companion-feature+.game-proof-adventure{margin-top:10px;}
+.game-adventure-mission .game-proof-form .game-action-button{margin-top:0;}
+.game-inbox-section{padding:15px; border:1px solid #E6EADD; border-radius:20px; background:linear-gradient(145deg,#fff,#FAFBF7);}
+.game-inbox-heading{display:flex; align-items:center; gap:10px; margin-bottom:11px;}
+.game-inbox-icon{position:relative; display:grid; width:38px; height:38px; flex:none; place-items:center; border-radius:13px; background:#EAF3E6; color:#377B48;}
+.game-inbox-icon svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.game-inbox-icon i{position:absolute; top:-2px; right:-2px; width:9px; height:9px; border:2px solid #fff; border-radius:50%; background:#F7788B;}
+.game-inbox-heading h4{font-size:15px;}
+.game-inbox-heading p{margin-top:2px; color:#829082; font-size:8px; font-weight:700;}
+.game-inbox-card{grid-template-columns:82px minmax(0,1fr); align-items:center; border-color:#E3E9DD; background:#fff;}
+.game-inbox-card>img{width:82px; height:82px; border-radius:12px; box-shadow:0 5px 12px -8px rgba(0,0,0,.45);}
+.game-inbox-card>div>small{display:block; color:#A6773A; font-size:8px; font-weight:900; letter-spacing:.1em;}
+.game-inbox-card b{margin-top:3px; font-family:'Fraunces',serif; font-size:14px;}
+.game-inbox-card p{font-size:9px;}
+.game-inbox-card .game-request-actions button{display:inline-flex; align-items:center; gap:5px; padding:8px 10px; border-radius:10px; background:#167347; font-size:8px; box-shadow:0 6px 12px -9px #005A32;}
+.game-inbox-card .game-request-actions button.reject{border:1px solid #EADFE0; background:#FFF6F5; color:#A34E5B; box-shadow:none;}
+.game-garden-reveal,.game-garden-wait{position:relative; isolation:isolate; min-height:240px; overflow:hidden; padding:24px 20px 20px; border:1px solid #F1D77B; background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.98),rgba(255,251,220,.88) 45%,transparent 72%),linear-gradient(145deg,#FFF8D6,#F0F7E7); box-shadow:0 14px 28px -19px rgba(117,94,23,.55); text-align:center;}
+.game-garden-reveal::before,.game-garden-reveal::after,.game-garden-wait::before,.game-garden-wait::after{position:absolute; z-index:-1; border:1px solid rgba(169,143,61,.19); border-radius:50%; content:''; pointer-events:none;}
+.game-garden-reveal::before,.game-garden-wait::before{width:260px; height:260px; left:50%; top:-135px; transform:translateX(-50%); box-shadow:0 0 0 20px rgba(255,255,255,.16),0 0 0 43px rgba(255,255,255,.12);}
+.game-garden-reveal::after,.game-garden-wait::after{inset:auto 12% 18px; height:40px; border-color:transparent; background:radial-gradient(ellipse,rgba(103,133,78,.17),transparent 70%);}
+.game-garden-reveal>small,.game-garden-wait>small{display:block; color:#89712B; font-size:8px; font-weight:900; letter-spacing:.16em;}
+.game-garden-reveal h3{position:relative; margin-top:2px; color:#24583A; font-family:'Fraunces',serif; font-size:33px; font-weight:800; line-height:1.08; animation:gameRevealText .65s .15s both;}
+.game-garden-reveal p,.game-garden-wait p{max-width:320px; margin:7px auto 0; color:#6F7857; font-size:9px; font-weight:700; line-height:1.5;}
+.game-invitation-ribbon{display:inline-block; margin-bottom:12px; padding:6px 10px; border:1px solid rgba(167,133,44,.25); border-radius:100px; background:rgba(255,255,255,.7); color:#886C20; font-size:7px; font-weight:900; letter-spacing:.14em;}
+.game-reveal-flower{width:74px; height:74px; margin:0 auto 10px; animation:gameFlowerReveal .8s cubic-bezier(.2,1.3,.4,1) both;}
+.game-reveal-flower svg{width:100%; height:100%; overflow:visible; fill:#F7788B; stroke:#fff; stroke-width:1.2; stroke-linejoin:round; filter:drop-shadow(0 9px 8px rgba(116,93,35,.19));}
+.game-reveal-flower circle{fill:#F5D46F; stroke:#FFF9D8; stroke-width:2;}
+.game-reveal-flower path{fill:none; stroke:#4E9558; stroke-width:4; stroke-linecap:round; stroke-linejoin:round;}
+.game-invitation-stamp{display:inline-block; margin-top:13px; padding:7px 10px; border:1px dashed #B69B4A; border-radius:8px; color:#81713C; font-size:7px; font-weight:900; letter-spacing:.13em; transform:rotate(-2deg);}
+.game-invitation-stamp span{padding:0 4px; color:#C17D67;}
+.game-garden-wait{display:grid; min-height:175px; place-content:center; padding:22px;}
+.game-garden-wait h3{margin-top:8px; color:#456647; font-family:'Fraunces',serif; font-size:20px;}
+.game-wait-orbit{display:grid; width:40px; height:40px; margin:0 auto 8px; place-items:center; border:1px solid #E5CF7B; border-radius:50%; background:#FFF7D6; color:#B28C2E; font-size:20px; animation:gameOrbit 7s linear infinite;}
+@keyframes gameGlow{50%{box-shadow:0 0 0 7px rgba(168,232,180,.08); opacity:.65;}}
+@keyframes gameFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gameBloom{0%,100%{transform:scale(.97) rotate(-2deg)}50%{transform:scale(1.04) rotate(2deg)}}
+@keyframes gameSparkle{0%,100%{opacity:.55; transform:scale(.82)}50%{opacity:1; transform:scale(1.12)}}
+@keyframes gameOrbit{to{rotate:1turn}}
+@keyframes gameForestSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes gameGardenGlow{0%,100%{opacity:.62; transform:scale(.98)}50%{opacity:1; transform:scale(1.04)}}
+@keyframes gameGardenFlowerSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes gameFirefly{0%,100%{opacity:.22; transform:translateY(0) scale(.8)}50%{opacity:1; transform:translateY(-3px) scale(1.2)}}
+@keyframes gamePondShimmer{0%,100%{opacity:.55; transform:translateX(-4px) rotate(-12deg)}50%{opacity:1; transform:translateX(4px) rotate(-12deg)}}
+@keyframes gameMapTrail{to{stroke-dashoffset:-100}}
+@keyframes gameMarkerPulse{50%{box-shadow:0 0 0 7px rgba(242,213,117,.12); transform:scale(1.04)}}
+@keyframes gameFocusPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,194,88,0)}35%{box-shadow:0 0 0 6px rgba(230,194,88,.23)}}
+@keyframes gameStamp{from{opacity:0; transform:scale(1.6) rotate(-16deg)}to{opacity:1; transform:scale(1) rotate(0)}}
+@keyframes gameRevealText{from{opacity:0; transform:translateY(9px)}to{opacity:1; transform:none}}
+@keyframes gameFlowerReveal{from{opacity:0; transform:scale(.35) rotate(-45deg)}to{opacity:1; transform:scale(1) rotate(0)}}
+@media (max-width:480px){
+  .game-adventure-hero{grid-template-columns:minmax(0,1fr) 96px; min-height:252px; padding:20px 17px 17px;}
+  .game-adventure-copy h3{font-size:25px;}
+  .game-adventure-copy>p{max-width:190px; font-size:10px;}
+  .game-adventure-art{right:7px; top:40px; width:94px; height:130px;}
+  .game-adventure-art svg{width:89px; height:124px;}
+  .game-adventure-orbit-label{right:13px; bottom:14px; font-size:6px;}
+  .game-map-section{padding:13px;}
+  .game-adventure-map{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);}
+  .game-map-node{gap:6px; padding:8px 6px;}
+  .game-map-marker{width:29px; height:29px; border-radius:10px; font-size:9px;}
+  .game-map-node-copy small{font-size:7px;}
+  .game-map-node-copy b{font-size:9px;}
+  .game-map-node-copy em{font-size:8px;}
+  .game-mission-header{gap:8px; padding:13px 12px 11px;}
+  .game-mission-body{padding:0 12px 13px;}
+  .game-mission-emblem{width:36px; height:36px; border-radius:12px;}
+  .game-mission-heading h4{font-size:15px;}
+  .game-mission-heading p{font-size:9px;}
+  .game-mission-state{padding:5px 6px; font-size:6px;}
+  .game-answer-fields{grid-template-columns:1fr; gap:8px;}
+  .game-answer-field:first-child{grid-column:auto;}
+  .game-challenge-submit{align-items:stretch; flex-direction:column;}
+  .game-challenge-submit p{max-width:none;}
+  .game-challenge-submit .game-action-button{width:100%;}
+  .game-proof-adventure{grid-template-columns:1fr;}
+  .game-proof-submit{grid-column:1;}
+  .game-inbox-section{padding:12px;}
+  .game-inbox-card{grid-template-columns:66px minmax(0,1fr); gap:9px;}
+  .game-inbox-card>img{width:66px; height:66px;}
+  .game-garden-reveal{min-height:220px; padding:20px 15px;}
+  .game-garden-reveal h3{font-size:29px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .game-adventure *,
+  .game-adventure *::before,
+  .game-adventure *::after,
+  .game-garden-reveal *,
+  .game-garden-reveal *::before,
+  .game-garden-reveal *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important;}
+}
+.game-garden-reveal{display:block; min-height:0; padding:8px; border:1px solid #D7B84F; border-radius:25px; background:radial-gradient(circle at 50% 0%,rgba(255,231,154,.16),transparent 42%),linear-gradient(145deg,#0C5B3A,#06452D 72%,#173E2F); box-shadow:0 18px 34px -19px rgba(0,54,33,.72); text-align:center;}
+.game-garden-reveal::before{inset:6px; width:auto; height:auto; border:1px solid rgba(255,231,154,.32); border-radius:19px; box-shadow:none; transform:none;}
+.game-garden-reveal::after{inset:auto 10% 12px; height:20px; border:0; background:radial-gradient(ellipse,rgba(0,24,16,.22),transparent 72%);}
+.game-invite-paper{position:relative; isolation:isolate; overflow:hidden; padding:18px 18px 15px; border:1px solid rgba(219,197,122,.8); border-radius:18px; background:linear-gradient(145deg,#FFFDF5,#F7F1DE); box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 8px 18px -14px rgba(0,0,0,.4); animation:gameInviteOpen .7s cubic-bezier(.2,.8,.2,1) both;}
+.game-invite-paper::before{position:absolute; z-index:0; inset:8px; border:1px solid rgba(181,151,73,.3); border-radius:12px; content:''; pointer-events:none;}
+.game-invite-paper::after{position:absolute; z-index:0; right:-46px; top:-54px; width:150px; height:150px; border:1px solid rgba(185,156,78,.15); border-radius:50%; box-shadow:0 0 0 12px rgba(185,156,78,.04),0 0 0 26px rgba(185,156,78,.035); content:''; pointer-events:none;}
+.game-invite-paper>*{position:relative; z-index:1;}
+.game-invite-topline{display:flex; align-items:center; justify-content:center; gap:7px; padding:0 0 10px; border-bottom:1px solid rgba(170,147,79,.28); color:#6C7750; font-size:7px; font-weight:900; letter-spacing:.12em;}
+.game-invite-topline svg{width:17px; height:17px; fill:none; stroke:#527F54; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-topline i{width:3px; height:3px; border-radius:50%; background:#C5A64E;}
+.game-invite-flower{position:relative; display:grid; width:102px; height:103px; margin:13px auto 8px; place-items:center;}
+.game-invite-flower::before{position:absolute; inset:12px; border:1px solid rgba(194,160,79,.28); border-radius:50%; background:radial-gradient(circle,#fff 0%,#FFF9E6 70%); box-shadow:0 8px 18px -13px rgba(91,74,28,.48); content:'';}
+.game-invite-flower svg{position:relative; width:88px; height:97px; overflow:visible; animation:gameInviteBloom 4.2s ease-in-out infinite; filter:drop-shadow(0 5px 4px rgba(92,75,31,.13));}
+.game-invite-petals{fill:#F17989; stroke:#FFF9F2; stroke-width:1.8; stroke-linejoin:round;}
+.game-invite-flower circle{fill:#F3D36B; stroke:#FFF8D6; stroke-width:2;}
+.game-invite-flower path{fill:none; stroke:#568E58; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-copy>small{display:block; color:#8B7950; font-family:'Nunito',sans-serif; font-size:9px; font-weight:800; letter-spacing:.03em;}
+.game-invite-copy h3{max-width:100%; margin:4px auto 0; color:#15563A; font-family:'Fraunces',serif; font-size:34px; font-weight:800; line-height:1.06; overflow-wrap:anywhere; animation:gameRevealText .65s .15s both;}
+.game-invite-category{display:inline-block; margin-top:7px; padding:5px 9px; border:1px solid rgba(174,142,58,.38); border-radius:100px; background:rgba(255,255,255,.58); color:#917432; font-size:7px; font-weight:900; letter-spacing:.17em;}
+.game-invite-copy p{max-width:330px; margin:8px auto 0; color:#6C7555; font-size:10px; font-weight:700; line-height:1.5;}
+.game-invite-divider{display:flex; align-items:center; justify-content:center; gap:8px; max-width:210px; margin:13px auto 11px; color:#B59845; font-size:10px;}
+.game-invite-divider i{height:1px; flex:1; background:linear-gradient(90deg,transparent,#C8B16C);}
+.game-invite-divider i:last-child{transform:rotate(180deg);}
+.game-invite-footer{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; max-width:330px; margin:0 auto; text-align:left;}
+.game-invite-footer>div:first-child small,.game-invite-footer>div:first-child b{display:block;}
+.game-invite-footer>div:first-child small{color:#A08A51; font-size:6px; font-weight:900; letter-spacing:.12em;}
+.game-invite-footer>div:first-child b{margin-top:3px; color:#476649; font-size:9px; font-weight:900;}
+.game-invite-seal{display:grid; width:42px; height:42px; place-items:center; color:#39764A; animation:gameStamp .7s .3s cubic-bezier(.2,1.5,.4,1) both;}
+.game-invite-seal svg{grid-area:1/1; width:42px; height:42px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-seal span{grid-area:1/1; margin-top:18px; color:#39764A; font-size:5px; font-weight:900; letter-spacing:.06em;}
+.game-invite-signature{color:#6D815B; font-family:'Fraunces',serif; font-size:7px; font-weight:700; letter-spacing:.13em; line-height:1.4; text-align:right;}
+.game-invite-signature b{color:#1C6641; font-size:12px; letter-spacing:.08em;}
+.game-garden-reveal:hover .game-invite-paper{transform:translateY(-2px); box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 12px 22px -13px rgba(0,0,0,.42);}
+@keyframes gameInviteOpen{from{opacity:0; transform:translateY(12px) scale(.97)}to{opacity:1; transform:none}}
+@keyframes gameInviteBloom{0%,100%{transform:scale(.96) rotate(-2deg)}50%{transform:scale(1.04) rotate(2deg)}}
+@media (max-width:480px){
+  .game-garden-reveal{padding:7px;}
+  .game-invite-paper{padding:16px 13px 13px;}
+  .game-invite-flower{width:92px; height:94px; margin:11px auto 6px;}
+  .game-invite-flower svg{width:81px; height:90px;}
+  .game-invite-copy h3{font-size:29px;}
+  .game-invite-copy p{font-size:9px;}
+  .game-invite-footer{gap:7px;}
+}
+.game-garden-reveal{display:block; min-height:0; overflow:hidden; padding:9px; border:1px solid #DAB84F; border-radius:29px; background:radial-gradient(ellipse at 50% 0%,rgba(255,225,129,.32),transparent 38%),radial-gradient(circle at 0% 100%,rgba(56,142,88,.25),transparent 35%),linear-gradient(145deg,#105C3A,#063C2A 72%,#092B20); box-shadow:0 28px 65px -24px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.12); text-align:center;}
+.game-garden-reveal::before{inset:6px; width:auto; height:auto; border:1px solid rgba(255,231,154,.34); border-radius:23px; box-shadow:inset 0 0 0 5px rgba(255,255,255,.025); transform:none;}
+.game-garden-reveal::after{inset:auto 10% 12px; height:20px; border:0; background:radial-gradient(ellipse,rgba(0,24,16,.3),transparent 72%);}
+.game-invite-paper{position:relative; isolation:isolate; display:flex; min-height:530px; flex-direction:column; align-items:center; justify-content:space-between; overflow:hidden; padding:25px 20px 19px; border:1px solid rgba(225,198,122,.94); border-radius:22px; background:radial-gradient(ellipse at 50% 31%,rgba(255,255,255,.98),rgba(255,251,231,.92) 43%,transparent 73%),linear-gradient(155deg,#FFFDF5,#F1E9D1); box-shadow:inset 0 0 0 4px rgba(255,255,255,.68),0 14px 28px -17px rgba(0,0,0,.55); animation:gameInviteOpen .7s cubic-bezier(.2,.8,.2,1) both;}
+.game-invite-paper::before{position:absolute; z-index:0; inset:10px; border:1px solid rgba(169,135,55,.38); border-radius:15px; background:repeating-linear-gradient(135deg,transparent 0 27px,rgba(92,133,76,.035) 28px 29px,transparent 30px 56px); content:''; pointer-events:none;}
+.game-invite-paper::after{position:absolute; z-index:0; right:-76px; top:-87px; width:220px; height:220px; border:1px solid rgba(185,156,78,.22); border-radius:50%; box-shadow:0 0 0 13px rgba(185,156,78,.055),0 0 0 28px rgba(185,156,78,.04),0 0 0 44px rgba(185,156,78,.025); content:''; pointer-events:none;}
+.game-invite-paper>*{position:relative; z-index:1;}
+.game-invite-topline{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 13px; border:1px solid rgba(128,149,100,.32); border-radius:100px; background:linear-gradient(120deg,rgba(255,255,255,.95),rgba(239,245,226,.9)); color:#456944; font-size:8px; font-weight:900; letter-spacing:.13em; box-shadow:0 5px 13px -10px rgba(47,83,48,.42);}
+.game-invite-topline svg{width:19px; height:19px; fill:none; stroke:#528854; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-topline i{width:4px; height:4px; border-radius:50%; background:#D2AC47; box-shadow:0 0 0 3px rgba(210,172,71,.12);}
+.game-invite-flower{position:relative; display:grid; width:142px; height:142px; flex:none; margin:17px auto 12px; place-items:center;}
+.game-invite-flower::before{position:absolute; inset:10px; border:1px solid rgba(188,152,65,.58); border-radius:50%; background:radial-gradient(circle at 38% 30%,#FFFDF2,#F8E9BB 73%,#E8D18A); box-shadow:0 11px 26px -13px rgba(94,71,20,.55),inset 0 0 0 5px rgba(255,255,255,.58); content:'';}
+.game-invite-flower::after{position:absolute; inset:2px; border:1px dashed rgba(160,131,56,.56); border-radius:50%; content:''; animation:gameInviteOrbit 24s linear infinite;}
+.game-invite-flower svg{position:relative; z-index:1; width:118px; height:130px; overflow:visible; animation:gameInviteBloom 4.2s ease-in-out infinite; filter:drop-shadow(0 8px 7px rgba(67,66,33,.2));}
+.game-invite-petals{fill:#F17888; stroke:#FFF9F2; stroke-width:1.8; stroke-linejoin:round;}
+.game-invite-flower circle{fill:#F3D36B; stroke:#FFF8D6; stroke-width:2;}
+.game-invite-flower path{fill:none; stroke:#568E58; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-copy{max-width:100%;}
+.game-invite-copy>small{display:block; color:#A37C32; font-family:'Nunito',sans-serif; font-size:8px; font-weight:900; letter-spacing:.18em; text-transform:uppercase;}
+.game-invite-copy h3{max-width:100%; margin:8px auto 0; color:#124D35; font-family:'Fraunces',serif; font-size:39px; font-weight:800; line-height:1.02; letter-spacing:-.025em; overflow-wrap:anywhere; text-shadow:0 2px 0 rgba(220,192,113,.25); animation:gameRevealText .65s .15s both;}
+.game-invite-category{display:inline-flex; align-items:center; gap:7px; margin-top:11px; padding:8px 13px; border:1px solid rgba(169,135,55,.5); border-radius:100px; background:linear-gradient(120deg,#FFF9E2,#F2E3B6); color:#806522; font-size:8px; font-weight:900; letter-spacing:.16em; box-shadow:0 5px 12px -9px rgba(112,81,18,.45);}
+.game-invite-category::before,.game-invite-category::after{width:4px; height:4px; border-radius:50%; background:#D6B453; content:'';}
+.game-invite-copy p{max-width:300px; margin:13px auto 0; color:#687658; font-size:11px; font-weight:700; line-height:1.6;}
+.game-invite-divider{display:flex; align-items:center; justify-content:center; gap:10px; width:74%; margin:19px auto 15px; color:#B59845; font-size:13px;}
+.game-invite-divider i{height:1px; flex:1; background:linear-gradient(90deg,transparent,#C8B16C);}
+.game-invite-divider i:last-child{transform:rotate(180deg);}
+.game-invite-footer{display:grid; width:100%; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; max-width:330px; margin:0 auto; padding-top:13px; border-top:1px solid rgba(169,135,55,.24); text-align:left;}
+.game-invite-footer>div:first-child small,.game-invite-footer>div:first-child b{display:block;}
+.game-invite-footer>div:first-child small{color:#A08A51; font-size:7px; font-weight:900; letter-spacing:.13em;}
+.game-invite-footer>div:first-child b{margin-top:4px; color:#31583A; font-size:10px; font-weight:900;}
+.game-invite-seal{display:grid; width:48px; height:48px; place-items:center; color:#39764A; animation:gameStamp .7s .3s cubic-bezier(.2,1.5,.4,1) both;}
+.game-invite-seal svg{grid-area:1/1; width:48px; height:48px; fill:rgba(225,243,216,.55); stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
+.game-invite-seal span{grid-area:1/1; margin-top:20px; color:#39764A; font-size:6px; font-weight:900; letter-spacing:.07em;}
+.game-invite-signature{color:#6D815B; font-family:'Fraunces',serif; font-size:8px; font-weight:700; letter-spacing:.14em; line-height:1.4; text-align:right;}
+.game-invite-signature b{color:#1C6641; font-size:14px; letter-spacing:.08em;}
+.game-garden-reveal:hover .game-invite-paper{box-shadow:inset 0 0 0 4px rgba(255,255,255,.68),0 17px 30px -14px rgba(0,0,0,.44);}
+@keyframes gameInviteOrbit{to{transform:rotate(1turn)}}
+@media (max-width:480px){
+  .game-garden-reveal{padding:7px; border-radius:24px;}
+  .game-invite-paper{min-height:490px; padding:23px 14px 16px; border-radius:18px;}
+  .game-invite-topline{gap:6px; padding:7px 9px; font-size:7px; letter-spacing:.1em;}
+  .game-invite-flower{width:124px; height:124px; margin:14px auto 10px;}
+  .game-invite-flower svg{width:103px; height:116px;}
+  .game-invite-copy h3{font-size:32px;}
+  .game-invite-copy p{font-size:10px;}
+  .game-invite-divider{margin:15px auto 12px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .game-treasure-reward,.game-treasure-reward *,.game-treasure-reward::before,.game-treasure-reward::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+}
 .game-admin-tabs{margin-bottom:16px;}
 .game-roster-warning{margin-bottom:16px; padding:12px 14px; border:1px solid #F0D8AD; border-radius:14px; background:#FFF8E8; color:#735315; font-size:11px; font-weight:700; line-height:1.5;}
 .game-zones-card{margin-bottom:18px; padding:18px; border:1px solid #E6EBDD; border-radius:20px; background:#fff; box-shadow:var(--shadow);}
@@ -2430,24 +2941,7 @@ label.btn-mini{display:inline-block; cursor:pointer;}
 
   <div class="p-page" data-page="games">
     <div class="back-row"><button class="back-btn" onclick="goTo('dashboard')">‹</button></div>
-    <section class="games-hero">
-      <div class="games-hero-copy">
-        <span class="games-kicker">🌼 GAME CORNER</span>
-        <h2>Siap, Mulai,<br><span>Bersenang-senang!</span></h2>
-        <p>Pilih Game dan seru-seruan bersama teman-teman BAK.</p>
-        <div class="games-count"><b id="games-count">0</b><span>Game<br>SIAP</span></div>
-      </div>
-      <div class="games-art" aria-hidden="true">
-        <span class="games-art-spark">✦</span>
-        <span class="games-art-pad">🎮</span>
-        <span class="games-art-dice">🎲</span>
-        <span class="games-art-flower">✿</span>
-      </div>
-    </section>
     <div id="game-quest-root"><div class="live-empty">Memuat Misi BLOOMS...</div></div>
-    <div class="games-section-head"><div><h3>Game Tambahan</h3><p>Game lain yang disiapkan panitia.</p></div><span>WAKTUNYA MAIN!</span></div>
-    <div class="games-grid" id="games-grid"><div class="live-empty">Memuat...</div></div>
-    <div class="games-note"><span>✨</span><div><b>Makin seru kalau bersama</b><p>Ajak teman, bermain bergantian, dan buat kompetisi kecil yang menyenangkan.</p></div></div>
   </div>
 
   <div class="p-page" data-page="profile">
@@ -2966,6 +3460,7 @@ label.btn-mini{display:inline-block; cursor:pointer;}
       </section>
       <div class="game-roster-head">
         <div><h3>Data semua peserta</h3><p id="game-roster-count">Memuat peserta...</p></div>
+        <button class="btn-mini" type="button" onclick="randomizeGameCompanions(this)">Acak Companion</button>
         <button class="btn-mini blue" onclick="exportGameRosterCsv()">Ekspor CSV</button>
         <input type="search" id="game-roster-search" placeholder="Cari nama, NIM, atau divisi..." oninput="drawGameRosterTable()" aria-label="Cari peserta game">
       </div>
@@ -6902,8 +7397,8 @@ function gameIconSVG(key){
 const GAME_COLOR_CLASSES = ['mc-green','mc-pink','mc-orange','mc-blue','mc-olive','mc-sky'];
 const GAME_ICON_LABELS = { puzzle:'Teka-teki', dice:'Dadu', trophy:'Piala', cards:'Kartu', joystick:'Arkade', star:'Bintang' };
 async function renderGamesPage(){
-  const grid = $id('games-grid'); if(!grid) return;
   renderGameJourney();
+  const grid = $id('games-grid'); if(!grid) return;
   const { data, error } = await sb.from('games').select('*').eq('status','on').order('order_index',{ascending:true});
   if(error){
     console.error(error);
@@ -6927,6 +7422,10 @@ async function renderGamesPage(){
 async function renderGameJourney(){
   const root = $id('game-quest-root');
   if(!root || !currentUser) return;
+  if(gameSelfiePreviewUrl){
+    URL.revokeObjectURL(gameSelfiePreviewUrl);
+    gameSelfiePreviewUrl = null;
+  }
   root.innerHTML = '<div class="live-empty">Memuat progres misi...</div>';
   const { data, error } = await sb.rpc('game_get_state', {
     p_nim:String(currentUser.nim),
@@ -6946,87 +7445,502 @@ function drawGameJourney(state){
   const missionOne = state.mission_one_complete === true;
   const missionTwo = state.mission_two_complete === true;
   const groupSize = Math.max(0, Number(state.group_size) || 0);
+  const completedMissions = Number(missionOne) + Number(missionTwo);
+  const progressPercent = completedMissions * 50;
   const incoming = Array.isArray(state.incoming_requests) ? state.incoming_requests : [];
   const outgoing = state.outgoing_request || null;
   const companion = state.companion || null;
   const invitation = state.garden_invitation || '';
+  const activeScreen = missionOne ? (missionTwo ? 'garden' : 'mission-two') : 'mission-one';
+  const continueLabel = missionOne ? (missionTwo ? 'Lihat undangan' : 'Lanjut ke Misi 2') : 'Mulai Misi 1';
   const answerRows = Array.from({length:groupSize}, (_,i)=>`
     <div class="game-answer-row">
-      <strong>ANGGOTA ${i+1}</strong>
-      <div class="game-answer-field"><label>Nama lengkap</label><input type="text" data-game-answer="name" autocomplete="off" required></div>
-      <div class="game-answer-field"><label>Tempat lahir</label><input type="text" data-game-answer="birth_place" autocomplete="off" required></div>
-      <div class="game-answer-field"><label>Tanggal lahir</label><input type="date" data-game-answer="birth_date" required></div>
+      <div class="game-answer-card-top">
+        <span class="game-answer-flower" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4c3 0 3 5 5 7s7 1 7 4-5 3-7 5-2 8-5 8-3-6-5-8-7-2-7-5 5-2 7-4 2-7 5-7Z"/><circle cx="16" cy="15" r="3"/></svg></span>
+        <span><small>JEJAK KELOMPOK</small><b>Teman kelompok</b></span>
+        <span class="game-answer-index">${String(i+1).padStart(2,'0')}</span>
+      </div>
+      <div class="game-answer-fields">
+        <div class="game-answer-field"><label>Nama lengkap<input type="text" data-game-answer="name" aria-label="Nama lengkap teman ${i+1}" placeholder="Tulis nama temanmu" autocomplete="off" required></label></div>
+        <div class="game-answer-field"><label>Tempat lahir<input type="text" data-game-answer="birth_place" aria-label="Tempat lahir teman ${i+1}" placeholder="Contoh: Semarang" autocomplete="off" required></label></div>
+        <div class="game-answer-field"><label>Tanggal lahir<input type="date" data-game-answer="birth_date" aria-label="Tanggal lahir teman ${i+1}" required></label></div>
+      </div>
     </div>`).join('');
   const missionOneContent = missionOne
-    ? '<div class="game-mission-message good">✓ Cap benar! Seluruh anggota kelompok berhasil diverifikasi. Misi 2 terbuka.</div>'
+      ? `<div class="game-complete-state">
+          <span class="game-complete-seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m8 16 5 5L24 10"/><circle cx="16" cy="16" r="13"/></svg></span>
+          <div><small>CAP MISI 01 • BERHASIL</small><b>Jejak kelompokmu sudah terbuka!</b><p>Data teman satu kelompokmu cocok. Jalan menuju companion kini terbuka.</p></div>
+        </div>`
     : groupSize
-      ? `<form onsubmit="submitGameMissionOne(event)">
-          <div class="game-answer-list">${answerRows}</div>
-          <button class="game-action-button" type="submit">Verifikasi Jawaban</button>
-          <div class="game-mission-message hidden" id="game-mission-one-feedback" role="status"></div>
-        </form>`
-      : '<div class="game-mission-message">Kamu belum terdaftar dalam kelompok. Minta panitia memperbarui kelompokmu.</div>';
+        ? `<div class="game-mission-instruction-paper" id="game-mission-one-instructions">
+            <span class="game-paper-tape" aria-hidden="true"></span>
+            <small class="game-paper-kicker">CATATAN PENJELAJAH • MISI 01</small>
+            <h5>Kenali teman satu kelompokmu</h5>
+            <p>BAK Famz, taman kelompok hanya akan mekar saat kalian saling mengenal. Isi satu kartu untuk setiap temanmu dan buka cap pertama perjalanan.</p>
+            <ul>
+              <li><b>Dirimu sendiri tidak perlu diisi.</b> Kartu yang tersedia hanya untuk anggota kelompok lainnya.</li>
+              <li><b>Tempat dan tanggal lahir harus tepat.</b> Cocokkan keduanya dengan data temanmu.</li>
+            </ul>
+            <div class="game-paper-footer"><span>Isi ${groupSize} kartu teman</span><button type="button" class="game-action-button" onclick="startGameMissionOne()">Yuk, Kenalan! <span aria-hidden="true">→</span></button></div>
+          </div>
+          <form class="game-challenge-form" id="game-mission-one-challenge" onsubmit="submitGameMissionOne(event)" oninput="updateGameMissionOneProgress()" hidden>
+            <div class="game-answer-progress" aria-live="polite">
+              <div class="game-answer-progress-track"><span id="game-answer-progress-fill"></span></div>
+              <b id="game-answer-progress-label">0 / ${groupSize} kartu lengkap</b>
+            </div>
+            <div class="game-answer-list">${answerRows}</div>
+            <div class="game-challenge-submit">
+              <p>Nama cukup diisi. Tempat dan tanggal lahir menjadi kunci untuk membuka cap.</p>
+              <button class="game-action-button" type="submit">Periksa Petunjuk <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="game-mission-message hidden" id="game-mission-one-feedback" role="status"></div>
+          </form>`
+      : '<div class="game-mission-message">Kamu belum terdaftar dalam kelompok atau belum memiliki teman satu kelompok. Minta panitia memeriksa pembagian kelompokmu.</div>';
   const missionTwoContent = !missionOne
-    ? '<div class="game-mission-message">Selesaikan Misi 1 untuk membuka misi ini.</div>'
+      ? `<div class="game-locked-state"><span class="game-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><div><b>Jalur companion masih terkunci</b><p>Selesaikan Misi 1 untuk membuka perkenalan rahasia ini.</p></div></div>`
     : missionTwo
-      ? '<div class="game-mission-message good">✓ Companion sudah menyetujui perkenalanmu. Misi 2 selesai!</div>'
+        ? `<div class="game-complete-state">
+            <span class="game-complete-seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m8 16 5 5L24 10"/><circle cx="16" cy="16" r="13"/></svg></span>
+            <div><small>CAP MISI 02 • BERHASIL</small><b>Companion-mu sudah menyambutmu!</b><p>Persetujuan sudah diterima. Tinggal buka undangan Garden Zone-mu.</p></div>
+          </div>`
       : !companion
         ? '<div class="game-mission-message">Companion belum ditentukan. Hubungi panitia untuk melengkapi pembagian.</div>'
-        : `<div class="game-companion-card"><div><small>COMPANION-MU</small><b>${escHTML(companion.name || 'Peserta')}</b></div><span class="pill pill-green">Kelompok ${escHTML(companion.group || '—')}</span></div>
+        : `<div class="game-companion-card game-companion-feature">
+            <span class="game-companion-orbit" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7c3.4 0 5 5.3 7.3 6.7 2.4 1.4 7.7.2 9.4 3.1 1.7 2.9-1.6 7.2-1.6 10 0 2.9 3.3 7.2 1.6 10.1-1.7 2.9-7 1.7-9.4 3.1C29 41.4 27.4 47 24 47s-5-5.6-7.3-7c-2.4-1.4-7.7-.2-9.4-3.1-1.7-2.9 1.6-7.2 1.6-10.1 0-2.8-3.3-7.1-1.6-10 1.7-2.9 7-1.7 9.4-3.1C19 12.3 20.6 7 24 7Z"/><circle cx="24" cy="27" r="6"/></svg></span>
+            <div><small>TEMAN RAHASIA • COMPANION-MU</small><b>${escHTML(companion.name || 'Peserta')}</b><span>Kelompok ${escHTML(companion.group || '—')}</span></div>
+            <span class="game-companion-spark" aria-hidden="true">✦</span>
+          </div>
           ${outgoing && outgoing.status === 'pending'
-            ? '<div class="game-mission-message">Permintaan perkenalan sudah dikirim. Menunggu persetujuan companion. Tekan “Perbarui” untuk memeriksa status terbaru.</div>'
+            ? `<div class="game-request-status pending"><span class="game-status-pulse"></span><div><b>Pesanmu sedang menyeberang!</b><p>Permintaan terkirim. Companion-mu perlu menyetujui perkenalan ini.</p></div></div>`
             : outgoing && outgoing.status === 'rejected'
-              ? '<div class="game-mission-message">Permintaan sebelumnya belum disetujui. Periksa kembali PIN dan kirim swafoto baru untuk mencoba lagi.</div>'
+              ? '<div class="game-request-status retry"><span aria-hidden="true">↻</span><div><b>Coba sekali lagi</b><p>Periksa PIN dan kirim swafoto baru untuk mengulang perkenalan.</p></div></div>'
               : ''}
           ${!outgoing || outgoing.status === 'rejected'
-            ? `<form class="game-proof-form" onsubmit="submitGameCompanionProof(event)">
-                <div class="game-proof-field"><label>PIN PESERTA COMPANION</label><input type="password" name="companion_pin" inputmode="numeric" autocomplete="off" required></div>
-                <div class="game-proof-field"><label>SWAFOTO BERSAMA</label><input type="file" name="selfie" accept="image/png,image/jpeg,image/webp" capture="user" required></div>
-                <button class="game-action-button" type="submit">Kirim Permintaan</button>
+            ? `<form class="game-proof-form game-proof-adventure" onsubmit="submitGameCompanionProof(event)">
+                <div class="game-proof-field game-pin-field"><label for="game-companion-pin">PIN RAHASIA COMPANION</label>
+                  <div class="game-pin-control"><input id="game-companion-pin" type="password" name="companion_pin" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN temanmu" required><button type="button" onclick="toggleGamePinVisibility(this)" aria-label="Tampilkan PIN">Lihat</button></div>
+                </div>
+                <div class="game-proof-field game-selfie-field"><label for="game-selfie-input">BUKTI PERKENALAN • SWAFOTO</label>
+                  <input id="game-selfie-input" type="file" name="selfie" accept="image/png,image/jpeg,image/webp" capture="user" onchange="previewGameSelfie(this)" required>
+                  <div class="game-selfie-preview" id="game-selfie-preview"><span class="game-selfie-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><img alt="Pratinjau swafoto" hidden><span data-selfie-name>Pilih foto untuk bukti perkenalan</span></div>
+                </div>
+                <button class="game-action-button game-proof-submit" type="submit"><span>Kirim pesan perkenalan</span><span aria-hidden="true">↗</span></button>
               </form>`
             : ''}`;
   const incomingContent = incoming.length ? incoming.map(request=>`
-    <article class="game-request-card">
+      <article class="game-request-card game-inbox-card">
       <img src="${escHTML(request.selfie_url)}" alt="Swafoto permintaan perkenalan dari ${escHTML(request.requester_name)}" loading="lazy">
-      <div><b>${escHTML(request.requester_name)}</b><p>Ingin menyelesaikan Misi 2 bersamamu. Periksa swafoto lalu pilih tanggapan.</p>
+        <div><small>ADA PESAN PERKENALAN</small><b>${escHTML(request.requester_name)}</b><p>Mengajakmu menuntaskan Misi 2 bersama. Lihat swafoto lalu pilih tanggapan.</p>
         <div class="game-request-actions">
-          <button type="button" onclick="respondGameCompanionRequest(${Number(request.id)},true)">Setujui</button>
-          <button class="reject" type="button" onclick="respondGameCompanionRequest(${Number(request.id)},false)">Tolak</button>
+            <button type="button" onclick="respondGameCompanionRequest(${Number(request.id)},true)"><span aria-hidden="true">✓</span> Sambut</button>
+            <button class="reject" type="button" onclick="respondGameCompanionRequest(${Number(request.id)},false)">Belum dulu</button>
         </div>
       </div>
     </article>`).join('') : '<div class="game-mission-message">Belum ada permintaan perkenalan untukmu.</div>';
   const invitationContent = missionOne && missionTwo
     ? invitation
-      ? `<div class="game-garden-invitation"><small>UNDANGAN AKHIR • GARDEN ZONE</small><h3>${escHTML(invitation)}</h3><p>Selamat! Kamu resmi diundang bergabung ke Garden Zone-mu.</p></div>`
-      : '<div class="game-mission-message">Misi selesai! Panitia sedang menyiapkan nama bunga Garden Zone-mu.</div>'
+        ? `<section class="game-garden-invitation game-garden-reveal">
+            <div class="game-invite-paper">
+              <div class="game-invite-topline">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9m0 5c-5-5-8-2-8-2 1 4 4 6 8 5m0-5c4-5 7-2 7-2-1 4-4 6-7 5M12 9c-4-4-1-7-1-7 3 2 4 4 3 7"/></svg>
+                <span>BLOOMS 2027</span><i></i><span>UNDANGAN GARDEN ZONE</span>
+              </div>
+              <div class="game-invite-flower" aria-hidden="true">
+                <svg viewBox="0 0 100 110">
+                  <g class="game-invite-petals">
+                    <ellipse cx="50" cy="22" rx="11" ry="20"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(45 50 47)"/>
+                    <ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(90 50 47)"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(135 50 47)"/>
+                    <ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(180 50 47)"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(225 50 47)"/>
+                    <ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(270 50 47)"/><ellipse cx="50" cy="22" rx="11" ry="20" transform="rotate(315 50 47)"/>
+                  </g>
+                  <circle cx="50" cy="47" r="11"/>
+                  <path d="M50 59v42m0-19c-10-10-19-6-19-6 3 10 11 14 19 11m0-10c9-10 18-6 18-6-2 10-10 14-18 12"/>
+                </svg>
+              </div>
+              <div class="game-invite-copy">
+                <small>DUA MISI • SATU PETUALANGAN BARU</small>
+                <h3>${escHTML(invitation)}</h3>
+                <span class="game-invite-category">GARDEN ZONE</span>
+                <p>Perjalananmu bersemi di sini. Masuki Secret Garden dan mulailah tumbuh bersama teman-teman barumu.</p>
+              </div>
+              <div class="game-invite-divider" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+              <div class="game-invite-footer">
+                <div><small>PERJALANANMU</small><b>2 misi terselesaikan</b></div>
+                <div class="game-invite-seal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="m12 20 5 5 11-11"/></svg><span>RESMI</span></div>
+                <div class="game-invite-signature">BLOOMS<br><b>2027</b></div>
+              </div>
+            </div>
+          </section>`
+        : `<section class="game-garden-invitation game-garden-wait"><span class="game-wait-orbit" aria-hidden="true">✦</span><small>DUA MISI SELESAI</small><h3>Undanganmu sedang disiapkan</h3><p>Semua tantangan sudah dituntaskan. Panitia sedang menyiapkan nama bunga Garden Zone-mu.</p></section>`
+    : '';
+  const treasureUnlocked = missionOne && missionTwo;
+  const treasureReward = treasureUnlocked
+    ? `<div class="game-treasure-modal-card">
+        <button type="button" class="game-invite-close" onclick="closeGameTreasure()" aria-label="Tutup undangan dan kembalikan ke peti">×</button>
+        ${invitationContent}
+      </div>`
     : '';
 
   root.innerHTML = `
     <div class="game-quest-wrap">
-      <div class="game-quest-card">
-        <div class="game-quest-heading">
-          <div><small>PETUALANGAN BLOOMS</small><h3>Dua Misi, Satu Garden</h3><p>Kenali teman kelompokmu, temukan companion, lalu buka undangan Garden Zone.</p></div>
-          <button type="button" class="game-quest-refresh" onclick="renderGameJourney()">↻ Perbarui</button>
-        </div>
-        <div class="game-quest-steps">
-          <div class="game-quest-step ${missionOne?'done':'active'}"><span class="game-quest-step-n">${missionOne?'✓':'01'}</span><div><b>Kenalan dengan kelompok</b><small>${missionOne?'SELESAI':'MISI PERTAMA'}</small></div></div>
-          <div class="game-quest-step ${missionTwo?'done':missionOne?'active':'locked'}"><span class="game-quest-step-n">${missionTwo?'✓':missionOne?'02':'🔒'}</span><div><b>Temukan companion</b><small>${missionTwo?'SELESAI':missionOne?'MISI TERBUKA':'TERKUNCI'}</small></div></div>
-        </div>
-        <section class="game-mission-panel">
-          <div class="game-mission-title"><span>01</span><div><b>Yuk kenalan dengan teman kelompokmu</b><small>Isi nama lengkap, tempat lahir, dan tanggal lahir seluruh anggota kelompok (${groupSize} orang).</small></div></div>
-          ${missionOneContent}
-        </section>
-        <section class="game-mission-panel ${missionOne?'':'locked'}">
-          <div class="game-mission-title"><span>${missionTwo?'✓':'02'}</span><div><b>Kenalan dengan companion</b><small>Perkenalan harus dikonfirmasi oleh companion-mu.</small></div></div>
-          ${missionTwoContent}
-        </section>
-        <section class="game-mission-panel">
-          <div class="game-mission-title"><span>✉</span><div><b>Permintaan perkenalan</b><small>Setujui atau tolak permintaan yang masuk ke akunmu.</small></div></div>
-          <div class="game-request-list">${incomingContent}</div>
-        </section>
-        ${invitationContent}
+        <div class="game-adventure">
+          <header class="game-adventure-hero progress-${completedMissions}" id="game-adventure-hero">
+            <div class="game-adventure-copy">
+              <span class="game-adventure-kicker"><i></i> PETUALANGAN BLOOMS • 2 MISI</span>
+              <h3>Petualangan<br><span>BLOOMS</span></h3>
+              <p>Temukan cerita teman-temanmu. Buka jalan menuju taman rahasia.</p>
+              <div class="game-adventure-meta"><span>PROGRES PETUALANGAN</span><b>${completedMissions} / 2</b></div>
+              <div class="game-adventure-track" role="progressbar" aria-label="Progres petualangan" aria-valuenow="${progressPercent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${progressPercent}%"></span></div>
+              <button type="button" class="game-adventure-continue" onclick="openGameScreen('${activeScreen}')">${continueLabel}<span aria-hidden="true">→</span></button>
+            </div>
+            <div class="game-adventure-art" aria-hidden="true">
+              <span class="game-adventure-orbit orbit-one"></span><span class="game-adventure-orbit orbit-two"></span>
+              <svg viewBox="0 0 120 150"><path class="adventure-stem" d="M60 91c0 20 1 33 0 47"/><path class="adventure-leaf" d="M59 119c-19-20-32-12-34-11 5 17 18 23 34 19m2-18c17-17 30-10 32-9-5 15-16 21-32 18"/><g class="adventure-flower"><ellipse cx="60" cy="37" rx="15" ry="27"/><ellipse cx="60" cy="37" rx="15" ry="27" transform="rotate(60 60 60)"/><ellipse cx="60" cy="37" rx="15" ry="27" transform="rotate(120 60 60)"/><ellipse cx="60" cy="37" rx="15" ry="27" transform="rotate(180 60 60)"/><ellipse cx="60" cy="37" rx="15" ry="27" transform="rotate(240 60 60)"/><ellipse cx="60" cy="37" rx="15" ry="27" transform="rotate(300 60 60)"/></g><circle class="adventure-center" cx="60" cy="60" r="13"/><path class="adventure-spark" d="M19 48v12m-6-6h12m70-28v12m-6-6h12m9 52v10m-5-5h10"/></svg>
+            </div>
+            <span class="game-adventure-orbit-label">TUMBUH<br>BERSAMA</span>
+          </header>
+          <div class="game-map-screen" id="game-map-screen">
+          <section class="game-map-section" aria-label="Peta menuju Secret Garden">
+            <div class="game-map-heading"><div><small>PETA PETUALANGAN</small><h4>Menuju Secret Garden</h4></div><span class="game-map-compass" aria-hidden="true">N <b>↑</b></span></div>
+            <div class="game-world-map">
+              <span class="game-map-landmark map-landmark-pond" aria-hidden="true"></span>
+              <svg class="game-map-scenery" viewBox="0 0 360 360" preserveAspectRatio="none" aria-hidden="true">
+                <path class="forest-ground" d="M0 66Q50 42 92 70T176 72Q219 38 264 64T360 57V360H0Z"/>
+                <g class="forest-tree tree-a" transform="translate(0 4) scale(.72)">
+                  <ellipse class="tree-shadow" cx="23" cy="56" rx="22" ry="5"/>
+                  <g class="tree-sway"><path class="tree-trunk" d="M20 43h6v13h-6z"/><path class="tree-canopy-deep" d="M23 0 3 27h11L1 41h15L6 52h34L30 41h15L32 27h11z"/><path class="tree-canopy-mid" d="m23 8-12 18h8L9 39h12v8h8v-8h12L29 26h8z"/><path class="tree-leaf" d="m23 10-7 13h5L13 35h10z"/></g>
+                </g>
+                <g class="forest-tree tree-b" transform="translate(305 8) scale(.78)">
+                  <ellipse class="tree-shadow" cx="22" cy="50" rx="21" ry="5"/>
+                  <g class="tree-sway"><path class="tree-trunk" d="M19 36h6v15h-6z"/><path class="tree-canopy-deep" d="M22 1C8 1 4 12 7 19 0 26 6 36 15 36h15c11 0 15-12 7-19C40 8 31 1 22 1Z"/><circle class="tree-canopy-mid" cx="15" cy="17" r="10"/><circle class="tree-canopy-light" cx="29" cy="15" r="11"/><circle class="tree-leaf" cx="22" cy="9" r="6"/></g>
+                </g>
+                <g class="forest-tree tree-c" transform="translate(255 174) scale(.84)">
+                  <ellipse class="tree-shadow" cx="24" cy="48" rx="23" ry="5"/>
+                  <g class="tree-sway"><path class="tree-trunk" d="M21 34h6v15h-6z"/><path class="tree-canopy-deep" d="M24 0C11 0 7 10 9 18 1 25 7 35 17 35h15c11 0 16-11 8-18C42 8 34 0 24 0Z"/><circle class="tree-canopy-mid" cx="16" cy="17" r="10"/><circle class="tree-canopy-light" cx="30" cy="15" r="11"/><circle class="tree-leaf" cx="24" cy="7" r="6"/></g>
+                </g>
+                <g class="forest-tree tree-d" transform="translate(2 122) scale(.82)">
+                  <ellipse class="tree-shadow" cx="22" cy="52" rx="21" ry="5"/>
+                  <g class="tree-sway"><path class="tree-trunk" d="M19 39h6v13h-6z"/><path class="tree-canopy-deep" d="M22 0 3 25h11L1 39h15L6 49h32L27 39h15L30 25h11z"/><path class="tree-canopy-mid" d="m22 8-12 16h8L9 36h12v8h7v-8h11L28 24h7z"/><path class="tree-leaf" d="m22 10-7 12h5L13 34h9z"/></g>
+                </g>
+                <g class="forest-tree tree-e" transform="translate(166 211) scale(.86)">
+                  <ellipse class="tree-shadow" cx="21" cy="47" rx="20" ry="5"/>
+                  <g class="tree-sway"><path class="tree-trunk" d="M18 33h6v15h-6z"/><path class="tree-canopy-deep" d="M21 0C8 0 4 10 6 17-1 24 5 34 14 34h14c11 0 15-11 8-17C39 8 31 0 21 0Z"/><circle class="tree-canopy-mid" cx="14" cy="16" r="9"/><circle class="tree-canopy-light" cx="28" cy="14" r="10"/><circle class="tree-leaf" cx="21" cy="7" r="5"/></g>
+                </g>
+                <g class="forest-tree tree-a" transform="translate(310 177) scale(.82)">
+                  <ellipse class="tree-shadow" cx="23" cy="56" rx="22" ry="5"/>
+                  <g class="tree-sway"><path class="tree-trunk" d="M20 43h6v13h-6z"/><path class="tree-canopy-deep" d="M23 0 3 27h11L1 41h15L6 52h34L30 41h15L32 27h11z"/><path class="tree-canopy-mid" d="m23 8-12 18h8L9 39h12v8h8v-8h12L29 26h8z"/></g>
+                </g>
+                <g class="map-secret-clearing">
+                  <ellipse class="clearing-glow" cx="310" cy="301" rx="55" ry="56"/>
+                  <ellipse class="clearing-ring" cx="310" cy="301" rx="48" ry="49"/>
+                  <path class="garden-arch" d="M286 322v-22a24 24 0 0 1 48 0v22h-8v-22a16 16 0 0 0-32 0v22z"/>
+                  <path class="garden-arch-inset" d="M300 320v-19a10 10 0 0 1 20 0v19z"/>
+                  <defs><g id="map-garden-daisy"><ellipse fill="currentColor" cx="0" cy="-9" rx="3.3" ry="5"/><ellipse fill="currentColor" cx="0" cy="-9" rx="3.3" ry="5" transform="rotate(60 0 -5)"/><ellipse fill="currentColor" cx="0" cy="-9" rx="3.3" ry="5" transform="rotate(120 0 -5)"/><ellipse fill="currentColor" cx="0" cy="-9" rx="3.3" ry="5" transform="rotate(180 0 -5)"/><ellipse fill="currentColor" cx="0" cy="-9" rx="3.3" ry="5" transform="rotate(240 0 -5)"/><ellipse fill="currentColor" cx="0" cy="-9" rx="3.3" ry="5" transform="rotate(300 0 -5)"/><circle fill="#F6D86F" stroke="#FFF7D6" stroke-width="1" cy="-5" r="2.8"/></g></defs>
+                  <use class="map-garden-daisy" href="#map-garden-daisy" x="270" y="286"/>
+                  <use class="map-garden-daisy gold" href="#map-garden-daisy" x="282" y="320"/>
+                  <use class="map-garden-daisy lilac" href="#map-garden-daisy" x="292" y="267"/>
+                  <use class="map-garden-daisy ivory" href="#map-garden-daisy" x="300" y="342"/>
+                  <use class="map-garden-daisy gold" href="#map-garden-daisy" x="333" y="271"/>
+                  <use class="map-garden-daisy lilac" href="#map-garden-daisy" x="349" y="289"/>
+                  <use class="map-garden-daisy" href="#map-garden-daisy" x="354" y="317"/>
+                  <use class="map-garden-daisy gold" href="#map-garden-daisy" x="338" y="345"/>
+                  <use class="map-garden-daisy lilac" href="#map-garden-daisy" x="263" y="339"/>
+                  <g class="garden-flower flower-a" transform="translate(275 301)"><path class="garden-flower-stem" d="M0 1v15m0-7-5-3m5 7 5-4"/><path class="garden-flower-leaf" d="M0 9q-6-6-7-2 2 4 7 4m0 1q5-6 7-2-2 4-7 4"/><g class="garden-flower-head"><g transform="translate(0 -2)"><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(72 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(144 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(216 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(288 0 -2)"/><circle class="garden-flower-center" cy="-4" r="2"/></g></g></g>
+                  <g class="garden-flower flower-b gold" transform="translate(289 342) scale(.8)"><path class="garden-flower-stem" d="M0 1v15m0-7-5-3m5 7 5-4"/><path class="garden-flower-leaf" d="M0 9q-6-6-7-2 2 4 7 4m0 1q5-6 7-2-2 4-7 4"/><g class="garden-flower-head"><g transform="translate(0 -2)"><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(72 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(144 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(216 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(288 0 -2)"/><circle class="garden-flower-center" cy="-4" r="2"/></g></g></g>
+                  <g class="garden-flower flower-c lilac" transform="translate(344 303) scale(.84)"><path class="garden-flower-stem" d="M0 1v15m0-7-5-3m5 7 5-4"/><path class="garden-flower-leaf" d="M0 9q-6-6-7-2 2 4 7 4m0 1q5-6 7-2-2 4-7 4"/><g class="garden-flower-head"><g transform="translate(0 -2)"><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(72 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(144 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(216 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(288 0 -2)"/><circle class="garden-flower-center" cy="-4" r="2"/></g></g></g>
+                  <g class="garden-flower flower-d" transform="translate(345 340) scale(.7)"><path class="garden-flower-stem" d="M0 1v15m0-7-5-3m5 7 5-4"/><path class="garden-flower-leaf" d="M0 9q-6-6-7-2 2 4 7 4m0 1q5-6 7-2-2 4-7 4"/><g class="garden-flower-head"><g transform="translate(0 -2)"><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(72 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(144 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(216 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(288 0 -2)"/><circle class="garden-flower-center" cy="-4" r="2"/></g></g></g>
+                  <g class="garden-flower flower-a gold" transform="translate(277 341) scale(.68)"><path class="garden-flower-stem" d="M0 1v15m0-7-5-3m5 7 5-4"/><path class="garden-flower-leaf" d="M0 9q-6-6-7-2 2 4 7 4m0 1q5-6 7-2-2 4-7 4"/><g class="garden-flower-head"><g transform="translate(0 -2)"><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(72 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(144 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(216 0 -2)"/><ellipse class="garden-petal" cx="0" cy="-4" rx="2.4" ry="4" transform="rotate(288 0 -2)"/><circle class="garden-flower-center" cy="-4" r="2"/></g></g></g>
+                </g>
+                <circle class="map-firefly firefly-a" cx="79" cy="165" r="2"/>
+                <circle class="map-firefly firefly-b" cx="182" cy="184" r="1.8"/>
+                <circle class="map-firefly firefly-c" cx="237" cy="250" r="2"/>
+              </svg>
+              <svg class="game-map-route" viewBox="0 0 360 360" preserveAspectRatio="none" aria-hidden="true">
+                <path class="game-route-outline" d="M48 43 C100 36 160 36 214 63 C269 90 294 108 276 138 C250 180 145 147 91 188 C38 229 66 284 141 292 C211 299 279 287 318 324"/>
+                <path class="game-route-dashes" d="M48 43 C100 36 160 36 214 63 C269 90 294 108 276 138 C250 180 145 147 91 188 C38 229 66 284 141 292 C211 299 279 287 318 324"/>
+                <path class="game-route-progress" pathLength="100" stroke-dasharray="${progressPercent} 100" d="M48 43 C100 36 160 36 214 63 C269 90 294 108 276 138 C250 180 145 147 91 188 C38 229 66 284 141 292 C211 299 279 287 318 324"/>
+              </svg>
+              <button type="button" class="game-map-stop game-map-stop-gate ${missionOne?'done':'active'}" onclick="openGameScreen('mission-one')" aria-label="Gerbang BLOOMS, mulai perjalanan">
+                <span class="game-map-token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V8l7-4 7 4v12M3 20h18M9 20v-6h6v6"/></svg></span>
+                <span class="game-map-stop-copy">START</span>
+              </button>
+              <button type="button" class="game-map-stop game-map-stop-one ${missionOne?'done':'active'}" onclick="openGameScreen('mission-one')" aria-label="Pos 1: kenalan dengan teman kelompok">
+                <span class="game-map-token"><svg viewBox="0 0 24 24" aria-hidden="true">${missionOne?'<path d="m5 12 4 4L19 6"/>':'<circle cx="9" cy="8" r="2.5"/><circle cx="16" cy="9" r="2"/><path d="M4.5 19c.5-3.4 2.2-5 4.5-5s4 1.6 4.5 5m.5-4.5c2.5-.4 4.5 1 5 4.5"/>'}</svg></span>
+                <span class="game-map-stop-copy">MISI 1</span>
+              </button>
+              <button type="button" id="game-map-stop-two" class="game-map-stop game-map-stop-two ${missionTwo?'done':missionOne?'active':'locked'}" ${missionOne?`onclick="openGameScreen('mission-two')"`:'disabled'} aria-label="${missionOne?'Buka Pos 2: companion':'Pos 2 terkunci'}">
+                <span class="game-map-token"><svg viewBox="0 0 24 24" aria-hidden="true">${missionTwo?'<path d="m5 12 4 4L19 6"/>':missionOne?'<circle cx="9" cy="8" r="2.5"/><circle cx="16" cy="9" r="2"/><path d="M4.5 19c.5-3.4 2.2-5 4.5-5s4 1.6 4.5 5m.5-4.5c2.5-.4 4.5 1 5 4.5"/>':'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>'}</svg></span>
+                <span class="game-map-stop-copy">MISI 2</span>
+              </button>
+              <button type="button" id="game-map-stop-garden" class="game-map-stop game-map-stop-garden ${missionTwo?'done':'locked'}" ${missionTwo?`onclick="openGameScreen('garden')"`:'disabled'} aria-label="${missionTwo?'Secret Garden terbuka':'Secret Garden masih terkunci'}">
+                <span class="game-map-token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V11m0 4c-4-4-7-2-7-2 1 4 4 5 7 4m0-4c3-4 6-2 6-2-1 4-4 5-6 4"/><circle cx="12" cy="7" r="3"/></svg></span>
+                <span class="game-map-stop-copy">SECRET GARDEN</span>
+              </button>
+            </div>
+            <div class="game-map-caption"><span class="game-map-caption-dot"></span>${missionTwo?'Kamu berhasil sampai di Secret Garden!':missionOne?'Pos 01 selesai — teruskan perjalanan ke companion.':'Ikuti jalurnya, singgahi setiap pos, lalu temukan Secret Garden.'}</div>
+          </section>
+          <section class="game-treasure ${treasureUnlocked?'game-treasure-ready':''}" aria-label="Peti harta karun Secret Garden">
+            <div class="game-treasure-heading">
+              <span class="game-treasure-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM2 9l2-5h16l2 5M8 9v11m8-11v11"/><path d="M10 14h4"/></svg></span>
+              <div><small>HADIAH TERAKHIR • SECRET GARDEN</small><h4>Peti Harta Karun</h4></div>
+            </div>
+            <button type="button" class="game-treasure-trigger ${treasureUnlocked?'ready':'locked'}" ${treasureUnlocked?'onclick="toggleGameTreasure(this)"':'disabled'} aria-label="${treasureUnlocked?'Buka peti harta karun untuk melihat undangan Garden Zone':'Peti terkunci. Selesaikan Misi 1 dan Misi 2 untuk membukanya'}" aria-expanded="false" aria-controls="game-treasure-reward">
+              <span class="game-treasure-status" aria-live="polite">${treasureUnlocked?'DUA MISI SELESAI • HADIAH MENUNGGU':'TERKUNCI • SELESAIKAN SEMUA MISI'}</span>
+              <span class="game-treasure-scene" aria-hidden="true">
+                <svg viewBox="0 0 420 300">
+                  <defs>
+                    <linearGradient id="game-treasure-wood" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#C77A39"/><stop offset=".48" stop-color="#A95728"/><stop offset="1" stop-color="#77401F"/></linearGradient>
+                    <linearGradient id="game-treasure-wood-light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6A455"/><stop offset=".52" stop-color="#BC6D34"/><stop offset="1" stop-color="#935027"/></linearGradient>
+                    <linearGradient id="game-treasure-lid-wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E6A657"/><stop offset=".55" stop-color="#BA6B34"/><stop offset="1" stop-color="#8B4A26"/></linearGradient>
+                    <linearGradient id="game-treasure-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF1A9"/><stop offset=".45" stop-color="#DCA943"/><stop offset="1" stop-color="#A97527"/></linearGradient>
+                  </defs>
+                  <ellipse cx="210" cy="270" rx="126" ry="15" fill="#617448" opacity=".19"/>
+                  <g class="game-treasure-glow"><path d="m210 62 8 19 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z"/><circle cx="163" cy="112" r="5"/><circle cx="257" cy="104" r="4"/></g>
+                  <g class="game-treasure-chest">
+                    <path class="game-treasure-body" d="M91 150h238v88c0 14-10 24-24 24H115c-14 0-24-10-24-24z"/>
+                    <path class="game-treasure-wood-light" d="M103 164h214v27H103zm0 38h214v28H103zm12 45h190v7H115z"/>
+                    <path class="game-treasure-wood-line" d="M103 192h214m-214 38h214M122 163v27m-8 12v28m174-67v27m13 12v28"/>
+                    <g class="game-treasure-lid">
+                      <path class="game-treasure-lid-top" d="M91 158v-31c0-25 20-45 45-45h148c25 0 45 20 45 45v31z"/>
+                      <path class="game-treasure-gold-line" d="M101 127c0-19 16-35 35-35h148c19 0 35 16 35 35"/>
+                      <path class="game-treasure-gold" d="M126 84h17v74h-17zm151 0h17v74h-17z"/>
+                      <path class="game-treasure-gold-line" d="M134 93v55m151-55v55"/>
+                      <circle class="game-treasure-rivet" cx="118" cy="146" r="4"/><circle class="game-treasure-rivet" cx="302" cy="146" r="4"/>
+                    </g>
+                    <path class="game-treasure-gold" d="M91 151h238v14H91zM91 236h238v13H91zM137 153h15v98h-15zm131 0h15v98h-15z"/>
+                    <path class="game-treasure-gold-line" d="M96 155h228m-228 86h228"/>
+                    <circle class="game-treasure-rivet" cx="111" cy="174" r="4"/><circle class="game-treasure-rivet" cx="309" cy="174" r="4"/><circle class="game-treasure-rivet" cx="111" cy="222" r="4"/><circle class="game-treasure-rivet" cx="309" cy="222" r="4"/>
+                  </g>
+                  <g class="game-treasure-chains">
+                    <path class="game-treasure-chain" d="M119 111c-4 40 14 54 18 85 4 23 0 36 27 43m137-128c4 40-14 54-18 85-4 23 0 36-27 43"/>
+                    <path class="game-treasure-chain" d="M120 121c18 15 28 21 43 23m137-23c-18 15-28 21-43 23"/>
+                  </g>
+                  <g class="game-treasure-lock">
+                    <path d="M197 184v-8a13 13 0 0 1 26 0v8" fill="none" stroke="#B77B2E" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="190" y="181" width="40" height="38" rx="8"/>
+                    <circle class="game-treasure-lock-cut" cx="210" cy="196" r="4"/>
+                    <path class="game-treasure-lock-cut" d="M208 198h4l2 9h-8z"/>
+                    <circle class="game-treasure-rivet" cx="197" cy="188" r="2"/><circle class="game-treasure-rivet" cx="223" cy="188" r="2"/>
+                  </g>
+                  <g class="game-treasure-bloom">
+                    <path class="game-treasure-bloom-stem" d="M210 129v25m0-12c-10-10-18-6-18-6 3 9 10 12 18 10m0-9c9-10 18-6 18-6-2 9-9 12-18 10"/>
+                    <g transform="translate(210 111)">
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(45)"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(90)"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(135)"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(180)"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(225)"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(270)"/>
+                      <ellipse class="game-treasure-bloom-petal" cy="-19" rx="10" ry="19" transform="rotate(315)"/>
+                      <circle class="game-treasure-bloom-center" r="10"/>
+                    </g>
+                  </g>
+                </svg>
+              </span>
+              <span class="game-treasure-cta"><b data-treasure-action>${treasureUnlocked?'Buka peti harta karun':'Selesaikan semua misi untuk membuka'}</b><span aria-hidden="true">${treasureUnlocked?'↓':'⌑'}</span></span>
+            </button>
+            <div class="game-treasure-reward" id="game-treasure-reward" role="dialog" aria-modal="true" aria-label="Kartu undangan Garden Zone" hidden>${treasureReward}</div>
+          </section>
+          <section class="game-inbox-section">
+            <div class="game-inbox-heading"><span class="game-inbox-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="m4 7 8 6 8-6"/></svg>${incoming.length?'<i></i>':''}</span><div><small>INBOX COMPANION</small><h4>Pesan perkenalan</h4><p>Teman yang mengajakmu menyelesaikan Misi 2.</p></div></div>
+            <div class="game-request-list">${incomingContent}</div>
+          </section>
+          </div>
+          <section class="game-detail-screen" id="game-detail-screen" hidden>
+            <div class="game-detail-toolbar">
+              <button type="button" class="game-detail-back" onclick="openGameScreen('map')"><span aria-hidden="true">←</span> Kembali ke peta</button>
+              <span id="game-detail-kicker">POS PETUALANGAN</span>
+            </div>
+            <div data-game-detail="mission-one" hidden>
+          <section class="game-adventure-mission ${missionOne?'complete':'current'}" id="game-mission-one">
+            <div class="game-mission-header">
+              <span class="game-mission-emblem">${missionOne?'<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>':'01'}</span>
+              <div class="game-mission-heading"><small>BABAK 01 • TEMAN KELOMPOK</small><h4>Yuk kenalan!</h4><p>Kenali setiap anggota kelompokmu lewat petunjuk rahasia mereka.</p></div>
+              <span class="game-mission-state">${missionOne?'SELESAI':'MISI 1'}</span>
+            </div>
+            <div class="game-mission-body">${missionOneContent}</div>
+          </section>
+            </div>
+            <div data-game-detail="mission-two" hidden>
+          <section class="game-adventure-mission ${missionOne?'current':'locked'} ${missionTwo?'complete':''}" id="game-mission-two">
+            <div class="game-mission-header">
+              <span class="game-mission-emblem">${missionTwo?'<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>':missionOne?'02':'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>'}</span>
+              <div class="game-mission-heading"><small>BABAK 02 • TEMAN BARU</small><h4>Temukan companion</h4><p>Satu pesan, satu swafoto, satu koneksi baru.</p></div>
+              <span class="game-mission-state">${missionTwo?'SELESAI':missionOne?'MISI 2':'TERKUNCI'}</span>
+            </div>
+            <div class="game-mission-body">${missionTwoContent}</div>
+          </section>
+            </div>
+            <div data-game-detail="garden" hidden>${invitationContent}</div>
+          </section>
       </div>
     </div>`;
+  updateGameMissionOneProgress();
+}
+
+function toggleGameTreasure(button){
+  const treasure = button.closest('.game-treasure');
+  const reward = treasure && treasure.querySelector('.game-treasure-reward');
+  if(!treasure || !reward || button.disabled) return;
+  const opening = !treasure.classList.contains('game-treasure-open');
+  if(!opening){
+    closeGameTreasure();
+    return;
+  }
+  const status = treasure.querySelector('.game-treasure-status');
+  const action = treasure.querySelector('[data-treasure-action]');
+  treasure.classList.add('game-treasure-open');
+  button.setAttribute('aria-expanded', 'true');
+  button.setAttribute('aria-label', 'Undangan Garden Zone terbuka');
+  if(status) status.textContent = 'HADIAH MISTERI • MENUNGGU';
+  if(action) action.textContent = 'Undangan di dalam';
+  const arrow = button.querySelector('.game-treasure-cta>span:last-child');
+  if(arrow) arrow.textContent = '✦';
+  const placeholder = document.createElement('span');
+  placeholder.hidden = true;
+  placeholder.dataset.gameTreasurePlaceholder = '';
+  reward.before(placeholder);
+  document.body.appendChild(reward);
+  document.body.classList.add('game-treasure-modal-active');
+  document.addEventListener('keydown', handleGameTreasureKeydown);
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(()=>{
+    if(!treasure.isConnected || !treasure.classList.contains('game-treasure-open')) return;
+    reward.hidden = false;
+    const closeButton = reward.querySelector('.game-invite-close');
+    if(closeButton) closeButton.focus({preventScroll:true});
+  }, reducedMotion ? 0 : 680);
+}
+
+function handleGameTreasureKeydown(event){
+  if(event.key === 'Escape') closeGameTreasure();
+}
+
+function closeGameTreasure(){
+  const treasure = document.querySelector('.game-treasure-open');
+  if(!treasure) return;
+  const trigger = treasure.querySelector('.game-treasure-trigger');
+  const reward = document.getElementById('game-treasure-reward');
+  const modalCard = reward && reward.querySelector('.game-treasure-modal-card');
+  if(!trigger || !reward || reward.classList.contains('game-treasure-reward-returning')) return;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const closeButton = reward.querySelector('.game-invite-close');
+  if(closeButton) closeButton.disabled = true;
+  if(!reward.hidden && modalCard){
+    const cardRect = modalCard.getBoundingClientRect();
+    const sceneRect = trigger.querySelector('.game-treasure-scene').getBoundingClientRect();
+    modalCard.style.setProperty('--treasure-return-x', `${sceneRect.left + sceneRect.width / 2 - cardRect.left - cardRect.width / 2}px`);
+    modalCard.style.setProperty('--treasure-return-y', `${sceneRect.top + sceneRect.height / 2 - cardRect.top - cardRect.height / 2}px`);
+    reward.classList.add('game-treasure-reward-returning');
+  }
+  const finishClosing = ()=>{
+    reward.hidden = true;
+    reward.classList.remove('game-treasure-reward-returning');
+    if(modalCard){
+      modalCard.style.removeProperty('--treasure-return-x');
+      modalCard.style.removeProperty('--treasure-return-y');
+    }
+    if(closeButton) closeButton.disabled = false;
+    treasure.classList.remove('game-treasure-open');
+    const placeholder = document.querySelector('[data-game-treasure-placeholder]');
+    if(placeholder) placeholder.replaceWith(reward);
+    trigger.setAttribute('aria-expanded','false');
+    trigger.setAttribute('aria-label','Buka peti harta karun untuk melihat undangan Garden Zone');
+    const status = treasure.querySelector('.game-treasure-status');
+    const action = trigger.querySelector('[data-treasure-action]');
+    const arrow = trigger.querySelector('.game-treasure-cta>span:last-child');
+    if(status) status.textContent = 'DUA MISI SELESAI • HADIAH MENUNGGU';
+    if(action) action.textContent = 'Buka peti harta karun';
+    if(arrow) arrow.textContent = '↓';
+    document.body.classList.remove('game-treasure-modal-active');
+    document.removeEventListener('keydown', handleGameTreasureKeydown);
+    trigger.focus({preventScroll:true});
+  };
+  if(reducedMotion || reward.hidden){
+    finishClosing();
+  }else{
+    window.setTimeout(finishClosing, 580);
+  }
+}
+
+function updateGameMissionOneProgress(){
+  const form = document.querySelector('#game-mission-one .game-challenge-form');
+  if(!form) return;
+  const rows = [...form.querySelectorAll('.game-answer-row')];
+  const complete = rows.filter(row=>[...row.querySelectorAll('input')].every(input=>input.value.trim())).length;
+  const fill = $id('game-answer-progress-fill');
+  const label = $id('game-answer-progress-label');
+  if(fill) fill.style.width = `${rows.length ? complete / rows.length * 100 : 0}%`;
+  if(label) label.textContent = `${complete} / ${rows.length} kartu lengkap`;
+}
+
+function openGameScreen(screen){
+  const mapScreen = $id('game-map-screen');
+  const detailScreen = $id('game-detail-screen');
+  const hero = $id('game-adventure-hero');
+  if(!mapScreen || !detailScreen || !hero) return;
+  const missionTwoStop = $id('game-map-stop-two');
+  const gardenStop = $id('game-map-stop-garden');
+  if(screen === 'mission-two' && missionTwoStop && missionTwoStop.disabled) return;
+  if(screen === 'garden' && gardenStop && gardenStop.disabled) return;
+  const isMap = screen === 'map';
+  mapScreen.hidden = !isMap;
+  detailScreen.hidden = isMap;
+  hero.hidden = !isMap;
+  document.querySelectorAll('#game-detail-screen [data-game-detail]').forEach(view=>{
+    view.hidden = view.dataset.gameDetail !== screen;
+  });
+  const labels = {
+    'mission-one':'MISI 01 • TEMAN KELOMPOK',
+    'mission-two':'MISI 02 • TEMAN BARU',
+    garden:'TUJUAN AKHIR • SECRET GARDEN'
+  };
+  const kicker = $id('game-detail-kicker');
+  if(kicker) kicker.textContent = labels[screen] || 'POS PETUALANGAN';
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0, behavior:reducedMotion?'auto':'smooth'});
+}
+
+function startGameMissionOne(){
+  const instructions = $id('game-mission-one-instructions');
+  const challenge = $id('game-mission-one-challenge');
+  if(!instructions || !challenge) return;
+  instructions.hidden = true;
+  challenge.hidden = false;
+  const firstInput = challenge.querySelector('input');
+  if(firstInput) firstInput.focus({preventScroll:true});
+}
+
+let gameSelfiePreviewUrl = null;
+function previewGameSelfie(input){
+  const preview = $id('game-selfie-preview');
+  if(!preview) return;
+  const file = input.files && input.files[0];
+  const image = preview.querySelector('img');
+  const name = preview.querySelector('[data-selfie-name]');
+  if(gameSelfiePreviewUrl) URL.revokeObjectURL(gameSelfiePreviewUrl);
+  gameSelfiePreviewUrl = null;
+  if(!file){
+      image.hidden = true;
+      image.removeAttribute('src');
+      name.textContent = 'Pilih foto untuk bukti perkenalan';
+      preview.classList.remove('has-image');
+      return;
+  }
+  gameSelfiePreviewUrl = URL.createObjectURL(file);
+  image.src = gameSelfiePreviewUrl;
+  image.hidden = false;
+  name.textContent = file.name;
+  preview.classList.add('has-image');
+}
+
+function toggleGamePinVisibility(button){
+  const input = button.closest('.game-pin-control').querySelector('input');
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  button.textContent = showing ? 'Lihat' : 'Tutup';
+  button.setAttribute('aria-label', showing ? 'Tampilkan PIN' : 'Sembunyikan PIN');
 }
 
 async function submitGameMissionOne(event){
@@ -7047,7 +7961,7 @@ async function submitGameMissionOne(event){
     p_answers:answers
   });
   button.disabled = false;
-  button.textContent = 'Verifikasi Jawaban';
+  button.textContent = 'Periksa Petunjuk';
   if(error){
     console.error('Jawaban Misi 1 tidak dapat diverifikasi:', error);
     feedback.textContent = 'Verifikasi belum berhasil. Coba lagi atau hubungi panitia.';
@@ -7055,7 +7969,7 @@ async function submitGameMissionOne(event){
     return;
   }
   if(!data || data.complete !== true){
-    feedback.textContent = 'Belum tepat. Periksa kembali nama, tempat lahir, dan tanggal lahir semua anggota.';
+    feedback.textContent = 'Nama cukup diisi. Periksa lagi tempat lahir dan tanggal lahir temanmu.';
     feedback.classList.remove('hidden');
     return;
   }
@@ -7726,8 +8640,9 @@ function drawGameRosterTable(){
       <td><input type="text" data-game-field="birth_place" value="${escHTML(person.birth_place || '')}" maxlength="120" placeholder="Tempat lahir" aria-label="Tempat lahir ${escHTML(person.name)}"></td>
       <td><input type="date" data-game-field="birth_date" value="${escHTML(person.birth_date || '')}" aria-label="Tanggal lahir ${escHTML(person.name)}"></td>
       <td><input type="text" data-game-field="companion_nim" list="game-companion-options" value="${escHTML(person.companion_nim || '')}" placeholder="NIM companion" aria-label="NIM companion ${escHTML(person.name)}"></td>
-      <td><input type="password" data-game-field="participant_pin" value="${escHTML(person.participant_pin || '')}" maxlength="40" autocomplete="new-password" placeholder="PIN peserta" aria-label="PIN peserta ${escHTML(person.name)}"></td>
-      <td><select data-game-field="division_name" onchange="updateGameRosterZone(this)" aria-label="Divisi ${escHTML(person.name)}"><option value="">Pilih divisi</option>${divisionOptions}</select><small class="game-roster-zone">${escHTML(person.garden_zone || 'Belum dipetakan')}</small></td>
+      <td><input type="text" data-game-field="participant_pin" value="${escHTML(person.participant_pin || '')}" maxlength="40" autocomplete="off" placeholder="PIN peserta" aria-label="PIN peserta ${escHTML(person.name)}"></td>
+      <td><select data-game-field="division_name" onchange="updateGameRosterZone(this)" aria-label="Divisi ${escHTML(person.name)}"><option value="">Pilih divisi</option>${divisionOptions}</select></td>
+      <td><small class="game-roster-zone">${escHTML(person.garden_zone || 'Belum dipetakan')}</small></td>
       <td><button class="game-roster-save" type="button" onclick="saveGameRosterProfile(this)">Simpan</button></td>
     </tr>`;
   }).join('');
@@ -7775,6 +8690,67 @@ async function saveGameRosterProfile(button){
     toast(error.message || 'Profil peserta tidak dapat disimpan. Periksa data companion dan coba lagi.', 'warn');
   }finally{
     button.disabled = false;
+  }
+}
+
+async function randomizeGameCompanions(button){
+  if(!gameRosterParticipants.length){
+    toast('Data peserta belum tersedia untuk diacak.', 'warn');
+    return;
+  }
+  if(gameRosterParticipants.length < 2 || gameRosterParticipants.length % 2 !== 0){
+    toast('Jumlah peserta harus genap dan minimal dua orang untuk membuat pasangan.', 'warn');
+    return;
+  }
+  const groupCounts = new Map();
+  for(const person of gameRosterParticipants){
+    const group = String(person.group || '').trim();
+    if(!group){
+      toast(`Kelompok peserta ${person.name || person.nim} belum diisi. Lengkapi kelompok sebelum mengacak Companion.`, 'warn');
+      return;
+    }
+    groupCounts.set(group, (groupCounts.get(group) || 0) + 1);
+  }
+  if(Math.max(...groupCounts.values()) > gameRosterParticipants.length / 2){
+    toast('Jumlah peserta di satu kelompok terlalu banyak untuk dipasangkan semuanya dengan kelompok berbeda.', 'warn');
+    return;
+  }
+  if(!confirm(`Acak ulang Companion untuk semua ${gameRosterParticipants.length} peserta? Pasangan yang sudah ada akan diganti, dan setiap pasangan saling menunjuk dari kelompok berbeda. Jika Misi 2 sudah mulai diproses, reset progres game terlebih dahulu.`)) return;
+
+  button.disabled = true;
+  button.textContent = 'Mengacak...';
+  try{
+    const { data, error } = await sb.rpc('game_admin_randomize_companions', gameAdminIdentity());
+    if(error) throw error;
+    if(!data || !Array.isArray(data.assignments) || data.assignments.length !== gameRosterParticipants.length){
+      throw new Error('Daftar pasangan yang diterima tidak lengkap. Muat ulang data peserta sebelum melanjutkan.');
+    }
+    const companionByNim = new Map(data.assignments.map(pair=>[
+      String(pair.participant_nim),
+      String(pair.companion_nim)
+    ]));
+    const personByNim = new Map(gameRosterParticipants.map(person=>[String(person.nim), person]));
+    for(const person of gameRosterParticipants){
+      const nim = String(person.nim);
+      const companionNim = companionByNim.get(nim);
+      if(!companionNim || !personByNim.has(companionNim)){
+        throw new Error('Data pasangan yang diterima tidak valid. Muat ulang data peserta sebelum melanjutkan.');
+      }
+      person.companion_nim = companionNim;
+      person.companion_name = personByNim.get(companionNim).name || '';
+    }
+    document.querySelectorAll('#game-roster-tbody tr').forEach(row=>{
+      const input = row.querySelector('[data-game-field="companion_nim"]');
+      const companionNim = companionByNim.get(String(row.dataset.participantNim));
+      if(input && companionNim) input.value = companionNim;
+    });
+    toast(`Companion berhasil diacak dan disimpan untuk ${gameRosterParticipants.length} peserta.`, 'good');
+  }catch(error){
+    console.error('Companion peserta tidak dapat diacak:', error);
+    toast(error.message || 'Companion tidak dapat diacak. Coba lagi.', 'warn');
+  }finally{
+    button.disabled = false;
+    button.textContent = 'Acak Companion';
   }
 }
 
