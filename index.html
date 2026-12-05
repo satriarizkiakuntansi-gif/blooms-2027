@@ -9843,7 +9843,7 @@ function drawGameJourney(state){
                 <div class="game-flower-dialog-head">
                   <small id="game-flower-dialog-kicker">KUNCUP 01 • TEMAN KELOMPOK</small>
                   <h3 id="game-flower-dialog-title">Yuk, kenalan!</h3>
-                  <p>Isi petunjuk temanmu untuk membantu bunga ini mekar.</p>
+                  <p>Isi data temanmu untuk membantu bunga ini mekar.</p>
                 </div>
                 <form class="game-flower-form" id="game-mission-flower-form" onsubmit="submitGameMissionFlower(event)">
                   <input type="hidden" name="flower_index">
@@ -9857,7 +9857,7 @@ function drawGameJourney(state){
                     <input type="date" name="birth_date" required>
                   </label>
                   <div class="game-flower-feedback hidden" id="game-flower-feedback" role="status"></div>
-                  <button type="submit" class="game-flower-submit">Periksa &amp; mekarkan <span aria-hidden="true">✿</span></button>
+                  <button type="submit" class="game-flower-submit">Isi &amp; mekarkan <span aria-hidden="true">✿</span></button>
                 </form>
               </div>
               <div class="game-flower-complete" id="game-flower-complete" hidden>
@@ -10451,7 +10451,7 @@ async function submitGameMissionFlower(event){
     birth_date:form.elements.birth_date.value
   };
   button.disabled = true;
-  button.textContent = 'Memeriksa petunjuk...';
+  button.textContent = 'Mekarkan bunga...';
   try{
     const { data, error } = await sb.rpc('game_verify_group_flower', {
       p_nim:String(currentUser.nim),
@@ -10460,7 +10460,7 @@ async function submitGameMissionFlower(event){
     });
     if(error) throw error;
     if(!data || data.correct !== true){
-      feedback.textContent = 'Belum tepat. Periksa kembali tempat dan tanggal lahir temanmu.';
+      feedback.textContent = 'Lengkapi nama, tempat lahir, dan tanggal lahir temanmu.';
       feedback.classList.remove('hidden');
       return;
     }
@@ -10479,17 +10479,17 @@ async function submitGameMissionFlower(event){
       if(closeButton) closeButton.hidden = true;
       burstConfetti();
     }else{
-      toast('Benar! Satu bunga di ladangmu mekar.', 'good');
+      toast('Satu bunga di ladangmu mekar.', 'good');
       closeGameMissionFlower();
     }
   }catch(error){
-    console.error('Petunjuk bunga Misi 1 tidak dapat diverifikasi:', error);
-    feedback.textContent = 'Petunjuk belum dapat diperiksa. Coba lagi atau hubungi panitia.';
+    console.error('Bunga Misi 1 tidak dapat dikirimkan:', error);
+    feedback.textContent = 'Bunga belum dapat dikirimkan. Coba lagi atau hubungi panitia.';
     feedback.classList.remove('hidden');
   }finally{
     if(button.isConnected){
       button.disabled = false;
-      button.textContent = 'Periksa & mekarkan';
+      button.textContent = 'Isi & mekarkan';
     }
   }
 }
